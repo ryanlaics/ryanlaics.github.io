@@ -46,17 +46,7 @@
 @media print {
   .publication-filters { display: none; }
 }
-#publications .record-table { gap: 0; }
-#publications .record-table .pub-card {
-  border: 0;
-  border-bottom: 1px solid var(--reader-rule);
-  border-radius: 0;
-  box-shadow: none;
-  padding: 9px 2px;
-  row-gap: 3px;
-}
 #publications .pub-venue { padding-block: 1px; }
-#publications .record-table .pub-card:last-child { border-bottom: 1px solid var(--reader-rule); }
 #guide { padding: 0 0 20px; }
 .reader-guide {
   padding: clamp(16px, 2.2vw, 26px);
@@ -206,12 +196,10 @@ html:not(.js) :is(#guide-audience, #guide-form) { display: none; }
 /* Keep section names and record totals easy to scan down the main column. */
 .main .section-title h2, #contact .contact-inline-title { column-gap: 10px; row-gap: 3px; }
 .main .section-title .record-count { margin-inline-start: auto; padding-inline: 0; white-space: nowrap; }
-#publications .pub-title { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.45; }
 #publications .pub-authors { line-height: 1.5; }
 @media screen and (max-width: 640px) {
   #about .content p { line-height: 1.65; }
   #about .content p + p { margin-block-start: 14px; }
-  #publications .record-table .pub-card { padding-inline: 0; }
 }
 
 #guide-form { margin-top: 0; scroll-margin-top: 70px; }

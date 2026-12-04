@@ -220,7 +220,7 @@
     },
     office: {
       questionZh: "课题组办公室在哪里？",
-      answerZh: "办公室在福州大学计算机与大数据学院 3 号楼 101-2 室。来访地址是福建省福州市福州大学城乌龙江北大道 2 号，可提前发邮件到 lzc [at] fzu.edu.cn 联系。",
+      answerZh: "办公室在福州大学计算机与大数据学院 3 号楼 101-2 室。来访地址是福建省福州市乌龙江北大道 2 号，可提前发邮件到 lzc [at] fzu.edu.cn 联系。",
       aliases: ["office", "address", "room", "lab location", "where is the lab", "visit the lab", "办公室", "地址", "在哪栋楼", "实验室在哪", "怎么去", "来访", "where are you based", "street address", "lab address", "办公地点", "在哪个房间", "实验室位置"],
       question: 'Where can I find the lab?',
       answer: 'We are in Room 101-2, Building No. 3, at Fuzhou University’s College of Computer and Data Science. If you are planning a visit, you can reach me at lzc [at] fzu.edu.cn.',
@@ -518,6 +518,7 @@
     const title = card.querySelector('.pub-title').textContent.trim();
     const period = card.querySelector('time').textContent.trim();
     const [titleZh, aliases] = grantNames[card.id] || [title, []];
+    card.dataset.searchTerms = [titleZh, ...aliases].join(" ");
     entries[card.id] = {
       question: title, questionZh: titleZh,
       answer: title + ' (' + period + ').', answerZh: titleZh + '，支持期为 ' + period + ' 年。',
@@ -529,30 +530,31 @@
 
   // Read titles, venues and author lists from the same records visitors see.
   const paperNotes = {
-    'paper-impute': ['Impute On-Demand', 'It studies adaptive imputation of missing values in correlated time series when the environment changes.', '这项工作研究环境变化时，如何自适应地补全相关时间序列中的缺失值。'],
-    'paper-movsemcl': ['MovSemCL', 'It studies how to learn trajectory similarity from movement semantics using contrastive learning.', '这项工作用对比学习建模轨迹中的运动语义，以研究轨迹相似度。'],
-    'paper-distillation': ['LightCTS⋆', 'It studies how model distillation can support lightweight forecasting of correlated time series.', '这项工作研究如何用模型蒸馏增强相关时间序列的轻量预测。'],
-    'paper-rectsi': ['ReCTSi', 'It studies resource-efficient imputation using decoupled pattern learning and completeness-aware attention.', '这项工作通过解耦模式学习和对完整度的感知，高效补全相关时间序列。'],
-    'paper-e2usd': ['E2USD', 'It studies efficient, unsupervised detection of states in multivariate time series.', '这项工作研究如何高效地从多元时间序列中无监督识别状态。'],
-    'paper-lightcts': ['LightCTS', 'It introduces a lightweight framework for forecasting several related time series.', '这项工作提出用于多条相关时间序列预测的轻量框架。'],
-    'paper-saurl-ts': ['SaURL-TS', 'It studies how to learn representations of time series without labels using a self-adaptive framework.', '这项工作研究如何用自适应框架从无标签时间序列中学习表示。', ['SaURL TS', '无监督时序表示学习']],
-    'paper-latte': ['LATTE', 'It studies how to divide trajectories into segments when learning to compare their similarity.', '这篇论文研究怎样自适应地分段轨迹，以学习轨迹之间的相似性。', ['自适应轨迹分段']],
-    'paper-frequency-aware': ['Frequency-aware augmentation and alignment', 'It studies how to use frequency information when augmenting and aligning time series for contrastive learning.', '这篇论文研究在时间序列对比学习中，怎样利用频率信息进行数据增强和对齐。', ['frequency aware augmentation', '频率感知增强', '频域增强与对齐']],
-    'paper-ostar': ['OSTAR', 'It studies how to detect an unusual portion of a trajectory online using topological information and autoregressive reasoning.', '这篇论文利用拓扑信息和自回归推理，研究如何在线检测轨迹中的异常片段。', ['异常子轨迹检测']],
-    'paper-orangetree': ['OrangeTree', 'It combines linear and tree-based forecasting and supports different input lengths and forecast horizons.', '这项工作结合线性模型和树模型，支持不同的历史输入长度与预测长度。', ['orange tree', '树模型时序预测']],
-    'paper-thesis': ['Doctoral thesis', 'My thesis brings together research on efficient deep learning for the analysis of correlated time series.', '我的博士论文围绕一个共同问题展开：如何用高效的深度学习方法分析多条相关时间序列。', ['PhD thesis', 'dissertation', '博士论文', '博士学位论文']],
-    'paper-freqice': ['FreqICE', 'It studies whether frequency patterns in turbine measurements can reveal ice on the blades.', '这项工作研究如何从风机测量信号的频率特征中检测叶片结冰。', ['频率学习检测结冰']],
-    'paper-digital-twin': ['Industrial symbiosis digital twin', 'This preprint examines the use of a digital twin to study carbon dioxide emission reduction in a Norwegian industrial symbiosis supply chain.', '这篇预印本以挪威的工业共生供应链为案例，研究如何用数字孪生分析二氧化碳减排。', ['digital twin', 'carbon dioxide emission reduction', '数字孪生', '工业共生供应链']],
-    'paper-lightwind': ['LightWind', 'It studies lightweight forecasting of wind power output.', '这项工作研究如何用轻量模型预测风电功率。', ['light wind', '风电功率预测']],
-    'paper-midpalatal-suture': ['Midpalatal suture assessment', 'It studies multimodal deep learning for assessing the midpalatal suture in the context of maxillary expansion.', '这篇论文研究如何在上颌扩弓评估中，使用多模态深度学习分析腭中缝。', ['maxillary expansion paper', '腭中缝评估', '上颌扩弓论文']],
-    'paper-deepmsm': ['DeepMSM', 'This abstract describes multimodal deep learning for staging the maturation of the midpalatal suture.', '这篇摘要介绍了用多模态深度学习判断腭中缝成熟阶段的工作。', ['midpalatal suture maturation staging', '腭中缝成熟分期']],
-    'paper-aira': ['AIRa', 'This building case study examines a blockchain-based alert system for assessing infection risk and informing decisions.', '这项工作以建筑空间为案例，研究如何用基于区块链的预警系统评估感染风险并支持决策。', ['infection risk assessment', '感染风险评估', '区块链预警系统']],
-    'paper-blade-icing': ['Wavelet-based blade icing detection', 'It uses a multiscale wavelet-driven graph convolutional network to study wind turbine blade icing.', '这项工作研究如何用多尺度小波驱动的图卷积网络检测风机叶片结冰。', ['wavelet driven graph convolutional network', 'multiscale wavelet', '小波结冰', '小波图卷积']],
-    'paper-fusiongan': ['FusionGAN', 'It explores how to combine certainty and uncertainty in a generative model for abstract paintings.', '这篇论文探索怎样在生成模型中结合确定性与不确定性，用于创作抽象画。', ['fusion gan', '生成抽象画']],
-    'paper-chinese-fonts': ['Single-reference Chinese font generation', 'It studies generating Chinese fonts using a single reference example.', '这项工作研究如何从一个参考样例生成中文字体。', ['Chinese font generation', 'single reference font', '单样例字体生成', '中文字体生成']],
-    'paper-palindrome-poetry': ['Chinese palindrome poetry', 'This work with Liao Chen and colleagues explores how to generate Chinese palindrome poetry.', '我与 Liao Chen 等人合作，探索了中文回文诗的生成。', ['palindrome poetry generation', '回文诗生成', '中文回文诗']],
-    'paper-smart-meters': ['Smart-meter anomaly detection', 'It studies how the context of a smart-meter reading can help detect anomalies in a stream of energy measurements.', '这篇论文研究如何结合上下文，在连续的智能电表读数中检测异常。', ['smart meter', 'smart meters', '智能电表', '电表异常检测']],
-    'paper-multi-view': ['Multi-view image generation', 'It explores generating multiple views of an image with a Cycle CVAE-GAN network.', '这项工作研究如何用 Cycle CVAE-GAN 网络生成不同视角的图像。', ['cycle CVAE GAN', 'multi view generation', '多视角图像生成', '多视图图像生成']]
+    'paper-impute': ['Impute On-Demand', 'AdaCTSi fills gaps in sensor readings when some sensors go offline or computing resources change. A single trained model selects informative sensors and estimates missing values only for the sensors that need them.', 'AdaCTSi 面向传感器掉线或算力变化时的缺失值补全。同一个训练好的模型可选择信息量较大的传感器，仅对需要补全的序列进行估计。'],
+    'paper-movsemcl': ['MovSemCL', 'MovSemCL compares GPS trajectories by how objects move along their routes. It learns movement patterns within short stretches and across the whole route, using contrastive learning to represent each trajectory.', 'MovSemCL 根据物体沿路线运动的方式比较 GPS 轨迹。模型用对比学习生成轨迹表示，同时捕捉短片段内和整条路线上的运动模式。'],
+    'paper-distillation': ['LightCTS⋆', 'LightCTS⋆ trains a smaller forecasting model to reproduce features and patterns of attention learned by a larger model. This transfers information about relationships among time series to a model that needs fewer resources at prediction time.', 'LightCTS⋆ 通过特征蒸馏和注意力蒸馏，让较小的预测模型学习较大模型捕捉到的序列关联，降低预测时的资源需求。'],
+    'paper-rectsi': ['ReCTSi', 'ReCTSi fills gaps in related time series by retrieving recurring patterns from a learned codebook. To account for short-term changes, it gives more weight to segments with fewer missing observations.', 'ReCTSi 从训练好的码本中检索多条相关序列共有的持续性模式，再借助注意力机制优先参考观测更完整的片段，适应短期变化并补全缺失值。'],
+    'paper-e2usd': ['E2USD', 'E2USD identifies recurring states, such as walking and running, from multiple sensor signals without using state labels. It compresses the signals and uses an adaptive threshold to reduce computation as new readings arrive.', 'E2USD 无需状态标签，即可从多路传感器信号中识别步行、跑步等反复出现的状态。它通过信号压缩和自适应阈值降低流式检测的计算开销。'],
+    'paper-lightcts': ['LightCTS', 'LightCTS first learns how each time series changes over time, then models relationships across series. Compressing the temporal features before this second step reduces the cost of forecasting many signals together.', 'LightCTS 先学习单条序列随时间变化的模式，再建模不同序列之间的关联。两步之间压缩时间特征，以降低多条相关序列联合预测的计算开销。'],
+    'paper-saurl-ts': ['SaURL-TS', 'SaURL-TS learns from unlabeled time series by adapting how it generates different views of each signal. It captures patterns in both time and frequency without requiring examples of dissimilar signals for comparison.', 'SaURL-TS 自适应地生成同一信号的不同视图，结合时域与频域特征学习时间序列表示，无需标签或负样本。', ['SaURL TS', '无监督时序表示学习']],
+    'paper-latte': ['LATTE', 'LATTE learns which consecutive road segments to merge when comparing trajectories. These shorter sequences and precomputed road representations reduce the work needed to encode each trip.', 'LATTE 学习如何将相邻路段合并为子轨迹，并预先计算路段表示。这样可以缩短输入序列，降低轨迹相似度计算中的编码开销。', ['自适应轨迹分段']],
+    'paper-frequency-aware': ['Frequency-aware augmentation and alignment', 'FACL creates variations of a time series by weakening and recombining selected wavelet components. During contrastive learning, it aligns the resulting views both as whole signals and within corresponding frequency bands.', 'FACL 通过衰减和重组特定小波分量生成时序视图，再在完整信号和对应频带两个层面进行对比对齐。', ['frequency aware augmentation', '频率感知增强', '频域增强与对齐']],
+    'paper-subtrajectory-patent': ['Real-time subtrajectory detection', 'This Chinese patent application describes a method for spotting unusual stretches of a trip without knowing its origin or destination in advance. It learns to reconstruct masked parts of a trajectory and uses reconstruction error to locate anomalies in real time.', '该中国专利申请提出一种无需预先知道起终点的实时异常子轨迹检测方法。模型通过重建被遮蔽的轨迹片段学习正常运动模式，再利用重建误差定位局部异常。'],
+    'paper-ostar': ['OSTAR', 'OSTAR builds a reference path as a trip unfolds, using the road network to constrain where a traveler can go next. It compares the observed trip with that path to distinguish detours from unusual travel times.', 'OSTAR 利用路网连接关系约束后续移动方向，在行程中动态生成参考路径，并与实际轨迹比较，分别定位空间绕行和时间异常。', ['异常子轨迹检测']],
+    'paper-orangetree': ['OrangeTree', 'OrangeTree can forecast over different horizons from histories of different lengths using one model. A tree of linear operations combines segments of the input, and an inverse tree generates the requested number of predictions.', 'OrangeTree 用同一模型支持不同的历史窗口和预测长度。编码器以树形结构逐层合并输入片段，解码器通过逆向树结构生成所需长度的预测。', ['orange tree', '树模型时序预测']],
+    'paper-thesis': ['Doctoral thesis', 'This dissertation examines how to analyze related sensor signals when computing resources are limited. It develops lightweight methods for three tasks: forecasting, detecting states without labels, and filling gaps in observations.', '这篇博士论文研究如何在算力受限时高效分析相关传感器序列，围绕时序预测、无监督状态识别和缺失值补全提出轻量化方法。', ['PhD thesis', 'dissertation', '博士论文', '博士学位论文']],
+    'paper-freqice': ['FreqICE', 'FreqICE detects ice on wind turbine blades from turbine monitoring data. It looks up recurring patterns in a learned codebook and uses a small neural network to capture short-term changes in the frequency domain.', 'FreqICE 利用风机运行监测数据检测叶片结冰。模型从训练好的码本中检索持续性模式，并用轻量神经网络在频域捕捉短期变化。', ['频率学习检测结冰']],
+    'paper-digital-twin': ['Industrial symbiosis digital twin', 'This preprint uses a digital twin to simulate different ways that companies in a Norwegian supply chain can share resources. It compares estimated CO₂ emissions for individual companies and the supply chain as a whole.', '这篇预印本以挪威的一条工业共生供应链为例，用数字孪生模拟不同的企业资源共享模式，比较各企业及整条供应链的二氧化碳排放估计值。', ['digital twin', 'carbon dioxide emission reduction', '数字孪生', '工业共生供应链']],
+    'paper-lightwind': ['LightWind', 'LightWind forecasts wind power using both past measurements at each turbine and similarities among turbines in the same wind farm. Its lightweight design targets devices with limited computing resources.', 'LightWind 结合单台风机的历史观测和同一风场内不同风机之间的相似性预测风电功率。轻量化设计面向算力有限的设备。', ['light wind', '风电功率预测']],
+    'paper-midpalatal-suture': ['Midpalatal suture assessment', 'This study evaluates DeepMSM for assessing the maturity of the midpalatal suture, the joint along the roof of the mouth. It combines 3D scans with clinical indicators of growth to estimate a stage relevant to planning upper jaw expansion.', '这项研究评估 DeepMSM 对腭中缝成熟度的分期能力。模型结合三维影像和生长发育指标，估计上颌扩弓方案制定时需要考虑的腭中缝成熟阶段。', ['maxillary expansion paper', '腭中缝评估', '上颌扩弓论文']],
+    'paper-deepmsm': ['DeepMSM', 'DeepMSM estimates the maturation stage of the midpalatal suture. The model combines cone-beam CT images with age, gender, cervical vertebral maturity and lower third molar calcification.', 'DeepMSM 用于评估腭中缝的成熟阶段。模型融合锥形束 CT 影像、年龄、性别、颈椎成熟度和下颌第三磨牙钙化程度。', ['midpalatal suture maturation staging', '腭中缝成熟分期']],
+    'paper-aira': ['AIRa', 'AIRa uses indoor CO₂ readings to estimate the risk of airborne infection in a building. The case study examines how a blockchain-based alert system can communicate those estimates to inform ventilation decisions.', 'AIRa 利用室内二氧化碳读数估计建筑内经空气传播的感染风险。案例研究考察了如何通过基于区块链的预警系统传达风险估计，为通风决策提供参考。', ['infection risk assessment', '感染风险评估', '区块链预警系统']],
+    'paper-blade-icing': ['Wavelet-based blade icing detection', 'To detect ice on wind turbine blades, MWGCN separates turbine measurements into several scales using wavelets. A graph model tracks how the measured variables interact over time, and an attention mechanism weights the scales.', 'MWGCN 用小波将风机监测信号分解到多个尺度，通过图模型学习变量间的关联及其时间变化，再用注意力机制对不同尺度加权，以检测叶片结冰。', ['wavelet driven graph convolutional network', 'multiscale wavelet', '小波结冰', '小波图卷积']],
+    'paper-fusiongan': ['FusionGAN', 'FusionGAN generates an abstract painting in two stages. It first establishes the overall composition, then introduces variation in the details while preserving that structure.', 'FusionGAN 分两步生成抽象画。模型先确定整体构图，再在保留基本结构的前提下生成具有变化的细节。', ['fusion gan', '生成抽象画']],
+    'paper-chinese-fonts': ['Single-reference Chinese font generation', 'OCFGNet uses a single example character to learn the style of a Chinese font. It encodes that style separately from the shape of the requested character, then combines the two to render the character in the new style.', 'OCFGNet 从一个参考汉字中提取字体风格，将风格和目标汉字的字形内容分别编码，再融合两者生成具有该风格的汉字。', ['Chinese font generation', 'single reference font', '单样例字体生成', '中文字体生成']],
+    'paper-palindrome-poetry': ['Chinese palindrome poetry', 'The model generates Chinese verse intended to make sense when read both forward and backward. It combines a sequence-to-sequence model, a language model and a search procedure tailored to palindrome poetry.', '该模型生成正读、倒读均能成句的中文回文诗。它结合序列到序列模型、语言模型和针对回文诗设计的束搜索算法。', ['palindrome poetry generation', '回文诗生成', '中文回文诗']],
+    'paper-smart-meters': ['Smart-meter anomaly detection', 'A household electricity reading can be unusual in one context and normal in another. The method compares incoming readings with predictions from a sliding window and adapts as consumption patterns shift.', '同样的用电量在不同情境下可能正常，也可能异常。该方法用滑动窗口预测居民用电量，与实时读数比较，并适应用电模式的变化。', ['smart meter', 'smart meters', '智能电表', '电表异常检测']],
+    'paper-multi-view': ['Multi-view image generation', 'Cycle CVAE-GAN generates an image from a requested viewpoint using an image from another angle. It also learns to reconstruct the original view, encouraging consistency between views.', 'Cycle CVAE-GAN 根据输入图像生成指定视角的图像，并学习从生成结果重建原始视角，通过循环一致性保持不同视角下物体特征的一致。', ['cycle CVAE GAN', 'multi view generation', '多视角图像生成', '多视图图像生成']]
   };
   const paperPdfs = {
     'paper-impute': { href: 'https://arxiv.org/pdf/2607.23503', label: 'Impute On-Demand (PDF)' },
@@ -567,9 +569,7 @@
     'paper-lightcts': 'Artifact-LightCTS'
   };
 
-  function addPaperTools(card, title, authors, venue, year, url) {
-    const tools = document.createElement("span");
-    tools.className = "paper-tools";
+  function addSelectedResources(tools, card, title, authors, venue, year, url) {
     function addLink(label, href) {
       const link = document.createElement("a");
       link.href = href;
@@ -611,6 +611,85 @@
       }
     });
     tools.append(copy);
+  }
+
+  // Each note describes the destination. Shared topics need not imply a sequel.
+  const nextReadings = {
+    lightcts: [["distillation", "See how model distillation transfers what a larger forecasting model learns to a smaller one."]],
+    distillation: [["lightcts", "Start with the lightweight forecasting architecture behind LightCTS⋆."]],
+    rectsi: [["impute", "What changes when sensors go offline or the computing budget shrinks?"]],
+    impute: [["rectsi", "See how recurring patterns across sensors help fill gaps in their readings."]],
+    movsemcl: [["latte", "Compare an approach that groups road segments to speed up trajectory comparisons."]],
+    latte: [["movsemcl", "See how movement patterns along a route can reveal similarities between trips."]],
+    ostar: [["subtrajectory-patent", "Explore anomaly detection when a trip’s destination is unknown."]],
+    "subtrajectory-patent": [["ostar", "See how a road network helps distinguish detours from unusual travel times."]],
+    freqice: [["blade-icing", "Compare a wavelet and graph model for detecting ice on turbine blades."]],
+    "blade-icing": [["freqice", "See how a lightweight detector combines recurring patterns with short-term changes."]],
+    "saurl-ts": [["frequency-aware", "Compare a wavelet-based way to generate and align views of the same signal."]],
+    "frequency-aware": [["saurl-ts", "Explore how to learn from different views of a signal without negative examples."]],
+    deepmsm: [["midpalatal-suture", "Read the evaluation of DeepMSM for assessing suture maturity before maxillary expansion."]],
+    "midpalatal-suture": [["deepmsm", "See which growth indicators DeepMSM combines with 3D images."]],
+    lightwind: [["lightcts", "Explore lightweight forecasting across related signals beyond wind farms."]],
+    e2usd: [["thesis", "See where state detection fits alongside forecasting and imputation."]],
+    thesis: [
+      ["lightcts", "Forecast related time series with a lightweight model."],
+      ["distillation", "Use model distillation to train a smaller forecasting model."],
+      ["rectsi", "Fill gaps in related time series by retrieving recurring patterns."],
+      ["impute", "Adapt imputation to changes in sensor availability and computing resources."],
+      ["e2usd", "Detect recurring states in sensor signals without labels."]
+    ]
+  };
+
+  function addNextReadings(panel, id) {
+    const links = nextReadings[id.slice(6)];
+    if (!links) return;
+    const group = document.createElement("div");
+    group.className = "read-next";
+    const label = document.createElement("span");
+    label.textContent = "Read next";
+    group.append(label);
+    for (const [key, note] of links) {
+      const target = "paper-" + key;
+      if (!paperNotes[target] || !document.getElementById(target)) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target;
+      const title = document.createElement("strong");
+      title.textContent = paperNotes[target][0] + "\u00a0→";
+      link.append(title, document.createTextNode(" " + note));
+      group.append(link);
+    }
+    if (group.childElementCount > 1) panel.append(group);
+  }
+
+  function addPaperTools(card, title, authors, venue, year, url) {
+    const tools = document.createElement("span");
+    tools.className = "paper-tools";
+    if (card.matches('[data-filters~="selected"]')) {
+      addSelectedResources(tools, card, title, authors, venue, year, url);
+    }
+    const summary = paperNotes[card.id]?.[1];
+    if (summary) {
+      const panel = document.createElement("div");
+      panel.id = card.id + "-summary";
+      panel.className = "paper-summary";
+      panel.hidden = true;
+      panel.textContent = summary;
+      addNextReadings(panel, card.id);
+      card.append(panel);
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "summary-toggle";
+      toggle.textContent = "Summary";
+      toggle.setAttribute("aria-label", "Summary of " + title);
+      toggle.setAttribute("aria-controls", panel.id);
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.addEventListener("click", () => {
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute("aria-expanded", String(!panel.hidden));
+      });
+      tools.prepend(toggle);
+    }
     card.querySelector(".pub-badges").append(tools);
   }
 
@@ -622,10 +701,9 @@
     const venueYear = card.querySelector('.pub-venue').textContent.trim();
     const year = card.querySelector('time').dateTime;
     const venue = venueYear.replace(year, '').trim();
-    if (card.matches('[data-filters~="selected"]')) {
-      addPaperTools(card, title, authors, venue, year, titleLink.href);
-    }
+    addPaperTools(card, title, authors, venue, year, titleLink.href);
     const [short, note, noteZh, aliases = []] = paperNotes[card.id] || [titleLink.querySelector('.paper-token')?.textContent.trim() || title, '', ''];
+    card.dataset.searchTerms = [short, ...aliases, ...(note.match(/\b[A-Z][a-zA-Z0-9]*[A-Z][a-zA-Z0-9]*\b/g) || [])].join(" ");
     const readingLink = paperPdfs[card.id] || {
       href: titleLink.href, label: short + ' (publication page)', labelZh: short + '（作品页面）'
     };
