@@ -274,7 +274,7 @@
   #header .sidebar-identity img { width: 92px; height: 92px; margin: 0; }
   #header .sidebar-identity .logo { margin: 0; text-align: left; }
   #header .sidebar-identity .sitename { color: var(--heading-color); font-size: 18px; line-height: 1.2; font-weight: 650; }
-  #header .sidebar-identity .sitename span { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; }
+  #header .sidebar-identity .sitename > span { display: block; margin-top: 3px; font-size: 18px; font-weight: 500; }
   #header .profile-meta { text-align: left; padding: 0 var(--rail-inset) 12px; margin: 0 0 12px; }
   #header .profile-title { line-height: 1.5; }
   #header .profile-group-role { color: var(--detail-muted); font-weight: 400; }
@@ -339,3 +339,12 @@
 .career-detail > .place-flag { font-size: 12px; }
 .career-detail .career-postdoc { margin-top: 5px; }
 .career-postdoc .career-people { font-size: inherit; }
+
+#header .logo { text-align: center; }
+#header .sitename a:not(#name-audio) { color: inherit; white-space: nowrap; }
+#name-audio svg { width: 17px; height: 17px; }
+.spoken-name { display: inline-block; white-space: nowrap; }
+#name-audio { position: relative; display: inline-grid; place-items: center; vertical-align: middle; width: 28px; height: 28px; margin-left: 2px; color: var(--accent-color); border-radius: 50%; font-size: 20px; letter-spacing: normal; text-decoration: none; }
+#name-audio:is(:hover, :focus-visible, .speaking) { background: color-mix(in srgb, var(--accent-color) 9%, transparent); }
+#name-audio span { display: none; position: absolute; z-index: 2; bottom: 100%; right: 0; padding: 4px 8px; border-radius: 6px; background: var(--heading-color); color: white; font: 500 13px/1.4 var(--default-font); }
+#name-audio:is(:hover, :focus-visible, .speaking) span { display: block; }

@@ -449,3 +449,21 @@
   }
 
 })();
+
+(() => {
+  const link = document.getElementById("name-audio");
+  if (!link) return;
+  const voice = new Audio();
+  voice.preload = "none";
+  voice.src = link.href;
+  voice.onplaying = () => link.classList.add("speaking");
+  voice.onpause = () => link.classList.remove("speaking");
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    voice.currentTime = 0;
+    voice.play().catch(error => {
+      if (error.name !== "AbortError") location.assign(link.href);
+    });
+  });
+})();
