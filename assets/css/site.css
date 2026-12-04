@@ -208,25 +208,9 @@ button.header-toggle:focus-visible, .scroll-top:focus-visible, a:focus-visible {
 .pub-scholar-arrow { font-size: 14px; transition: transform 0.2s; }
 .pub-scholar-btn:hover .pub-scholar-arrow { transform: translateX(2px); }
 .tl-item { display: block; margin: 0px; }
-.tl-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 8px;
-  border-width: 0px 0px 1px;
-  border-style: none none solid;
-  border-color: currentcolor currentcolor rgb(224, 228, 232);
-  border-image: none;
-  border-radius: 0px;
-  background: transparent;
-  transition: background-color 0.2s;
-}
-.tl-item:first-child .tl-card { border-top: 1px solid rgb(224, 228, 232); }
-.tl-card:hover, .tl-card:focus-within, .tl-item.current .tl-card, .tl-item.current .tl-card:hover { border-color: rgb(224, 228, 232); background: rgba(255, 255, 255, 0.58); box-shadow: none; transform: none; }
 .tl-logo { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 3px; overflow: hidden; border-radius: 3px; background: transparent; }
 .tl-logo:hover { background: transparent; }
 .tl-logo img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(20%); transition: filter 0.2s; }
-.tl-card:hover .tl-logo img { filter: grayscale(0%); }
 .tl-info { flex: 1 1 0%; min-width: 0px; }
 .tl-school { margin-bottom: 1px; overflow: hidden; color: rgb(37, 49, 59); font-size: 14px; font-weight: 600; line-height: 1.35; text-overflow: ellipsis; }
 .tl-school a { color: inherit; text-decoration: none; }
@@ -270,7 +254,6 @@ button.header-toggle:focus-visible, .scroll-top:focus-visible, a:focus-visible {
   #projects .pub-year-col { top: 13px; width: auto; padding: 0px; }
   #projects .pub-authors { font-size: 13px; }
   .pub-scholar-btn { justify-content: center; width: 100%; padding-inline: 10px; text-align: center; }
-  .tl-card { gap: 9px; }
   .tl-school { white-space: normal; }
 }
 
@@ -313,7 +296,6 @@ section, .section { padding-block: 58px; }
 .pub-top-row { margin-bottom: 10px; }
 .pub-title { max-width: 860px; }
 .pub-year-col { padding-top: 24px; align-items: flex-start; }
-.tl-card { padding-block: 20px; }
 .tl-school { white-space: normal; }
 .contact-compact-shell { grid-template-columns: 90px minmax(0px, 1fr) minmax(0px, 1.25fr); gap: 24px; padding-block: 24px; }
 .contact-email-list { display: block; }
@@ -366,8 +348,6 @@ section, .section { padding-block: 58px; }
 #organizations .section-title { padding-bottom: 14px; }
 #organizations .section-title h2 { font-size: 25px; }
 #organizations .experience-list { grid-template-columns: repeat(2, minmax(0px, 1fr)); column-gap: 26px; border-top: 1px solid rgb(224, 228, 232); }
-#organizations .tl-item:first-child .tl-card { border-top: 0px; }
-#organizations .tl-card { display: grid; gap: 3px 9px; padding: 10px 0px; align-items: start; background: transparent; }
 #organizations .tl-logo { grid-area: 1 / 1 / 3; }
 #organizations .tl-info { display: contents; }
 #organizations .tl-school { grid-area: 1 / 2; font-size: 13px; line-height: 1.4; white-space: normal; overflow: visible; }
@@ -379,7 +359,6 @@ section, .section { padding-block: 58px; }
 #organizations .tl-year { font-weight: 400; font-variant-numeric: tabular-nums; }
 #organizations .tl-badge { display: none; }
 #organizations .tl-item.current .tl-school a { color: var(--accent-color); }
-#organizations .tl-card:hover { background: rgba(255, 255, 255, 0.55); }
 
 @media (max-width: 640px) {
   #organizations.section { padding-block: 24px; }
@@ -394,7 +373,6 @@ section, .section { padding-block: 58px; }
 :is(#publications, #projects) .pub-index, :is(#publications, #projects) .pub-year-num, #organizations .tl-year { color: rgb(104, 118, 129); font-variant-numeric: tabular-nums; }
 :is(#publications, #projects) .pub-tag { color: var(--detail-muted); border-left-color: var(--detail-rule); }
 #publications .pub-tag.oral { color: var(--accent-color); font-weight: 500; }
-#organizations .tl-card { column-gap: 10px; }
 #organizations .tl-school { overflow-wrap: break-word; }
 #organizations .tl-year { line-height: 1.82; }
 #organizations .tl-logo { width: 32px; margin-top: 0px; }
@@ -678,7 +656,6 @@ section, .section { padding-block: 58px; }
 #organizations .tl-item::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 1px; background: #dce5ec; pointer-events: none; }
 #organizations .tl-item:nth-child(1)::before, #organizations .tl-item:nth-child(5)::before { top: 25px; }
 #organizations .tl-item:nth-child(4)::before, #organizations .tl-item:last-child::before { bottom: calc(100% - 25px); }
-#organizations .tl-card { border-bottom-color: transparent; position: relative; }
 #organizations .tl-logo { position: relative; height: 32px; padding: 3px 1px; border: 1px solid #e0e7ed; border-radius: 6px; background: transparent; align-items: center; }
 #organizations .tl-logo img { max-width: 100%; max-height: 100%; }
 #organizations .tl-item.current .tl-logo { border-color: color-mix(in srgb, var(--accent-color) 40%, var(--ui-border)); box-shadow: 0 0 0 3px var(--ui-hover); }
@@ -802,7 +779,6 @@ section, .section { padding-block: 58px; }
 #projects .record-table .pub-card::after, #projects .record-table-header::after { right: 128px; }
 :is(#publications, #projects) .record-table .pub-card:hover, :is(#publications, #projects) .record-table .pub-card:focus-within { background-color: var(--workbench-selection); }
 :is(#publications, #projects) .record-table .pub-card:focus-within { box-shadow: inset 2px 0 var(--accent-color); }
-#organizations .tl-card:hover, #organizations .tl-card:focus-within { background: var(--workbench-selection); }
 .header { background: var(--workbench-rail); border-right-color: var(--workbench-rule); }
 #navmenu a, #navmenu a:focus { display: grid; grid-template-columns: 22px 16px minmax(0, 1fr) 22px; column-gap: 7px; padding: 9px 10px; border-radius: var(--radius-control); white-space: normal; }
 #navmenu a::after { display: none; }
@@ -843,7 +819,6 @@ section, .section { padding-block: 58px; }
 :is(#about, #publications, #projects, #organizations, #recruitment).section { padding-block: 28px; }
 #organizations .experience-list { grid-template-rows: none; grid-auto-flow: row; align-items: start; }
 #organizations .experience-column { min-width: 0; }
-#organizations .tl-card { height: auto; }
 
 @media (max-width: 640px) {
   #hero.hero.section { min-height: 0; padding-block: 26px 12px; }
@@ -892,7 +867,6 @@ body { font-size: 16px; }
 #about .content .bio-keyword { font-family: var(--default-font); font-size: 1em; font-weight: 600; background: transparent; padding: 0; white-space: normal; overflow-wrap: normal; word-break: normal; }
 #organizations .experience-list { display: block; }
 #organizations .experience-column { display: contents; }
-#organizations .tl-card { grid-template-columns: 36px minmax(0, 1fr) 104px; padding-block: 9px; row-gap: 1px; }
 
 @media (min-width: 768px) {
   #organizations .tl-info { display: block; grid-area: 1 / 2; }
@@ -907,7 +881,6 @@ body { font-size: 16px; }
 #projects .funding-group-title:first-child { margin-top: 0; }
 
 @media (max-width: 480px) {
-  #organizations .tl-card { grid-template-columns: 32px minmax(0, 1fr); }
   #organizations .tl-meta { grid-area: 2 / 2; text-align: left; }
   #organizations .tl-role { grid-area: 3 / 2; }
   #organizations .tl-advisor { grid-area: 4 / 2; }
@@ -1121,7 +1094,6 @@ body { font-size: 16px; }
   :is(.section, section) { padding-block: 12px; }
   :is(.pub-card, .tl-card, .contact-panel) { break-inside: avoid; }
   #organizations .tl-logo, #organizations .tl-dot-col, .terminal-dots, .workbench-caption { display: none !important; }
-  #organizations .tl-card { grid-template-columns: minmax(0, 1fr) auto; }
   #organizations .tl-item::before { display: none; }
 }
 
@@ -1155,7 +1127,6 @@ html.js [data-aos].aos-in { opacity: 1; transform: none; will-change: auto; }
 #contact .email-preferred { margin-left: 0; }
 
 @media print {
-  #organizations .tl-card { grid-template-columns: minmax(0, 1fr) auto; }
   #organizations .tl-info { grid-area: auto; display: block; }
   #organizations .tl-meta { grid-area: auto; text-align: right; }
   #organizations .tl-school, #organizations .tl-role { display: inline; }
@@ -1214,7 +1185,6 @@ html.js [data-aos].aos-in { opacity: 1; transform: none; will-change: auto; }
 :is(.university-signature, .university-motto):focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; border-radius: 3px; }
 
 /* A personal route above the academic record: no dates or duplicate timeline. */
-.personal-journey { margin: 4px 0 26px; padding: 12px 0 4px; }
 .journey-stops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .journey-stop { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-right: 16px; }
 .journey-city { color: var(--ui-ink); line-height: 22px; font-size: 15px; font-weight: 600; letter-spacing: .015em; transition: color .2s; }
@@ -1240,10 +1210,8 @@ html.js [data-aos].aos-in { opacity: 1; transform: none; will-change: auto; }
 .journey-return { max-width: 180px; margin-top: 10px; color: var(--ui-muted); font-size: 12px; font-style: italic; line-height: 1.5; }
 .journey-stop:hover .journey-city { color: var(--accent-color); }
 .journey-stop:hover .journey-node { border-color: var(--accent-color); box-shadow: 0 0 0 4px var(--campus-tint); }
-.personal-journey.journey-visible .journey-stop::after { animation: journey-draw 1s ease-out both; }
 @keyframes journey-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 600px) {
-  .personal-journey { margin-bottom: 22px; padding-top: 0; }
   .journey-stops { grid-template-columns: 1fr; }
   .journey-stop { display: grid; grid-template-columns: 12px 90px minmax(0, 1fr); gap: 0 13px; padding: 0 0 22px; align-items: baseline; }
   .journey-city { grid-column: 2; font-size: 14px; }
@@ -1263,11 +1231,9 @@ html.js [data-aos].aos-in { opacity: 1; transform: none; will-change: auto; }
   .journey-stop:nth-child(3)::after { background: linear-gradient(180deg, var(--ui-border), var(--accent-color)); }
   .journey-visits, .journey-return { grid-column: 3; margin-top: 7px; }
   .journey-stop:last-child { padding-bottom: 0; }
-  .personal-journey.journey-visible .journey-stop::after { animation-name: journey-draw-vertical; }
 }
 @keyframes journey-draw-vertical { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .personal-journey.journey-visible .journey-stop::after { animation: none; }
   .journey-city, .journey-node { transition: none; }
 }
 

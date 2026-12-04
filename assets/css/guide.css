@@ -213,3 +213,15 @@ html:not(.js) :is(#guide-audience, #guide-form) { display: none; }
   #about .content p + p { margin-block-start: 14px; }
   #publications .record-table .pub-card { padding-inline: 0; }
 }
+
+#guide-form { margin-top: 0; scroll-margin-top: 70px; }
+#guide .guide-intro { margin-top: 14px; }
+#guide-answer { position: relative; overflow-wrap: anywhere; }
+#guide-answer h3 { padding-right: 54px; }
+.guide-clear { position: absolute; top: 6px; right: 8px; min-height: 34px; padding: 3px 8px; color: var(--detail-muted); background: transparent; border: 0; font-size: 13px; }
+.guide-clear:hover { color: var(--accent-color); text-decoration: underline; }
+@media (max-width: 640px) {
+  #guide-audience { gap: 5px; }
+  #guide-audience span { padding-inline: 10px; }
+  #guide-input { min-width: 0; font-size: 16px; }
+}

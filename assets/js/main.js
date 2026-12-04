@@ -23,7 +23,32 @@
     return filter === "all" || card.dataset.filters.split(" ").includes(filter);
   }
 
+  const profiles = document.querySelector("#contact .profile-links").cloneNode(true);
+  profiles.className = "sidebar-profiles";
+  profiles.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+  document.querySelector("#header .profile-meta").append(profiles);
+
+  function revealGuide() {
+    if (location.hash === "#guide") document.querySelector("#guide details").open = true;
+  }
+  revealGuide();
+  window.addEventListener("hashchange", revealGuide);
+
+  const yearHeadings = [];
+  let previousYear;
+  for (const card of publicationCards) {
+    const year = card.querySelector("time").dateTime;
+    if (year === previousYear) continue;
+    const heading = document.createElement("div");
+    heading.className = "publication-year";
+    heading.setAttribute("aria-hidden", "true");
+    heading.textContent = previousYear = year;
+    card.before(heading);
+    yearHeadings.push(heading);
+  }
+
   function filterPublications(button) {
+    yearHeadings.forEach(heading => { heading.hidden = button.dataset.filter !== "all"; });
     const filter = button.dataset.filter;
     for (const card of publicationCards) {
       card.hidden = !matchesPublicationFilter(card, filter);
@@ -293,10 +318,10 @@
       try {
         await navigator.clipboard.writeText(email);
         button.classList.add("copied");
-        if (copyStatus) copyStatus.textContent = `Copied: ${email}`;
+        if (copyStatus) copyStatus.textContent = "Email address copied.";
       } catch {
         clearTimeout(copyResetTimer);
-        if (copyStatus) copyStatus.textContent = `Please copy manually: ${email}`;
+        if (copyStatus) copyStatus.textContent = "Please copy the address above and replace [at] with @, removing the spaces.";
       } finally {
         button.disabled = false;
       }
@@ -362,6 +387,11 @@
       const empty = document.querySelector(".quick-nav-empty");
       if (empty) empty.hidden = !!quickResults.querySelector("li:not([hidden])");
     }
+
+    const opener = document.getElementById("quick-open");
+    opener.hidden = false;
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) opener.querySelector("span").textContent = "⌘K";
+    opener.addEventListener("click", openQuickNav);
 
     function openQuickNav() {
       if (quickNav.open) return;

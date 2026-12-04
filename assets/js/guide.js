@@ -175,7 +175,7 @@
       answerZh: "福州是我从小生活、读书的地方。后来我到成都读计算机，再去丹麦奥尔堡读博并继续做研究。2025 年底，我回到了家乡福州。",
       aliases: ["hometown", "back to fuzhou", "return home", "grew up", "born", "家乡", "哪里人", "回福州", "出生", "成长经历"],
       question: 'What brought you back to Fuzhou?',
-      answer: 'Fuzhou is where I grew up and went to school. I left for Chengdu to study computer science, then moved to Aalborg for my Ph.D. and stayed on as a Postdoctoral Research Fellow. In late 2025 I came home to Fuzhou.',
+      answer: 'Fuzhou is where I grew up and went to school. I left for Chengdu to study computer science, then moved to Aalborg for my Ph.D. and stayed on as a Postdoctoral Research Fellow. At the end of 2025, I came home to Fuzhou.',
       links: [{ target: 'organizations', label: 'Follow my academic journey' }]
     },
     visits: {
@@ -220,18 +220,26 @@
     },
     office: {
       questionZh: "课题组办公室在哪里？",
-      answerZh: "办公室在福州大学计算机与大数据学院 3 号楼 101-2 室。来访地址是福建省福州市福州大学城乌龙江北大道 2 号，可提前发邮件到 lzc@fzu.edu.cn 联系。",
+      answerZh: "办公室在福州大学计算机与大数据学院 3 号楼 101-2 室。来访地址是福建省福州市福州大学城乌龙江北大道 2 号，可提前发邮件到 lzc [at] fzu.edu.cn 联系。",
       aliases: ["office", "address", "room", "lab location", "where is the lab", "visit the lab", "办公室", "地址", "在哪栋楼", "实验室在哪", "怎么去", "来访", "where are you based", "street address", "lab address", "办公地点", "在哪个房间", "实验室位置"],
       question: 'Where can I find the lab?',
-      answer: 'We are in Room 101-2, Building No. 3, at Fuzhou University’s College of Computer and Data Science. If you are planning a visit, you can reach me at lzc@fzu.edu.cn.',
+      answer: 'We are in Room 101-2, Building No. 3, at Fuzhou University’s College of Computer and Data Science. If you are planning a visit, you can reach me at lzc [at] fzu.edu.cn.',
       links: [{ target: 'contact', label: 'Office address and contact details' }]
+    },
+    timeSeriesMethods: {
+      question: "How do multimodal learning and cloud–edge computing fit into your research?",
+      questionZh: "多模态学习和云边协同在时序分析中各有什么作用？",
+      answer: "I explore how other kinds of data can provide context for changes in a time series. I also study how to split computation between local devices and cloud servers so that devices with limited resources can analyze time series efficiently.",
+      answerZh: "多模态学习关注如何借助其他类型的数据理解序列的变化。云边协同关注哪些计算在设备上完成、哪些交给云端，让算力有限的设备也能高效分析时序数据。",
+      aliases: ["cloud edge", "edge computing", "multimodal time series", "multimodal learning", "云边", "边缘计算", "多模态时序", "多模态时间序列", "多模态学习"],
+      links: [{ target: "research", label: "Research overview", labelZh: "研究概况" }]
     },
     overview: {
       question: "What does DIG@FZU study?",
       questionZh: "DIG@FZU 的主要研究方向是什么？",
-      answer: "We study time series and spatio-temporal data. LightCTS explores how to forecast several related signals efficiently, while MovSemCL asks how to compare trajectories using the way people or objects move. Our wider interests include GeoAI and AI for science and health.",
-      answerZh: "我们研究时间序列分析与时空数据挖掘。例如，LightCTS 研究如何高效预测多条相关序列，MovSemCL 关注如何利用运动特征衡量轨迹相似性。我们也关注 GeoAI 和面向科学与健康的 AI。",
-      aliases: ["research interests", "research directions", "research focus", "research areas", "what do you study", "what does the lab do", "what do you work on", "research topics", "研究方向", "研究兴趣", "做什么研究", "研究什么", "主要做什么", "时空挖掘", "research field", "what is your research about", "spatio temporal data mining", "spatial temporal mining", "研究啥方向", "研究领域", "研究啥", "时空数据挖掘", "科研方向"],
+      answer: "We study how related time series evolve and how the dependencies among them change. We build lightweight models for efficient time series and spatio-temporal analysis. We also explore multimodal learning and cloud–edge computing for time series. Our broader interests include GeoAI and AI for Science.",
+      answerZh: "我们研究单条时间序列如何变化，以及不同序列之间的关联如何随时间改变。我们用轻量模型高效分析时序与时空数据，也探索多模态学习和云边协同在时序分析中的应用。其他研究兴趣包括 GeoAI 和 AI for Science。",
+      aliases: ["CTS", "correlated time series", "相关时间序列", "research interests", "research directions", "research focus", "research areas", "what do you study", "what does the lab do", "what do you work on", "research topics", "研究方向", "研究兴趣", "做什么研究", "研究什么", "主要做什么", "时空挖掘", "research field", "what is your research about", "spatio temporal data mining", "spatial temporal mining", "研究啥方向", "研究领域", "研究啥", "时空数据挖掘", "科研方向"],
       links: [{ target: "research", label: "Research interests" }, { target: "publications-selected", label: "Selected publications" }]
     },
     identity: {
@@ -245,8 +253,8 @@
     email: {
       question: "What is your preferred email address?",
       questionZh: "请问怎么联系你？",
-      answer: "Email me at lzc@fzu.edu.cn. In Contact, you can copy the address or open a draft for your enquiry.",
-      answerZh: "我的邮箱是 lzc@fzu.edu.cn。你可以在 Contact 栏复制地址，也可以按咨询类型打开邮件草稿。",
+      answer: "Email me at lzc [at] fzu.edu.cn. In Contact, you can copy the address or open a draft for your enquiry.",
+      answerZh: "我的邮箱是 lzc [at] fzu.edu.cn。你可以在 Contact 栏复制地址，也可以按咨询类型打开邮件草稿。",
       aliases: ["email", "e mail", "contact", "reach you", "write to you", "get in touch", "mail address", "邮箱", "联系方式", "怎么联系", "邮件地址", "电邮", "联系您", "office email", "preferred email", "send you an email", "contact information", "联系老师", "联系方式是什么", "邮箱地址", "如何联系您", "怎么联系老师", "联系邮箱", "怎样联系您", "首选邮箱"],
       links: [{ target: "contact", label: "Email and contact details" }]
     },
@@ -281,7 +289,7 @@
       question: "Is funding available for students?",
       questionZh: "有没有学生奖学金或津贴？",
       answer: "The awards listed here support my research. This homepage does not specify a student stipend, scholarship amount or funded place for a particular intake. Please include your programme and intended start term if you want to ask about financial support.",
-      answerZh: "Research Support 栏列的是研究项目和荣誉。主页没有公布特定批次的奖学金、津贴金额或受资助学生名额。想咨询资助时，可在邮件里注明项目和计划入学学期。",
+      answerZh: "Honors & Funding 栏列的是荣誉和科研资助项目。主页没有公布特定批次的奖学金、津贴金额或受资助学生名额。想咨询资助时，可在邮件里注明项目和计划入学学期。",
       aliases: ["scholarship", "stipend", "studentship", "student funding", "funded position", "tuition", "financial support", "奖学金", "助学金", "补助", "津贴", "学费", "全奖", "funded phd", "phd funding", "financial aid", "financial assistance", "学生资助", "资助博士"],
       links: [{ source: "postgraduate-enquiry", label: "Enquire about student funding" }]
     },
@@ -313,7 +321,7 @@
       question: "Who were your research advisors?",
       questionZh: "你的导师有哪些？",
       answer: "My master’s advisor at Sichuan University was Jiancheng Lv. My Ph.D. supervisors at Aalborg University were Christian S. Jensen (a member of Academia Europaea and an ACM and IEEE Fellow), Dalin Zhang and Huan Li. I also worked with Hua Lu as a Postdoctoral Research Fellow, and Xing Chen mentors me at Fuzhou University.",
-      answerZh: "我的硕士导师是四川大学的 Jiancheng Lv。博士期间在奥尔堡大学由 Christian S. Jensen（欧洲科学院院士、ACM 和 IEEE 会士）、Dalin Zhang 和 Huan Li 指导。我也曾作为博士后研究员 与 Hua Lu 合作。目前在福州大学，Xing Chen 教授指导我的研究工作。",
+      answerZh: "我的硕士导师是四川大学的 Jiancheng Lv。博士期间在奥尔堡大学由 Christian S. Jensen（欧洲科学院院士、ACM 和 IEEE 会士）、Dalin Zhang 和 Huan Li 指导。我也曾作为博士后研究员与 Hua Lu 合作。目前在福州大学，Xing Chen 教授指导我的研究工作。",
       aliases: ["your advisor", "your supervisor", "your advisors", "phd supervisors", "who supervised", "doctoral advisor", "christian s jensen", "jiancheng lv", "xing chen", "huan li", "dalin zhang", "hua lu", "你的导师", "您的导师", "博士导师是谁", "硕士导师", "师从", "phd supervisor", "phd advisor", "your phd supervisor", "your current mentor", "who is your mentor", "who was your supervisor", "who was your phd advisor", "博士导师", "你的博导", "博士生导师是谁", "博士期间的导师"],
       links: [{ target: "about", label: "Academic background and advisors" }]
     },
@@ -352,10 +360,10 @@
     health: {
       question: "How does your work connect to orthodontics?",
       questionZh: "你们的研究怎样用到正畸领域？",
-      answer: "In work with dental researchers, we studied how to assess the midpalatal suture, the joint down the middle of the roof of the mouth. Its stage of maturation is relevant when clinicians consider expanding the upper jaw. Our Scientific Reports paper describes the assessment in detail.",
-      answerZh: "我们与口腔研究者合作，研究如何评估上腭中间的骨缝，也就是腭中缝。医生考虑是否进行上颌扩弓时，会关注这条骨缝的成熟程度。下面这篇 Scientific Reports 论文介绍了我们如何做这项评估。",
+      answer: "In work with dental researchers, we studied how to assess the midpalatal suture, the joint down the middle of the roof of the mouth. Its stage of maturation is relevant when clinicians consider expanding the upper jaw. Our International Dental Journal paper describes the assessment in detail.",
+      answerZh: "我们与口腔研究者合作，研究如何评估上腭中间的骨缝，也就是腭中缝。医生考虑是否进行上颌扩弓时，会关注这条骨缝的成熟程度。下面这篇发表于 International Dental Journal 的论文介绍了这项评估。",
       aliases: ["ai for science", "ai for health", "scientific data", "health", "healthcare", "interdisciplinary", "科学智能", "科学与健康", "医疗", "健康", "交叉研究", "交叉方向", "ai medicine", "health ai", "ai for healthcare", "医疗人工智能"],
-      links: [{ target: 'paper-midpalatal-suture', label: 'Read the Scientific Reports study', labelZh: '查看腭中缝评估论文' }, { target: 'publications-interdisciplinary', label: 'Interdisciplinary publications' }]
+      links: [{ target: 'paper-midpalatal-suture', label: 'Read the International Dental Journal paper', labelZh: '查看腭中缝评估论文' }, { target: 'publications-interdisciplinary', label: 'Interdisciplinary publications' }]
     },
     energy: {
       question: 'What can wind turbines and smart meters tell us?',
@@ -416,16 +424,16 @@
     meeting: {
       question: "Can I arrange a meeting or lab visit?",
       questionZh: "怎样预约讨论或来访？",
-      answer: "Email lzc@fzu.edu.cn with the topic you would like to discuss and a few possible times. The office is in Room 101-2, Building No. 3. No fixed visiting hours are listed on this page.",
-      answerZh: "可发邮件到 lzc@fzu.edu.cn，简要说明想讨论的问题和方便的时间。办公室在 3 号楼 101-2 室，主页没有列出固定接待时间。",
+      answer: "Email lzc [at] fzu.edu.cn with the topic you would like to discuss and a few possible times. The office is in Room 101-2, Building No. 3. No fixed visiting hours are listed on this page.",
+      answerZh: "可发邮件到 lzc [at] fzu.edu.cn，简要说明想讨论的问题和方便的时间。办公室在 3 号楼 101-2 室，主页没有列出固定接待时间。",
       aliases: ["appointment", "office hours", "arrange a meeting", "schedule a meeting", "meeting time", "预约", "约时间", "见面", "办公时间", "接待时间", "office open", "open for visitors", "book a visit", "visit your office", "参观实验室", "预约来访", "何时开门"],
       links: [{ target: "contact", label: "Office and email" }]
     },
     cv: {
       question: "Where can I find your CV?",
       questionZh: "怎样了解你的履历或获取个人简历？",
-      answer: "The Experience section lists my education and appointments. Publications, Research Support and Academic Service cover other parts of my academic record. If you need a CV document, you can contact me at lzc@fzu.edu.cn.",
-      answerZh: "Experience 中有我的教育和工作经历；论文、科研资助和学术服务分别列在对应栏目。如需简历文件，可以通过 lzc@fzu.edu.cn 联系我。",
+      answer: "The Experience section lists my education and appointments. Publications, Honors & Funding and Academic Service cover other parts of my academic record. If you need a CV document, you can contact me at lzc [at] fzu.edu.cn.",
+      answerZh: "Experience 中有我的教育和工作经历；论文、荣誉与科研资助、学术服务分别列在对应栏目。如需简历文件，可以通过 lzc [at] fzu.edu.cn 联系我。",
       aliases: ["your cv", "download cv", "your resume", "curriculum vitae", "academic cv", "您的简历", "老师的简历", "下载简历", "个人履历", "你的 cv", "老师的 cv", "your academic cv", "哪里有简历"],
       links: [{ target: "organizations", label: "Education and appointments" }]
     }
@@ -498,7 +506,7 @@
     curious: ['name', 'everyday', 'applications', 'career', 'talks', 'office']
   };
 
-  // Use the displayed titles and periods so the Guide stays in sync with Research Support.
+  // Use the displayed titles and periods so the Guide stays in sync with Honors & Funding.
   const grantNames = {
     'grant-moe': ['教育部国家海外引才专项', ['MOE', 'MOE talent programme', 'overseas talent recruitment', '教育部引才', '教育部海外引才', '海外引才专项']],
     'grant-nsfc': ['国家自然科学基金青年科学基金项目（C 类）', ['NSFC', 'Young Scientists Fund', '国自然', '国家自然科学基金', '青年科学基金', '国自然青年基金', '青基C', '青年基金']],
@@ -553,6 +561,59 @@
     'paper-e2usd': { href: 'https://arxiv.org/pdf/2402.14041', label: 'E2USD (PDF)' },
     'paper-lightcts': { href: 'https://arxiv.org/pdf/2302.11974', label: 'LightCTS (PDF)' }
   };
+  const repositories = {
+    'paper-movsemcl': 'MovSemCL',
+    'paper-rectsi': 'RECTSI',
+    'paper-lightcts': 'Artifact-LightCTS'
+  };
+
+  function addPaperTools(card, title, authors, venue, year, url) {
+    const tools = document.createElement("span");
+    tools.className = "paper-tools";
+    function addLink(label, href) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      link.setAttribute("aria-label", label + " for " + title);
+      tools.append(link);
+    }
+    if (paperPdfs[card.id]) {
+      addLink(card.id === "paper-movsemcl" ? "Extended PDF" : "PDF", paperPdfs[card.id].href);
+    }
+    if (repositories[card.id]) addLink("Code", "https://github.com/ryanlaics/" + repositories[card.id]);
+
+    const journal = venue === "IEEE TKDE" || venue === "SIGMOD";
+    const outlet = venue === "SIGMOD" ? "Proceedings of the ACM on Management of Data"
+      : venue === "IEEE TKDE" ? "IEEE Transactions on Knowledge and Data Engineering" : venue;
+    const bib = [
+      "@" + (journal ? "article" : "inproceedings") + "{Lai" + year + card.id.slice(6) + ",",
+      "  title = {{" + title.replace("⋆", "$\\star$") + "}},",
+      "  author = {" + authors.replace(/,\s*/g, " and ") + "},",
+      "  " + (journal ? "journal" : "booktitle") + " = {" + outlet + "},",
+      "  year = {" + year + "},",
+      "  url = {" + url + "}",
+      "}"
+    ].join("\n");
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "BibTeX";
+    copy.title = "Copy citation for " + title;
+    copy.setAttribute("aria-live", "polite");
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(bib);
+        copy.textContent = "Copied";
+        setTimeout(() => { copy.textContent = "BibTeX"; }, 1800);
+      } catch {
+        window.prompt("Copy BibTeX", bib);
+      }
+    });
+    tools.append(copy);
+    card.querySelector(".pub-badges").append(tools);
+  }
+
   const papers = [...document.querySelectorAll('#publications .pub-card[id]')].map(card => {
     const titleLink = card.querySelector('.pub-title a').cloneNode(true);
     titleLink.querySelector('.visually-hidden')?.remove();
@@ -561,6 +622,9 @@
     const venueYear = card.querySelector('.pub-venue').textContent.trim();
     const year = card.querySelector('time').dateTime;
     const venue = venueYear.replace(year, '').trim();
+    if (card.matches('[data-filters~="selected"]')) {
+      addPaperTools(card, title, authors, venue, year, titleLink.href);
+    }
     const [short, note, noteZh, aliases = []] = paperNotes[card.id] || [titleLink.querySelector('.paper-token')?.textContent.trim() || title, '', ''];
     const readingLink = paperPdfs[card.id] || {
       href: titleLink.href, label: short + ' (publication page)', labelZh: short + '（作品页面）'
@@ -692,7 +756,31 @@
       emphasis.textContent = keyword;
       paragraph.append(text.slice(0, offset), emphasis, text.slice(offset + keyword.length));
     }
-    result.replaceChildren(title, paragraph);
+    const emailLink = document.querySelector('.profile-email a');
+    for (const node of [...paragraph.childNodes]) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.data.includes(emailLink.textContent)) continue;
+      const [first, ...rest] = node.data.split(emailLink.textContent);
+      node.replaceWith(first, ...rest.flatMap(part => [emailLink.cloneNode(true), part]));
+    }
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'guide-clear';
+    clear.textContent = chinese ? '清除' : 'Clear';
+    clear.addEventListener('click', () => {
+      lastPaper = null;
+      result.replaceChildren();
+      input.value = '';
+      input.setCustomValidity('');
+      showQuestions();
+      input.focus();
+    });
+    result.replaceChildren(title, paragraph, clear);
+    requestAnimationFrame(() => {
+      const bounds = title.getBoundingClientRect();
+      if (bounds.top < 64 || bounds.bottom > window.innerHeight) {
+        form.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
     if (!resources.length) return;
     const links = document.createElement('div');
     links.className = 'guide-links';
@@ -833,6 +921,22 @@
     const asksForText = /\b(?:pdf|download|full ?text)\b|下载|全文|原文/.test(query) &&
       !/\b(?:code|datasets?|cv|resume)\b|代码|数据集|简历/.test(query);
     const referredPaper = namedPaper || (/\bit\b|\bthis (paper|work)\b|这篇|它|这项/.test(query) && papers.find(p => p.key === lastPaper));
+    if (referredPaper && /\b(?:code|github|repo|repository)\b|代码|开源|仓库/.test(query)) {
+      lastPaper = referredPaper.key;
+      const repo = repositories[lastPaper];
+      const note = repo
+        ? (chinese ? '这项工作的代码在下方 GitHub 仓库中。' : 'The code is available in the GitHub repository below.')
+        : (chinese ? '主页上没有这项工作的专用代码链接，可以查看我的 GitHub 或发邮件询问。' : 'No repository is linked for this work. You can browse my GitHub or email me.');
+      const links = repo
+        ? [{ href: 'https://github.com/ryanlaics/' + repo, label: repo + ' · GitHub' }]
+        : [{ source: 'guide-github', label: 'GitHub' }, { target: 'contact', label: 'Contact' }];
+      showReply(referredPaper.title, note, links, chinese);
+      return;
+    }
+    if (!namedPaper && /\bpatents?\b|专利/.test(query)) {
+      selectQuestion('paper-subtrajectory-patent', chinese);
+      return;
+    }
     if (referredPaper && asksForText) {
       lastPaper = referredPaper.key;
       const isPdf = Boolean(paperPdfs[referredPaper.key]);
