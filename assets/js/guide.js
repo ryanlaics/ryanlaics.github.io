@@ -601,11 +601,18 @@
     copy.textContent = "BibTeX";
     copy.title = "Copy citation for " + title;
     copy.setAttribute("aria-live", "polite");
+    let feedbackTimer;
+    copy.classList.add("bib-copy");
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(bib);
-        copy.textContent = "Copied";
-        setTimeout(() => { copy.textContent = "BibTeX"; }, 1800);
+        clearTimeout(feedbackTimer);
+        copy.textContent = "✓ Copied";
+        copy.classList.add("copied");
+        feedbackTimer = setTimeout(() => {
+          copy.textContent = "BibTeX";
+          copy.classList.remove("copied");
+        }, 1800);
       } catch {
         window.prompt("Copy BibTeX", bib);
       }
@@ -853,12 +860,6 @@
       input.focus();
     });
     result.replaceChildren(title, paragraph, clear);
-    requestAnimationFrame(() => {
-      const bounds = title.getBoundingClientRect();
-      if (bounds.top < 64 || bounds.bottom > window.innerHeight) {
-        form.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    });
     if (!resources.length) return;
     const links = document.createElement('div');
     links.className = 'guide-links';
@@ -1055,6 +1056,10 @@
     }
     keepSelection();
     answerQuery(query, chinese);
+    if (result.getBoundingClientRect().top > window.innerHeight - 64) {
+      input.blur();
+      result.scrollIntoView({block: "start"});
+    }
   });
   input.addEventListener('input', () => {
     input.setCustomValidity('');

@@ -48,11 +48,13 @@
   }
 
   function filterPublications(button) {
-    yearHeadings.forEach(heading => { heading.hidden = button.dataset.filter !== "all"; });
+    const years = new Set();
     const filter = button.dataset.filter;
     for (const card of publicationCards) {
       card.hidden = !matchesPublicationFilter(card, filter);
+      if (!card.hidden) years.add(card.querySelector("time").dateTime);
     }
+    for (const heading of yearHeadings) heading.hidden = years.size < 2 || !years.has(heading.textContent);
     for (const choice of filterButtons) {
       choice.setAttribute("aria-pressed", String(choice === button));
     }
