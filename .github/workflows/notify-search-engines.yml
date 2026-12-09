@@ -1,0 +1,41 @@
+name: Notify Search Engines (IndexNow & Baidu)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "zh/index.html"
+      - "sitemap.xml"
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages deployment
+        run: sleep 60
+
+      - name: Notify Bing & IndexNow
+        continue-on-error: true
+        run: |
+          curl -fsSL -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "www.zhichenlai.com",
+              "key": "2cc0fd03d3499801a6e55ed0b504714b",
+              "keyLocation": "https://www.zhichenlai.com/2cc0fd03d3499801a6e55ed0b504714b.txt",
+              "urlList": [
+                "https://www.zhichenlai.com/",
+                "https://www.zhichenlai.com/zh/"
+              ]
+            }'
+
+      - name: Notify Baidu (optional, requires BAIDU_PUSH_TOKEN secret)
+        if: ${{ secrets.BAIDU_PUSH_TOKEN != '' }}
+        continue-on-error: true
+        run: |
+          printf "https://www.zhichenlai.com/\nhttps://www.zhichenlai.com/zh/\n" | \
+            curl -fsSL -H "Content-Type: text/plain" --data-binary @- \
+              "http://data.zz.baidu.com/urls?site=https://www.zhichenlai.com&token=${{ secrets.BAIDU_PUSH_TOKEN }}"

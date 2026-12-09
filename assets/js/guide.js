@@ -901,7 +901,9 @@
     }
   }
 
-  function questionButton(key, chinese = false) {
+  const pageZh = document.documentElement.lang.toLowerCase().startsWith('zh');
+
+  function questionButton(key, chinese = pageZh) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'guide-choice';

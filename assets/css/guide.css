@@ -81,9 +81,7 @@
 }
 #guide-audience label:hover span { color: var(--accent-color); border-color: var(--accent-color); }
 #guide-audience input:checked + span { color: white; border-color: var(--accent-color); background: var(--accent-color); }
-#guide-audience input:focus-visible + span,
-.reader-guide :is(button, a, input[type="search"]):focus-visible,
-.contact-enquiries a:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+#guide-audience input:focus-visible + span, .reader-guide :is(button, a, input[type="search"]):focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 #guide-questions:not([hidden]), .guide-suggestions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max(200px, 30%)), 1fr));
@@ -157,10 +155,6 @@ html:not(.js) :is(#guide-audience, #guide-form) { display: none; }
 
 #research { scroll-margin-top: 76px; }
 
-.contact-enquiries { padding: 10px 14px; border-inline-start: 1px solid var(--ui-border); }
-@media (max-width: 679px) {
-  .contact-enquiries { border-inline-start: 0; border-top: 1px solid var(--ui-border); }
-}
 #email-templates .contact-kicker { margin: 0; }
 .enquiry-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .enquiry-actions a {
@@ -186,7 +180,7 @@ html:not(.js) :is(#guide-audience, #guide-form) { display: none; }
 #contact .contact-profiles .profile-links { flex: 0 1 auto; width: auto; gap: 2px; }
 #contact .profile-links a { width: 32px; height: 32px; justify-content: center; padding: 0; border: 0; }
 #contact .profile-links svg { width: 19px; height: 19px; }
-#contact .contact-enquiries { padding-block: 6px; }
+
 #recruitment .recruit-emphasis, #guide-answer .recruit-emphasis { color: var(--accent-color); font-weight: 700; }
 
 #contact #email-templates { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; }

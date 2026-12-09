@@ -12,6 +12,7 @@
   const mainContent = document.querySelector("#main-content");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const desktopNavigation = window.matchMedia("(min-width: 1000px)");
+  const isZh = document.documentElement.lang.toLowerCase().startsWith("zh");
 
   const publicationFilters = document.querySelector(".publication-filters");
   const publicationCards = [...document.querySelectorAll("#publication-list .pub-card")];
@@ -28,8 +29,29 @@
   profiles.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
   document.querySelector("#header .profile-meta").append(profiles);
 
+  const guideDetails = document.querySelector("#guide details");
+  let guideLoaded = false;
+  function loadGuide() {
+    if (guideLoaded || !guideDetails?.dataset.guideSrc) return;
+    guideLoaded = true;
+    const script = document.createElement("script");
+    script.src = guideDetails.dataset.guideSrc;
+    document.body.append(script);
+  }
+  if (guideDetails) {
+    const guideSummary = guideDetails.querySelector("summary");
+    guideSummary?.addEventListener("pointerdown", loadGuide, { once: true });
+    guideSummary?.addEventListener("keydown", loadGuide, { once: true });
+    guideDetails.addEventListener("toggle", () => {
+      if (guideDetails.open) loadGuide();
+    });
+    if (guideDetails.open) loadGuide();
+  }
   function revealGuide() {
-    if (location.hash === "#guide") document.querySelector("#guide details").open = true;
+    if (location.hash === "#guide" && guideDetails) {
+      guideDetails.open = true;
+      loadGuide();
+    }
   }
   revealGuide();
   window.addEventListener("hashchange", revealGuide);
@@ -59,8 +81,12 @@
       choice.setAttribute("aria-pressed", String(choice === button));
     }
     const count = button.querySelector(".filter-count").textContent;
-    publicationCount.textContent = filter === "all" ? count + " records" : count + " of " + publicationCards.length + " records";
-    publicationStatus.textContent = publicationCount.textContent + " shown.";
+    publicationCount.textContent = isZh
+      ? (filter === "all" ? count + " 项记录" : count + " / " + publicationCards.length + " 项记录")
+      : (filter === "all" ? count + " records" : count + " of " + publicationCards.length + " records");
+    publicationStatus.textContent = isZh
+      ? "当前显示 " + publicationCount.textContent + "。"
+      : publicationCount.textContent + " shown.";
   }
 
   const renamedPublicationFilters = {
@@ -85,7 +111,6 @@
 
   function revealPaper(card) {
     if (card.hidden) filterPublications(document.getElementById("publications-all"));
-    card.querySelector('.summary-toggle[aria-expanded="false"]')?.click();
   }
 
   // Preserve the reader's filter and place when following a cross-category link.
@@ -107,7 +132,7 @@
   });
 
   document.addEventListener("click", event => {
-    const link = event.target.closest('.read-next a, .guide-links a[href^="#paper-"], .guide-links a[href^="#grant-"]');
+    const link = event.target.closest('.guide-links a[href^="#paper-"], .guide-links a[href^="#grant-"]');
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(link.hash.slice(1));
     if (target) {
@@ -146,7 +171,7 @@
       headerToggleIcon.classList.toggle("bi-x", open);
     }
     headerToggleBtn.setAttribute("aria-expanded", String(open));
-    headerToggleBtn.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    headerToggleBtn.setAttribute("aria-label", open ? (isZh ? "关闭导航" : "Close navigation") : (isZh ? "打开导航" : "Open navigation"));
     sidebarContent.forEach((element) => {
       element.inert = isMobileDrawer() && !open;
     });
@@ -216,39 +241,6 @@
   }
 
   window.addEventListener("load", toggleScrollTop);
-  document.addEventListener("scroll", toggleScrollTop);
-
-  /* ------------------------------------------------------------------ *
-   * Scroll reveal (no library: one observer, one class)
-   * ------------------------------------------------------------------ */
-
-  const revealElements = [...document.querySelectorAll("[data-aos]")];
-  if (revealElements.length) {
-    revealElements.forEach((element) => {
-      const delay = element.dataset.aosDelay;
-      if (delay) element.style.transitionDelay = `${delay}ms`;
-      element.removeAttribute("data-aos-delay");
-    });
-    const revealAll = () => revealElements.forEach((element) => element.classList.add("aos-in"));
-    if (!("IntersectionObserver" in window) || reducedMotion.matches) {
-      revealAll();
-    } else {
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("aos-in");
-            revealObserver.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -8% 0px" }
-      );
-      revealElements.forEach((element) => revealObserver.observe(element));
-      reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) revealAll();
-      });
-    }
-  }
 
   /* ------------------------------------------------------------------ *
    * Scroll position for hash links and the workbench path
@@ -272,53 +264,66 @@
     }, 100);
   });
 
-  const navmenulinks = document.querySelectorAll(".navmenu a");
-  const pathBySection = new Map();
-  for (const link of navmenulinks) {
+  const navmenulinks = [...document.querySelectorAll(".navmenu a")];
+  const workbenchPaths = [...document.querySelectorAll(".workbench-path")];
+  const navEntries = navmenulinks.map((link) => {
     const id = link.hash.slice(1);
-    const label = document.getElementById(id)?.querySelector(".section-label");
-    pathBySection.set(id, label?.textContent.trim() || link.querySelector(".nav-label").textContent.toLowerCase());
-  }
+    const section = document.getElementById(id);
+    const label = section?.querySelector(".section-label");
+    return {
+      link,
+      id,
+      section,
+      path: `~/dig/${label?.textContent.trim() || link.querySelector(".nav-label").textContent.toLowerCase()}`,
+    };
+  });
 
   function navmenuScrollspy() {
     // The portrait and the guide share the first navigation entry.
-    let activeLink = navmenulinks[0];
+    let activeEntry = navEntries[0];
     const position = window.scrollY + 120;
-    navmenulinks.forEach((link) => {
-      const section = link.hash && document.getElementById(link.hash.slice(1));
-      if (section && section.offsetTop <= position) activeLink = link;
-    });
+    for (const entry of navEntries) {
+      if (entry.section && entry.section.offsetTop <= position) activeEntry = entry;
+    }
     // A short section near the footer may never reach the top of the viewport.
     if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      const requestedLink = [...navmenulinks].find((link) => link.hash === location.hash);
-      const requestedSection = requestedLink && document.getElementById(requestedLink.hash.slice(1));
-      activeLink = navmenulinks[navmenulinks.length - 1];
-      if (requestedSection) {
-        const top = requestedSection.getBoundingClientRect().top;
-        const anchorOffset = parseFloat(getComputedStyle(requestedSection).scrollMarginTop);
-        if (top >= anchorOffset - 2 && top < window.innerHeight) activeLink = requestedLink;
+      const requested = navEntries.find((entry) => entry.link.hash === location.hash);
+      activeEntry = navEntries[navEntries.length - 1];
+      if (requested?.section) {
+        const top = requested.section.getBoundingClientRect().top;
+        const anchorOffset = parseFloat(getComputedStyle(requested.section).scrollMarginTop);
+        if (top >= anchorOffset - 2 && top < window.innerHeight) activeEntry = requested;
       }
     }
-    if (activeLink) {
-      const sectionId = activeLink.hash.slice(1);
-      const path = `~/dig/${pathBySection.get(sectionId)}`;
-      document.querySelectorAll(".workbench-path").forEach((element) => {
-        if (element.textContent !== path) element.textContent = path;
-        element.title = path;
-      });
+    if (activeEntry) {
+      for (const element of workbenchPaths) {
+        if (element.textContent !== activeEntry.path) element.textContent = activeEntry.path;
+        element.title = activeEntry.path;
+      }
     }
-    navmenulinks.forEach((link) => {
-      const isActive = link === activeLink;
-      link.classList.toggle("active", isActive);
-      if (isActive) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+    for (const entry of navEntries) {
+      const isActive = entry === activeEntry;
+      entry.link.classList.toggle("active", isActive);
+      if (isActive) entry.link.setAttribute("aria-current", "location");
+      else entry.link.removeAttribute("aria-current");
+    }
+  }
+
+  let scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      scrollTicking = false;
+      toggleScrollTop();
+      navmenuScrollspy();
     });
   }
 
   window.addEventListener("load", navmenuScrollspy);
   window.addEventListener("hashchange", navmenuScrollspy);
   window.addEventListener("resize", navmenuScrollspy);
-  document.addEventListener("scroll", navmenuScrollspy);
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   document.addEventListener("keydown", (event) => {
     const quickNav = document.querySelector("#quick-nav");
@@ -352,10 +357,12 @@
       try {
         await navigator.clipboard.writeText(email);
         button.classList.add("copied");
-        if (copyStatus) copyStatus.textContent = "Email address copied.";
+        if (copyStatus) copyStatus.textContent = isZh ? "邮箱地址已复制。" : "Email address copied.";
       } catch {
         clearTimeout(copyResetTimer);
-        if (copyStatus) copyStatus.textContent = "Please copy the address above and replace [at] with @, removing the spaces.";
+        if (copyStatus) copyStatus.textContent = isZh
+          ? "请复制上方地址并将 [at] 替换为 @（去掉空格）。"
+          : "Please copy the address above and replace [at] with @, removing the spaces.";
       } finally {
         button.disabled = false;
       }
@@ -391,17 +398,17 @@
         search: normalize([title, meta, authors, chineseName, keywords, target.id].join(" "))});
     }
     for (const link of navmenulinks) {
-      indexRecord(document.getElementById(link.hash.slice(1)), "Sections",
+      indexRecord(document.getElementById(link.hash.slice(1)), isZh ? "栏目" : "Sections",
         link.querySelector(".nav-label").textContent.trim(), link.querySelector(".nav-index").textContent.trim());
     }
     for (const card of publicationCards) {
       const title = card.querySelector(".pub-title a").cloneNode(true);
       title.querySelector(".visually-hidden")?.remove();
-      indexRecord(card, "Publications", title.textContent.trim(),
+      indexRecord(card, isZh ? "论文成果" : "Publications", title.textContent.trim(),
         card.querySelector(".pub-venue").textContent.trim(), card.querySelector(".pub-authors").textContent.trim());
     }
     for (const card of document.querySelectorAll("#projects .pub-card[id]")) {
-      indexRecord(card, "Honors & Funding", card.querySelector(".pub-title").textContent.trim(),
+      indexRecord(card, isZh ? "荣誉与资助" : "Honors & Funding", card.querySelector(".pub-title").textContent.trim(),
         card.querySelector("time").textContent.trim());
     }
 
@@ -415,8 +422,10 @@
     function renderResults() {
       const raw = quickSearch.value.trim(), query = normalize(raw);
       const words = query.split(" ");
-      const matches = records.filter(r => raw ? query && words.every(word => r.search.includes(word)) : r.type === "Sections");
-      const score = r => r.name === query || (r.type === "Publications" && r.acronym === query) ? 4 : r.name.startsWith(query) ? 3 :
+      const sectionType = isZh ? "栏目" : "Sections";
+      const pubType = isZh ? "论文成果" : "Publications";
+      const matches = records.filter(r => raw ? query && words.every(word => r.search.includes(word)) : r.type === sectionType);
+      const score = r => r.name === query || (r.type === pubType && r.acronym === query) ? 4 : r.name.startsWith(query) ? 3 :
         r.name.includes(query) ? 2 : normalize(r.meta).includes(query) ? 1 : 0;
       if (raw) matches.sort((a, b) => score(b) - score(a));
       quickResults.replaceChildren();
@@ -432,7 +441,7 @@
           button.type = "button";
           button.dataset.target = "#" + r.target.id;
           const label = span("quick-result-label", r.title);
-          if (type === "Sections") button.append(span("quick-result-index", r.meta));
+          if (type === sectionType) button.append(span("quick-result-index", r.meta));
           else {
             const author = r.authors.split(",").find(a => words.some(w => w.length > 1 &&
               normalize(a).split(" ").some(part => part.startsWith(w))));
@@ -451,8 +460,11 @@
         }
       }
       quickResults.scrollTop = 0;
-      quickNav.querySelector(".quick-count").textContent = !raw ? "Try LightCTS, SIGMOD or NSFC" :
-        matches.length ? matches.length + (matches.length === 1 ? " match" : " matches") : "";
+      quickNav.querySelector(".quick-count").textContent = !raw
+        ? (isZh ? "试试 LightCTS、SIGMOD 或 国自然" : "Try LightCTS, SIGMOD or NSFC")
+        : matches.length
+          ? (isZh ? matches.length + " 条匹配" : matches.length + (matches.length === 1 ? " match" : " matches"))
+          : "";
       quickNav.querySelector(".quick-nav-empty").hidden = matches.length > 0;
     }
 
@@ -546,21 +558,22 @@
   const status = get("status"), manual = get("manual");
   const drafts = new Map();
   let current;
+  const isZh = document.documentElement.lang.toLowerCase().startsWith("zh");
   function field(value) {
-    const slots = Array.from(value.matchAll(/\[(?:your full|full|your) name\]/ig),
+    const slots = Array.from(value.matchAll(/\[(?:your full|full|your) name\]|\[(?:你的姓名|姓名)\]/ig),
       m => ({start: m.index, length: m[0].length, placeholder: m[0]}));
     return {value, slots};
   }
   for (const link of document.querySelectorAll(".enquiry-actions a")) {
     const url = new URL(link.href);
     const message = url.searchParams.get("body").replace(/\r\n/g, "\n")
-      .replace(/\[This template[^\]]+\]\n+/, "");
-    const title = link.title.split(" (")[0];
+      .replace(/\[(?:This template|此模板)[^\]]+\]\n+/, "");
+    const title = link.title.split(/\s*[\(（]/)[0];
     drafts.set(link.href, {
       recipient: url.pathname, title, name: "", student: link.id !== "collaboration-enquiry",
       subject: field(url.searchParams.get("subject")), body: field(message)
     });
-    link.title = title + " (preview and edit draft)";
+    link.title = title + (isZh ? "（预览并编辑草稿）" : " (preview and edit draft)");
     link.setAttribute("aria-haspopup", "dialog");
     link.setAttribute("aria-controls", dialog.id);
   }
@@ -577,8 +590,10 @@
     event.preventDefault();
     current = drafts.get(link.href);
     get("title").textContent = current.title;
-    get("help").textContent = "[This template is optional. Edit freely and replace any text in brackets" +
-      (current.student ? ". Attach your CV in your mail app.]" : ".]");
+    get("help").textContent = isZh
+      ? "[此模板仅供参考，可按自己的语言自由修改并替换方括号中的内容" + (current.student ? "，请在邮件客户端中附上个人简历。]" : "。]")
+      : "[This template is optional. Edit freely and replace any text in brackets" +
+        (current.student ? ". Attach your CV in your mail app.]" : ".]");
     name.value = current.name;
     subject.value = current.subject.value;
     body.value = current.body.value;
@@ -620,23 +635,29 @@
   name.addEventListener("input", refresh);
   get("close").addEventListener("click", () => dialog.close());
   get("copy").addEventListener("click", async () => {
-    const text = "Subject: " + subject.value + "\n\n" + body.value;
+    const text = (isZh ? "主题：" : "Subject: ") + subject.value + "\n\n" + body.value;
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = "Draft copied";
+      status.textContent = isZh ? "草稿已复制" : "Draft copied";
     } catch {
       manual.hidden = false;
       manual.value = text;
       manual.focus();
       manual.select();
-      status.textContent = "Copy the selected text.";
+      status.textContent = isZh ? "请复制已选中的文本。" : "Copy the selected text.";
     }
   });
 })();
 
 // Keep profile links independent of the institution labels, including on touchscreens.
 (() => {
-  const institutions = {
+  const isZh = document.documentElement.lang.toLowerCase().startsWith("zh");
+  const institutions = isZh ? {
+    SCU: "四川大学", AAU: "奥尔堡大学", fzu: "福州大学",
+    "hdu-logo": "杭州电子科技大学", "zju-logo": "浙江大学",
+    "tjut-logo": "天津理工大学", "dtu-logo": "丹麦科技大学",
+    UNSW: "新南威尔士大学"
+  } : {
     SCU: "Sichuan University", AAU: "Aalborg University", fzu: "Fuzhou University",
     "hdu-logo": "Hangzhou Dianzi University", "zju-logo": "Zhejiang University",
     "tjut-logo": "Tianjin University of Technology", "dtu-logo": "Technical University of Denmark",
@@ -659,7 +680,7 @@
   }
   tip.onpointerenter = () => clearTimeout(timer);
   tip.onpointerleave = leave;
-  for (const link of document.querySelectorAll("#organizations .advisor-with-logo")) {
+  for (const link of document.querySelectorAll(":is(#about, #organizations) .advisor-with-logo")) {
     const img = link.querySelector("img");
     const label = img && institutions[new URL(img.src).pathname.split("/").pop().split(".")[0]];
     if (!label) continue;
