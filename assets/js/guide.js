@@ -197,8 +197,8 @@
     biography: {
       question: 'Could you introduce yourself?',
       questionZh: '可以简单介绍一下你自己吗？',
-      answer: 'I grew up in Fuzhou, studied computer science in Chengdu, and completed my Ph.D. at Aalborg University in early 2025. I returned to Fuzhou later that year. I now lead DIG@FZU at Fuzhou University, where we study time series and spatio-temporal data, including what we can learn when measurements are missing.',
-      answerZh: '我在福州长大，到成都学习计算机科学，2025 年初在丹麦奥尔堡大学取得博士学位，同年年底回到福州。现在我在福州大学带领 DIG@FZU，研究时间序列与时空数据，包括观测不完整时仍能从数据中学到什么。',
+      answer: 'I grew up in Fuzhou, studied computer science in Chengdu, and completed my Ph.D. at Aalborg University. I returned to Fuzhou at the end of 2025. I now lead DIG@FZU at Fuzhou University, where we study time series and spatio-temporal data, including what we can learn when measurements are missing.',
+      answerZh: '我在福州长大，到成都学习计算机科学，在丹麦奥尔堡大学取得博士学位，2025 年底回到福州。现在我在福州大学带领 DIG@FZU，研究时间序列与时空数据，包括观测不完整时仍能从数据中学到什么。',
       aliases: ['about', 'about you', 'short bio', 'biography', 'introduce yourself', 'about zhichen lai', '人物简介', '介绍一下自己', '个人背景', '自我介绍'],
       links: [{ target: 'about', label: 'Read my full bio', labelZh: '阅读完整个人简介' }, { target: 'organizations', label: 'Education and appointments' }]
     },
@@ -312,8 +312,8 @@
     education: {
       question: "Where did you study computer science?",
       questionZh: "你的教育背景是什么？",
-      answer: "I earned my B.S. at UESTC in 2018 and my M.S. at Sichuan University in 2021, both in Chengdu. I completed my Ph.D. in Computer Science at Aalborg University in early 2025.",
-      answerZh: "我在成都完成本科和硕士学习，2018 年本科毕业于电子科技大学，2021 年硕士毕业于四川大学，2025 年初在丹麦奥尔堡大学获得计算机科学博士学位。",
+      answer: "I earned my B.S. at UESTC in 2018 and my M.S. at Sichuan University in 2021, both in Chengdu. I completed my Ph.D. in Computer Science at Aalborg University.",
+      answerZh: "我在成都完成本科和硕士学习，2018 年本科毕业于电子科技大学，2021 年硕士毕业于四川大学，在丹麦奥尔堡大学获得计算机科学博士学位。",
       aliases: ["education", "degrees", "where did you study", "where did you get your phd", "where did you do your phd", "alma mater", "academic background", "uestc", "sichuan university", "aalborg university", "学历", "教育背景", "毕业院校", "在哪读博", "哪里读博", "哪里毕业", "本科在哪", "博士毕业", "读书经历", "where did you get your doctorate", "doctoral degree", "academic journey", "在哪读的博士", "学位是在哪读", "就读学校", "求学经历", "where was your phd", "received your phd", "读博在哪"],
       links: [{ target: "organizations", label: "Education and experience" }]
     },
@@ -512,12 +512,13 @@
     'grant-nsfc': ['国家自然科学基金青年科学基金项目（C 类）', ['NSFC', 'Young Scientists Fund', '国自然', '国家自然科学基金', '青年科学基金', '国自然青年基金', '青基C', '青年基金']],
     'grant-zju': ['浙江大学区块链与数据安全全国重点实验室开放课题', ['ZJU open grant', 'Zhejiang University grant', 'blockchain and data security', 'open research grant', '浙大开放课题', '区块链开放课题', '浙大区块链', '浙大项目']],
     'grant-fujian': ['福建省高层次人才（C 类）', ['Fujian talent program', 'Fujian high-level talent', 'provincial talent', '福建省人才项目', '福建省高层次人才', '福建高层次人才', '福建省人才计划']],
-    'grant-qishan': ['福州大学旗山学者计划', ['Qishan Scholar', 'Qishan', '旗山学者', '旗山学者计划']]
+    'grant-qishan': ['福州大学旗山学者计划（海外引进）', ['Qishan Scholar', 'Qishan', '旗山学者', '旗山学者计划']]
   };
   for (const card of document.querySelectorAll('#projects .pub-card[id]')) {
     const title = card.querySelector('.pub-title').textContent.trim();
     const period = card.querySelector('time').textContent.trim();
     const [titleZh, aliases] = grantNames[card.id] || [title, []];
+    card.dataset.titleZh = titleZh;
     card.dataset.searchTerms = [titleZh, ...aliases].join(" ");
     entries[card.id] = {
       question: title, questionZh: titleZh,
@@ -901,9 +902,7 @@
     }
   }
 
-  const pageZh = document.documentElement.lang.toLowerCase().startsWith('zh');
-
-  function questionButton(key, chinese = pageZh) {
+  function questionButton(key, chinese = false) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'guide-choice';

@@ -8,13 +8,16 @@ Run `python3 -m http.server 8765 --bind 127.0.0.1` in this folder, then open htt
 
 ## Files
 
-- `index.html`: biography, publications, funding, experience, recruitment and contact.
-- `assets/css/site.css`: the whole design system — base/utilities, layout and print styles.
-- `assets/js/main.js`: section navigation, quick navigation and email copy.
-- `assets/img/`: portrait (`about-photo.webp`), WebP university logos, favicon and the social sharing card.
-- `assets/vendor/bootstrap-icons/`: a 16-glyph icon-font subset (no full icon set is shipped).
-- Scroll reveal is a small IntersectionObserver in `main.js`; no animation library is shipped.
-- `CNAME`: custom domain configuration.
+- `index.html` is the only homepage. It contains the academic records and fallback content.
+- `assets/css/` contains the base, editorial, guide and homepage styles in load order.
+- `assets/js/main.js` handles navigation, search, publication filters, advisor labels and contact tools.
+- `assets/js/guide.js` provides the bilingual Q&A, paper summaries and resources.
+- `assets/js/research.js` runs six interactive concept demos with synthetic examples.
+- `assets/js/funding.js` adds expandable Chinese titles to the honors and funding list.
+- `assets/js/journey.js` turns the chronological records into the academic journey. Keep its city and school metadata in the same order as the HTML records.
+- `assets/img/` contains the portrait, logos, favicon and social sharing card.
+- `assets/vendor/bootstrap-icons/` contains the local icon font subset.
+- `CNAME` sets the custom domain.
 
 No build step is required. There is no Bootstrap bundle any more: the handful of grid/utility
 classes the page uses live at the top of `site.css`. After editing CSS or JavaScript, update its
@@ -25,7 +28,7 @@ Deploy the contents of this folder with `index.html` at the site root.
 
 ## Navigation
 
-Use Command+K (Mac) or Ctrl+K to jump between sections. Publications opens with
+Use Command+K (Mac) or Ctrl+K to find sections, papers, grants, schools and advisors. Publications opens with
 six selected works. Readers can filter by topic or first authorship, or choose
 All for the full list. Records run from newest to oldest, with first-author
 works first within each year.
