@@ -29,6 +29,10 @@
   }
   #header .sitename, #header .sitename a:not(#name-audio), #header .profile-title {color:#fff8f4}
   #header .spoken-name {color:#f0d2cc}
+  #header #name-audio span {
+    background:#fff8f4;color:#571522;font-weight:650;
+    box-shadow:0 3px 12px #18060c52;
+  }
   #header .profile-meta {background:none; border:0; padding:0; box-shadow:none}
   #header .profile-meta .profile-group-role {color:#f0d2cc}
   #header .profile-meta .profile-email {border-color:#5f3038}
@@ -51,12 +55,15 @@
   .workbench-bar #quick-open:hover {border-color:var(--highlight)}
   #hero.hero.section {
     position:relative; isolation:isolate; overflow:hidden; border:0;
-    padding:0; background:radial-gradient(ellipse 45% 95% at 75% 56%,#a92332 0%,#761827 45%,transparent 90%),linear-gradient(115deg,#350e18,#5b101f);
+    padding:0;
+    background:radial-gradient(ellipse 50% 115% at 65% 55%,#9f1a32,transparent 88%),
+      linear-gradient(112deg,#260d18,#641122 55%,#410f20);
   }
   #hero.hero.section::before,#hero.hero.section::after {
     display:block; content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
   }
   #hero.hero.section::before {
+    background-color:transparent;
     background-image:linear-gradient(#ffd1ae12 1px,transparent 1px),linear-gradient(90deg,#ffd1ae12 1px,transparent 1px);
     background-size:42px 42px; mask-image:linear-gradient(90deg,transparent,#000 70%);
   }
@@ -85,15 +92,21 @@
   .hero-actions a:hover {transform:translateY(-2px);box-shadow:0 4px 22px #ff907f44;border-color:var(--highlight)}
   #guide.guide-section {background:#fcf7f6; border-bottom:1px solid #ecdad9; padding:0}
   #guide .reader-guide {border:0; border-radius:0; background:transparent; box-shadow:none; padding-inline:0}
-  #guide .reader-guide summary {min-height:60px}
+  #guide .reader-guide summary {min-height:48px}
   #guide-title svg {margin-right:6px}
   #guide .guide-toggle {background:transparent}
   #main-content .section-label {font-family:var(--default-font); font-weight:650; font-size:26px; letter-spacing:-.035em; padding:0}
   #main-content .section-label::after,#main-content .file-extension {display:none}
   #main-content .section-index {font:500 14px var(--mono-font); color:#a92332; opacity:1}
   #main-content .record-count {color:#746368}
-  #main-content .section:not(#hero,#guide) {background:white; padding-block:38px}
-  #about .content p {line-height:1.82;color:#302a30}
+  #main-content .section:not(#hero,#guide) {
+    background:white;
+    padding-block:clamp(14px,1.5vw,21px);--section-gap:10px;
+  }
+  #contact .contact-compact-shell {padding-block:0}
+  #contact .contact-compact-shell .contact-copyright {margin-top:9px;padding-top:0;row-gap:4px}
+  #about .content p {line-height:1.64;color:#302a30}
+  #about .content p + p {margin-top:11px}
   #about .content :is(a,a strong) {color:#a92332}
   #publications .publication-filters button {border-radius:6px}
   #publications .pub-venue {background:#fff4f2;border-color:#ecdad9}
@@ -129,9 +142,8 @@
   #hero .hero-university {font-size:13px}
   #hero .hero-university .university-en {font-size:14px}
   .hero-actions a {font-size:13px; padding:0 14px}
-  #main-content .section:not(#hero,#guide) {padding-block:27px}
   #main-content .section-label {font-size:22px}
-  #guide .reader-guide summary {min-height:52px}
+  #guide .reader-guide summary {min-height:46px}
 }
 @media print {
 }
@@ -154,7 +166,7 @@
 }
 @media screen and (max-width:740px) {
   .workbench-bar .workbench-path {display:none}
-  .workbench-bar #run-open {margin-left:auto}
+  .workbench-bar #quick-open {margin-left:auto}
   #hero .hero-topics span + span {text-indent:-.55em; overflow:hidden}
 }
 @media screen and (min-width:601px) and (max-width:740px) {
@@ -203,8 +215,13 @@
   @keyframes enter {from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:none}}
 }
 @media screen {
-  #hero .hero-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,45%);gap:22px;align-items:center}
-  .lab {position:relative; padding:24px 0; color:#fff3ec; min-width:0}
+  #hero .hero-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,48%);gap:18px;align-items:center}
+  .lab {
+    position:relative;min-width:0;margin:14px 0;padding:10px 16px;
+    border:1px solid #ffd5b550;border-radius:16px;color:#fff3ec;
+    background:linear-gradient(145deg,#401020,#240d18 65%,#321220);
+    box-shadow:inset 0 1px #fff3e213,0 12px 32px #21071344;
+  }
   .lab .viz-controls:not([hidden]) {position:static; transform:none; width:fit-content; margin:0 auto 16px; padding:2px}
   .lab .viz-controls button {padding-inline:10px; min-height:34px}
   .experiment:not([hidden]) {display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;min-height:248px}
@@ -216,7 +233,7 @@
   .experiment small {color:#ebc2bd;font-size:12px;line-height:1.6}
   .experiment a {color:white; text-decoration:underline;text-underline-offset:3px}
   .lab :focus-visible {outline:2px solid white;outline-offset:2px}
-  .experiment:not([hidden]) {animation:enter .35s ease-out}
+  @media (prefers-reduced-motion:no-preference) { .experiment:not([hidden]) {animation:enter .28s ease-out} }
   @media (prefers-reduced-motion:no-preference) {
     @keyframes flow {to {stroke-dashoffset:-18}}
   }
@@ -227,7 +244,7 @@
   #hero .hero-name .zh-name {display:inline-block;margin-left:4px}
   #hero .hero-role {max-width:none}
   #hero .hero-topics span {display:inline; text-indent:0}
-  .lab {border-top:1px solid #ffffff30; padding:16px 0 18px}
+  .lab {margin:0 0 12px}
   .lab .viz-controls:not([hidden]) {margin:0 auto 12px}
   .lab .viz-controls button {padding-inline:8px;font-size:11px}
   .experiment:not([hidden]) {min-height:208px;gap:5px 8px}
@@ -237,18 +254,21 @@
 /* Main studies and appointments, with two visits branching from Aalborg. */
 .journey {
   position:relative;margin:0; padding:0; border-radius:14px; overflow:hidden;
-  background:radial-gradient(ellipse at 72% 5%,#a92332,transparent 68%),
+  background:radial-gradient(ellipse at var(--station-x,72%) 12%,#a92332,transparent 56%),
     linear-gradient(120deg,#300b14,#650e20);
   color:#fff8f4;
 }
-.journey-plot {position:relative;height:232px;isolation:isolate}
+.journey-plot {position:relative;height:210px;isolation:isolate}
 .journey-plot::before {
-  position:absolute;content:"";inset:0;background:radial-gradient(#ffdeda39 .8px,transparent 1px) center/16px 16px;
+  position:absolute;content:"";inset:0;
+  background:radial-gradient(#ffdeda45 .8px,transparent 1px) center/16px 16px,
+    linear-gradient(#ffd6bd0a 1px,transparent 1px) center/64px 64px,
+    linear-gradient(90deg,#ffd6bd0a 1px,transparent 1px) center/64px 64px;
   mask-image:linear-gradient(to bottom,transparent,#000 40%,#000 70%,transparent);
 }
-.journey-plot svg {position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#f5b49b88}
-.journey-plot path {vector-effect:non-scaling-stroke;stroke-width:1.5}
-.journey-plot path:nth-child(2) {stroke-dasharray:4 4}
+.journey-plot .route-lines {position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#f5b49b88}
+.journey-plot .route-lines path {vector-effect:non-scaling-stroke;stroke-width:1.5}
+.journey-plot .route-lines path:nth-child(2) {stroke-dasharray:4 4;stroke:#ffd7af99}
 .journey-plot .journey-trace {
   stroke:#ffbf89;stroke-width:2;stroke-dasharray:1;filter:drop-shadow(0 0 4px #ff7458)
 }
@@ -282,12 +302,12 @@
 .travel-head button {border:1px solid #ffdbbd66;border-radius:20px;min-width:38px;height:38px;font-size:18px}
 .travel-head .tour {font:550 13px var(--default-font);padding:0 16px;background:#47091a55}
 .travel-head button:hover,.travel-head button[aria-pressed=true] {background:#a92332}
-.journey-plot {margin:0 12px 19px}
+.journey-plot {margin:0 12px 11px}
 .journey-plot button {z-index:1}
 .journey-plot button:hover img {transform:scale(1.08)}
 .travel-light {position:absolute;width:9px;height:9px;transform:translate(-50%,-50%);opacity:0;background:white;border-radius:50%;box-shadow:0 0 6px 3px #ffdf93,0 0 16px 5px #ff5739;pointer-events:none}
 .travel-info {background:#fffaf7;border:1px solid #eddad4;border-top:3px solid #a92332;border-radius:0 0 14px 14px;color:#33282b}
-.travel-record:not([hidden]) {display:grid;grid-template-columns:26% 1fr;gap:20px;padding:16px 22px}
+.travel-record:not([hidden]) {display:grid;grid-template-columns:26% 1fr;gap:18px;padding:11px 18px}
 .travel-place {border-right:1px solid #ebd7cf;padding-right:16px}
 .travel-place>span,#organizations .travel-record time {font:550 13px/1.5 var(--mono-font);color:#9b2331}
 #organizations .travel-place h3 {font:500 28px/1.1 var(--reader-serif);margin:4px 0 7px;color:#34151a}
@@ -297,17 +317,16 @@
 #organizations .travel-record .career-detail time {display:block;position:static;margin:0 0 4px}
 #organizations .travel-record .career-detail>a {display:block;font:650 18px/1.35 var(--default-font);color:#3c1920}
 #organizations .travel-record .career-detail a:hover {color:#a92332;text-decoration:underline}
-#organizations .travel-record .career-detail p {font:400 15px/1.45 var(--default-font);color:#483e44;margin:4px 0 0}
-#organizations .travel-record .career-detail .visit-context {font-size:13px;color:#845b60}
+#organizations .travel-record .career-detail p {font:400 15px/1.4 var(--default-font);color:#483e44;margin:3px 0 0}
 #organizations .travel-record .career-people a {color:#921e30}
 @media(max-width:740px){
-  .journey-plot {height:198px;margin:0 5px 16px}
+  .journey-plot {height:194px;margin:0 5px 12px}
   .journey-plot button {font-size:11px;transform:translate(-50%,-17px);min-width:40px}
   #organizations .journey-plot button img {width:34px;height:34px;padding:4px;outline-offset:2px}
-  .travel-head {padding:12px 10px 0;gap:6px}
+  .travel-head {padding:8px 10px 0;gap:6px}
   .travel-head .tour {padding:0 9px;font-size:12px}
   .travel-count {font-size:11px}
-  .travel-record:not([hidden]) {display:block;padding:12px 15px}
+  .travel-record:not([hidden]) {display:block;padding:10px 13px}
   .travel-place {border:0;border-bottom:1px solid #ebd7cf;margin-bottom:8px;padding:0 0 8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
   #organizations .travel-place h3 {font-size:23px;margin:0;order:-1}
   .travel-place p {font-size:15px;flex-basis:100%}
@@ -320,8 +339,8 @@
   .travel-record,.travel-record[hidden] {display:grid!important;grid-template-columns:25% 1fr;gap:20px;padding:12px 0;min-height:0;break-inside:avoid}
 }
 @media screen and (min-width:741px) {
-  .travel-head {position:absolute;top:144px;left:2.5%;z-index:2;padding:0;gap:7px}
-  .travel-head .travel-count {margin:0 3px;font-size:12px}
+  .travel-head {padding:9px 18px 0;gap:7px}
+  .travel-head .travel-count {margin:0 3px 0 auto;font-size:12px}
   .travel-head button {min-width:32px;height:34px}
   .travel-head .tour {width:116px;padding:0 10px}
 }
@@ -332,13 +351,13 @@
   .tour-progress {height:3px;transform-origin:left;background:linear-gradient(90deg,#d84242,#ffcf85);box-shadow:0 0 8px #ff984585}
   .travel-info {border-top:0;display:grid}
   .travel-info .travel-record {grid-area:1/1}
-  .travel-info .travel-record[hidden] {display:grid!important;visibility:hidden;grid-template-columns:26% 1fr;gap:20px;padding:16px 22px}
+  .travel-info .travel-record[hidden] {display:grid!important;visibility:hidden;grid-template-columns:26% 1fr;gap:18px;padding:11px 18px}
   .travel-light {left:0;top:0;margin:-4.5px 0 0 -4.5px;will-change:transform}
   .journey-plot .journey-trace {filter:none}
 }
 @media screen and (max-width:740px) {
   .travel-head .tour {width:108px}
-  .travel-info .travel-record[hidden] {display:block!important;padding:12px 15px}
+  .travel-info .travel-record[hidden] {display:block!important;padding:10px 13px}
 }
 
 /* One shared diagram frame keeps navigation and paper links still while switching. */
@@ -408,7 +427,7 @@
 /* Honors and funding */
 #projects .funding-list .pub-card {
   display:grid;grid-template-columns:26px minmax(0,1fr) auto;
-  align-items:center;padding:14px 6px;gap:0 12px;
+  align-items:center;padding:10px 6px;gap:0 12px;
   cursor:pointer;transition:background-color .18s;
 }
 #projects .funding-list .pub-body {display:contents}
@@ -423,7 +442,7 @@
 .funding-name:focus-visible {outline:2px solid #a92332;outline-offset:3px}
 #projects .funding-list .pub-card:is(:hover,:focus-within,.funding-open) {background:#fff8f4}
 @media(max-width:640px) {
-  #projects .funding-list .pub-card {grid-template-columns:24px minmax(0,1fr);padding:12px 0;column-gap:10px}
+  #projects .funding-list .pub-card {grid-template-columns:24px minmax(0,1fr);padding:9px 0;column-gap:10px}
   #projects .funding-list .pub-year-col {grid-area:3/2;text-align:left;line-height:1.2;margin-top:4px}
   .funding-name {width:100%;justify-content:space-between}
 }
@@ -449,112 +468,33 @@
   #organizations .journey-plot :is(#experience-ntnu,#experience-unsw) img {width:28px;height:28px;padding:4px}
 }
 
-/* Research launcher and spatial query overlay */
-#run-open {
-  flex:none;width:38px;height:35px;margin-right:-8px;border:1px solid #985054;
-  border-radius:7px;background:#501826;color:#ffcf94;font:600 16px var(--mono-font);
-}
-#run-open:is(:hover,:focus-visible) {border-color:#ffcf94;background:#832339}
 #quick-nav-results .run-command {font:600 14px var(--mono-font);color:#921b2d}
 .run-command .quick-result-meta {font:400 13px/1.5 var(--default-font)}
-#hero .sensor-field {
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  z-index:-1;opacity:0;transition:opacity .25s;
-}
-#hero .sensor-field.tracking {opacity:.52}
-#hero .sensor-field circle:last-child {opacity:.55}
 .journey-plot .travel-tail {stroke:#ffe6ac;stroke-width:3;stroke-linecap:round;stroke-dasharray:.14 1;opacity:0}
 @media screen and (max-width:380px) {
   .main .workbench-bar {gap:8px;padding-left:12px}
-  #run-open {margin-right:0}
 }
-@media screen and (prefers-reduced-motion:no-preference) {
-  #run-open span {animation:prompt-blink 1s steps(2,end) 4}
-  #run-open:hover span {animation:prompt-blink .7s steps(2,end) infinite}
-  .lab .viz-controls button[aria-pressed=true] {box-shadow:inset 0 -2px #ffca89}
-  .experiment:not([hidden]) svg {animation:read-model .55s ease-out}
-  .journey-plot button[aria-pressed=true]::before {
-    content:"";position:absolute;left:50%;top:0;width:42px;aspect-ratio:1;
-    border-radius:50%;border:1px solid #ffdb96;pointer-events:none;
-    animation:arrival .85s ease-out both;
-  }
-  .journey-plot :is(#experience-ntnu,#experience-unsw)::before {width:34px}
-  @media (max-width:740px) {
-    .journey-plot button[aria-pressed=true]::before {width:34px}
-    .journey-plot :is(#experience-ntnu,#experience-unsw)::before {width:28px}
-  }
-}
-@keyframes prompt-blink {50% {opacity:0}}
-@keyframes read-model {from {clip-path:inset(-5% 100% -5% -5%)} to {clip-path:inset(-5%)}}
-@keyframes arrival {
-  from {transform:translateX(-50%) scale(1.15);opacity:.95}
-  to {transform:translateX(-50%) scale(1.95);opacity:0}
-}
-
-/* The projection sits below the lab so labels never cover the research diagram. */
 @media screen {
-  #hero.hero.section {flex-direction:column}
-  .data-stage {
-    position:relative;isolation:isolate;width:100%;height:124px;
-    background:linear-gradient(transparent,#240710d9);
-  }
-  .data-stage.expanded {height:clamp(210px,34vh,360px)}
-  .data-stage canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .stage-tools {position:absolute;inset:auto 3% 5px;display:flex;align-items:center;gap:7px}
-  .stage-label {margin-right:auto;color:#ffdbb1;font:11px/1.3 var(--mono-font);letter-spacing:.08em;text-transform:uppercase}
-  .stage-label::before {content:"▸ ";color:#ff9975}
-  .stage-tools button {
-    display:grid;place-items:center;border:1px solid #ffdab845;background:#380d1a;
-    color:#ffe1b1;width:34px;height:32px;border-radius:7px;font-size:12px;flex:none;
-  }
-  .stage-tools button:is(:hover,:focus-visible,[aria-expanded=true]) {background:#962237;border-color:#ffb478}
-  .journey-plot .travel-tail {stroke-width:4;stroke:#fff6cf}
-  .journey-plot .travel-light {box-shadow:0 0 6px 4px #fff5b3,0 0 22px 10px #ff5739}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .data-stage {transition:height .38s ease}
-  .journey-plot button[aria-pressed=true]::before {border:2px dashed #ffdc93;animation:arrival 1.15s ease-out both}
-}
-@media print {.data-stage {display:none}}
-
-/* Interactive reading controls */
-@media screen {
-  .funding-toggle,.funding-toggle>span:first-child,.service-switch {display:flex;align-items:center;gap:12px}
-  .funding-toggle,.service-switch button,.talk-hosts button {
+  .funding-toggle,.talk-hosts button {
     border:1px solid #e4c8c9;background:#fffafa;color:#851d2a;font:500 13px var(--default-font);
     border-radius:7px;min-height:35px;padding:6px 12px;
   }
-  .funding-toggle,.service-switch {margin:0 0 13px}
-  .funding-toggle>span:first-child {gap:3px}
-  .funding-toggle i {width:5px;height:13px;transform:skew(-14deg);background:#e5bec0}
-  .funding-toggle .lit {background:#b2152c;box-shadow:0 0 6px #cb253651}
-  #projects .funding-list .pub-card {position:relative}
-  #projects .funding-open {box-shadow:inset 0 -2px #ae2433}
-  .service-switch {gap:6px;flex-wrap:wrap}
-  .service-switch button[aria-pressed=true],.talk-hosts button[aria-pressed=true] {
-    color:#fff;background:linear-gradient(115deg,#601223,#b72337);border-color:#8e1d2d;
-  }
-  #service .service-list .service-muted {display:none}
-  .venue-chip {display:inline-block;font-weight:500;color:#71202e}
-  .venue-chip:hover {color:#ac0c25;background:#ffe6de;box-shadow:0 0 0 3px #ffe6de;border-radius:2px}
+  #projects .section-title > .container {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+  #projects .section-title h2 {flex:1 1 auto}
+  .funding-toggle {margin:0}
+  #publications {--record-space:9px}
+  #publications .publication-filters {margin-bottom:6px;gap:5px}
+  #publications .publication-filters button {padding-inline:8px;gap:4px}
+  #publications .publication-year {padding-block:8px 2px}
+  #publications .record-table .pub-card {row-gap:3px}
+  #publications .paper-summary {margin-block:5px 0}
   .talk-hosts button {min-height:30px;padding:3px 6px}
   .host-name:not(:empty) {display:block;margin-top:10px;font:13px/1.6 var(--mono-font);color:#8b1f2c}
   .host-name:not(:empty)::before {content:"↳ "}
-  :is(.service-switch,.talk-hosts) button:hover,.funding-toggle:hover {border-color:#ab2635}
-}
-@media screen and (prefers-reduced-motion:no-preference) {
-  .funding-open .funding-logo {animation:seal-in .52s ease-out}
-  .funding-open .funding-zh,.host-name:not(:empty) {animation:read-model .42s ease-out}
-  .funding-toggle i,.service-switch button {transition:transform .24s,background-color .24s}
-  .funding-toggle .lit {transform:skew(-14deg) scaleY(1.32)}
-  #publications .paper-summary:not([hidden]) {animation:enter .3s ease-out,read-model .38s ease-out}
-  @keyframes seal-in {0% {transform:rotateY(90deg) scale(.6)} 65% {transform:rotateY(-16deg) scale(1.2)}}
-}
-@media(max-width:540px) {
-  .service-switch button {font-size:12px;padding-inline:8px}
+  .talk-hosts button:hover,.funding-toggle:hover {border-color:#ab2635}
 }
 @media print {
-  .series-overview,.service-switch,.funding-toggle,.host-name {display:none}
+  .funding-toggle,.host-name {display:none}
   .talk-hosts button {background:none;border:0;color:inherit;font:inherit;padding:0}
 }
 
@@ -583,67 +523,282 @@
   @keyframes mark-suture {from {stroke-dasharray:1;stroke-dashoffset:1} to {stroke-dasharray:1;stroke-dashoffset:0}}
 }
 
-/* Research map above the independently filtered publication list. */
+/* City illustrations occupy the space opposite the two visiting appointments. */
 @media screen {
-  .series-overview {
-    margin:0 0 18px;border-radius:12px;overflow:hidden;color:#fff6ef;
-    background:radial-gradient(ellipse at 83% 0,#942338,transparent 70%),#390f1b;
+  .journey-plot .city-sketch {
+    position:absolute;left:2%;bottom:1%;width:35%;height:44%;pointer-events:none;
+    fill:none;stroke:#ffd694;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;
   }
-  .series-overview summary {
-    display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 18px;
-    font:600 18px/1.4 var(--default-font);
+  .city-sketch .horizon {stroke:#ffbca6;opacity:.38}
+  .city-sketch .water {opacity:.58;stroke-width:1}
+  .city-sketch [data-city] {opacity:0}
+  .city-sketch .visible-city {opacity:.91}
+  .journey-plot button {--seal:42px}
+  .journey-plot :is(#experience-ntnu,#experience-unsw) {--seal:34px}
+  .journey-plot button::before {
+    content:"";position:absolute;top:-8px;left:50%;width:calc(var(--seal) + 16px);
+    transform:translateX(-50%);aspect-ratio:1;border-radius:50%;opacity:0;
+    background:repeating-conic-gradient(from 5deg,#ffe4a8 0 42deg,transparent 42deg 90deg);
+    mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1.5px));
+    pointer-events:none;
   }
-  .series-overview summary::-webkit-details-marker {display:none}
-  .series-overview summary span {color:#ffcd9d;font:12px var(--mono-font)}
-  .series-overview summary::after {content:"+";margin-left:auto}
-  .series-overview[open] summary::after {content:"−"}
-  .research-branches {display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:0 18px 16px}
-  .area-list {display:grid;gap:5px;align-content:center}
-  .area-list button {
-    display:flex;align-items:center;justify-content:space-between;position:relative;
-    gap:6px;padding:8px 10px;min-height:36px;text-align:left;background:#ffffff09;
-    color:#ffe8df;border:1px solid #ffd5ca36;border-radius:7px;font:13px var(--default-font);
-  }
-  .area-list strong {font-weight:500}
-  .area-list span {font:12px var(--mono-font);opacity:.85}
-  .area-list button:first-child strong {font-size:16px;font-weight:650}
-  .area-list button:first-child {border-color:#ffce89}
-  .area-list button:hover {border-color:white}
-  .area-list button[aria-pressed=true] {background:#ffda9c;color:#501123}
-  .area-list button[aria-pressed=true]::after {
-    content:"";position:absolute;left:100%;width:26px;height:2px;pointer-events:none;
-    background:linear-gradient(90deg,#ffda9c,transparent);transform-origin:left;
-  }
-  .series-nodes {display:flex;align-content:center;flex-wrap:wrap;gap:6px}
-  .series-nodes button {
-    background:#370b1680;border:1px solid #ffdab747;border-radius:6px;
-    min-height:33px;padding:6px 10px;color:#ffede5;font:500 13px var(--default-font);
-    max-width:100%;overflow-wrap:anywhere;
-  }
-  .series-nodes button[aria-pressed=true] {background:#ffda9c;color:#501123;box-shadow:0 0 15px #ffab6038}
-  .series-preview {
-    display:flex;gap:14px;align-items:center;justify-content:space-between;text-align:left;
-    width:100%;background:#21071152;border:0;border-top:1px solid #ffcb9d38;
-    padding:10px 18px;color:#fff5ec;min-height:66px;font:14px/1.55 var(--default-font);
-  }
-  .series-preview strong {white-space:nowrap;color:#ffda9c;font-size:13px}
-  .series-preview:hover strong {text-decoration:underline}
-  .series-overview :focus-visible {outline:2px solid white;outline-offset:-2px}
+  .journey-plot button[aria-pressed=true]::before {opacity:1}
+  .journey-plot button[aria-pressed=true] span {color:#ffe7ad}
+  .journey-plot button:hover::before {opacity:.75}
+  .journey-plot button {row-gap:7px}
+  .journey-plot button span {margin-top:-3px}
+  .journey .travel-head button {border-radius:9px;border-color:#ffdabb55;background:#34081759}
+  .journey .travel-head button:hover {background:#8a2233;border-color:#ffcf98}
+  .journey .travel-head .tour[aria-pressed=true] {color:#ffe4ac;border-color:#ffda9180}
+  .journey .travel-count {letter-spacing:.08em;color:#ffe1b3}
+  .journey .travel-info {background:linear-gradient(110deg,#fff6ef,#fffdfc 55%);border-color:#edd9cf}
+  .travel-place {border-image:linear-gradient(#a92332,#e7cfc6 46%,transparent) 1}
 }
-@media screen and (max-width:640px){
-  .series-overview summary,.series-preview,.research-branches {padding-inline:12px}
-  .research-branches {grid-template-columns:1fr;gap:12px}
-  .area-list {grid-template-columns:1fr 1fr}
-  .area-list button {padding:6px;font-size:12px}
-  .area-list button:first-child strong {font-size:14px}
-  .area-list button[aria-pressed=true]::after {display:none}
-  .series-nodes button {font-size:12px;padding:5px 7px}
-  .series-preview {display:grid;gap:5px;font-size:13px}
+@media screen and (max-width:740px) {
+  .journey-plot button {--seal:34px}
+  .journey-plot :is(#experience-ntnu,#experience-unsw) {--seal:28px}
+  .journey-plot .city-sketch {height:39%;left:1%;width:37%;stroke-width:2}
+  .travel-place {border-image:none}
+}
+@media screen and (max-width:480px) {
+  .journey-plot .city-sketch {stroke-width:2.7}
+  .journey-plot .city-sketch .horizon {opacity:.25}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  .series-nodes button {transition:background .18s,color .18s,box-shadow .18s}
-  .area-list button[aria-pressed=true]::after {animation:branch-in .35s ease-out}
-  .series-overview[open] .series-nodes button {animation:enter .28s ease-out}
-  @keyframes branch-in {from {transform:scaleX(0)}}
+  .city-sketch [data-city] {transition:opacity .24s ease}
+  .city-sketch .visible-city {animation:city-draw .64s ease-out}
+  .journey-plot button[aria-pressed=true]::before {animation:seal-lock .5s ease-out}
+  @keyframes city-draw {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+  @keyframes seal-lock {
+    from {transform:translateX(-50%) rotate(-55deg) scale(1.23);opacity:.2}
+    to {transform:translateX(-50%) rotate(0) scale(1);opacity:1}
+  }
 }
-@media screen {.series-nodes button:hover {border-color:#ffd59a}}
+
+/* The signature uses the same LZC trajectory as the movement demo. */
+.identity-route {display:none}
+@media screen {
+  #hero .identity-route {
+    display:block;position:absolute;pointer-events:none;bottom:0;left:0;width:min(59%,790px);
+    height:auto;opacity:.76;z-index:-1;mask-image:linear-gradient(90deg,#000 70%,transparent);
+  }
+  .route-glint {opacity:0}
+  #hero .hero-university {color:#ffe7dd;align-items:center}
+  #hero .hero-university img {width:34px;height:34px}
+  #hero .hero-university [lang="zh-CN"] {border-color:#f6b5ad63;letter-spacing:.07em}
+  #hero .hero-name .zh-name {color:#ffcfb8;white-space:nowrap}
+  #hero .hero-role {color:#ffeae3}
+  #hero .hero-topics {color:#ffcb94}
+  #hero .hero-actions a {border-radius:8px;transition:transform .2s,box-shadow .2s}
+  #hero .hero-actions a:first-child {box-shadow:0 4px 16px #20071433}
+  #hero .hero-actions a:last-child {background:#35081966}
+  .lab .viz-controls:not([hidden]) {
+    background:#20081399;backdrop-filter:none;border-color:#f7b49f30;
+    padding:3px;gap:2px;margin:0 0 9px;border-radius:10px;
+  }
+  .lab .viz-controls button {color:#f3cbc8;font-weight:550;border-radius:7px}
+  .lab .viz-controls button[aria-pressed=true] {
+    color:#4d0919;background:linear-gradient(115deg,#ffe4bb,#ffbf8f);
+    box-shadow:0 2px 10px #ffb07622;
+  }
+  #hero .experiment h2 {display:flex;align-items:center;gap:8px;font-weight:600}
+  #hero .experiment h2::before {
+    content:attr(data-number);color:#ffc489;font:500 12px var(--mono-font);
+    padding-right:8px;border-right:1px solid #ffca8959;
+  }
+  .lab .experiment svg {
+    border-radius:9px;background:
+      radial-gradient(#ffccae1f .8px,transparent 1px) center/15px 15px,
+      linear-gradient(110deg,#230b1788,#631d302e);
+    box-shadow:inset 0 0 0 1px #ffc89e19;
+  }
+  .lab .experiment:not([hidden]) {gap:6px}
+  .lab .insight {color:#f8e6df;min-height:4.44em}
+  .lab-action button {background:#552433;border-color:#ffcead55}
+  .lab-action button:hover {background:#803044}
+  .lab-action button[aria-pressed=true] {background:#ffd6a1;color:#531120}
+  .lab-action .choice span {color:#f5d2ca}
+  .lab .guide-links {padding-top:8px;border-top:1px solid #f8bba72b;color:#dfb9b9;line-height:1.5}
+  .lab .guide-links a {color:#ffd299;text-decoration:none}
+  .lab .guide-links a:hover {text-decoration:underline}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .route-glint {stroke-dasharray:58 900;animation:signature-run 2.6s ease-out .3s both}
+  @keyframes signature-run {from {stroke-dashoffset:60;opacity:0} 25%,70% {opacity:1} to {stroke-dashoffset:-800;opacity:0}}
+}
+@media screen and (max-width:1150px) {
+  .lab {padding:10px 11px 12px}
+  .lab .viz-controls button {font-size:11px}
+  .lab-action button {padding-inline:5px;min-width:25px}
+  #hero .hero-topics {font-size:15px}
+}
+@media screen and (max-width:740px) {
+  #hero .identity-route {display:none}
+  #hero .hero-copy {padding-block:17px}
+  #hero .hero-actions {margin-top:16px}
+  #hero .hero-university {margin-bottom:10px}
+  #hero .hero-layout {padding-top:1px}
+  #hero .hero-university img {width:28px;height:28px}
+  .lab {max-width:540px;margin-inline:auto}
+  #hero .hero-topics {font-size:14px}
+}
+@media screen and (max-width:420px),(min-width:741px) and (max-width:880px),(min-width:1000px) and (max-width:1140px) {
+  .lab .lab-action {min-height:54px}
+  #sensor .choice {display:grid;grid-auto-flow:column;grid-template-rows:auto auto;gap:3px}
+  #sensor .choice span {display:block;grid-column:1/-1;grid-row:1;font:11px var(--mono-font)}
+  #sensor .choice button {grid-row:2;min-width:28px}
+  #hero .experiment h2 {font-size:15px}
+  .lab .viz-controls button {font-size:10.5px}
+  .lab-action button {min-width:24px;font-size:11px}
+}
+@media screen and (max-width:370px) {
+  .lab {padding:8px}
+  .lab .viz-controls button {font-size:10px;white-space:normal;line-height:1.2}
+  .lab .experiment svg {height:108px}
+  .lab-action {gap:5px}
+  #sensor .choice button {min-width:26px}
+  #trip .lab-action label {font-size:0;gap:0}
+  #hero .experiment h2 {font-size:14px;gap:5px}
+  #hero .experiment h2::before {padding-right:5px;font-size:11px}
+}
+
+/* Academic service */
+#service .service-list > div {
+  grid-template-columns:minmax(192px,23%) minmax(0,1fr);
+  align-items:center;gap:16px;padding:12px 0;
+}
+#service .service-list dt {
+  position:relative;display:block;padding-left:54px;
+  color:#31151d;font:600 16px/1.4 var(--default-font);
+}
+#service .service-list dt::before {content:none}
+#service .service-list dt svg, #contact .contact-kicker svg {
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;padding:9px;border-radius:11px;
+  color:#a92332;background:#fdf1ef;border:1px solid #f4dcd7;
+}
+#service .service-list dt span {
+  display:block;margin:2px 0 0;color:#805058;
+  font:450 12px/1.45 var(--default-font);
+}
+#service .service-list dd {
+  padding-left:22px;border-left:1px solid #eddad7;min-width:0;
+  font:500 14px/1.65 var(--default-font);color:#362b32;
+}
+.service-venues {
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 0;
+  list-style:none;padding:0;margin:0;
+}
+.service-venues li {
+  display:inline-flex;align-items:center;position:relative;padding-right:22px;
+}
+.service-venues li:not(:last-child)::after {
+  content:"";position:absolute;right:9px;width:3px;height:3px;
+  border-radius:50%;background:#ca8085;
+}
+.service-venues li:last-child {padding-right:0}
+.ieee-venues {display:flex;gap:12px;align-items:baseline}
+.ieee-venues strong {color:#9e1e2f;letter-spacing:.03em;font-size:13px}
+.other-journals {font-weight:400;color:#57474e;margin-top:4px}
+#service .talk-hosts {gap:4px 15px}
+#service .talk-hosts li {gap:6px}
+#service .talk-hosts img {width:23px;height:23px}
+#service .talk-hosts button {
+  border:0;border-radius:0;min-height:34px;color:inherit;background:none;
+  padding:0;font:inherit;text-decoration:underline dotted #c7a4a6;
+  text-underline-offset:4px;
+}
+#service .talk-hosts abbr {cursor:pointer}
+#service .talk-hosts button:is(:hover,:focus-visible,[aria-pressed=true]) {
+  color:#a92332;text-decoration:underline;
+}
+@media screen and (max-width:760px),screen and (min-width:1000px) and (max-width:1080px) {
+  #service .service-list > div {grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}
+  #service .service-list dt {display:flex;align-items:center;gap:5px 10px;padding-left:0;font-size:15px}
+  #service .service-list dt svg, #contact .contact-kicker svg {position:static;transform:none;width:32px;height:32px;padding:6px;border-radius:9px}
+  #service .service-list dt span {margin:0 0 0 auto}
+  #service .service-list dd {border:0;padding-left:0;font-size:13px}
+  #service .talk-hosts {gap:2px 12px}
+  .service-venues li {padding-right:16px}
+  .service-venues li:not(:last-child)::after {right:7px}
+}
+@media (max-width:540px) {
+  #service .section-title .record-count {display:none}
+  .other-journals {display:block}
+  .other-journals li {display:block;padding:0}
+  .other-journals li::after {display:none}
+}
+
+/* Contact shares its label column and icon treatment with Academic Service. */
+@media screen {
+  #contact .contact-panel {
+    --record-rule:#e5e8ec;
+    display:block;border:0;border-top:1px solid var(--record-rule);
+    background:transparent;border-radius:0;box-shadow:none;
+  }
+  #contact .contact-panel > .contact-summary {display:block;padding:0;border:0}
+  #contact #email-templates,#contact .office-plaque {
+    display:grid;grid-template-columns:minmax(192px,23%) minmax(0,1fr);
+    gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--record-rule);
+  }
+  #contact .office-plaque .office-heading {display:block}
+  #contact #email-templates .contact-kicker,#contact .office-plaque .contact-kicker {
+    display:flex;position:relative;align-items:center;min-height:40px;margin:0;padding-left:54px;
+    font:600 16px/1.4 var(--default-font);letter-spacing:normal;text-transform:none;color:#31151d;
+  }
+  #contact .contact-details,#contact .office-plaque address {
+    display:block;padding-left:22px;border-left:1px solid #eddad7;margin:0;
+    color:#50464b;font:400 14px/1.5 var(--default-font);
+  }
+  #contact .office-plaque address strong {font-weight:600;color:#31151d}
+  #contact .contact-panel .contact-email-list p {gap:10px}
+  #contact .contact-details {display:flex;align-items:center;flex-wrap:wrap;gap:5px 18px}
+  #contact .contact-details #email-copy-status {order:1;flex-basis:100%;margin:0}
+  #contact .contact-email-list a strong {color:#921e30;font:600 16px var(--mono-font)}
+  #contact .contact-panel .email-copy {
+    width:32px;height:32px;border:1px solid #edd8d5;border-radius:7px;background:#fffafa;color:#922331;
+  }
+  #contact .contact-panel .email-copy:is(:hover,.copied) {color:white;background:#922331}
+  #contact #email-copy-status {color:#812335}
+  #contact #email-templates .enquiry-actions {margin:0;gap:6px}
+  #contact #email-templates .enquiry-actions a {
+    min-height:34px;padding:5px 11px;font-weight:550;
+    color:#891e2d;background:#fff9f8;border:1px solid #eacfcf;border-radius:7px;
+  }
+  #contact #email-templates .enquiry-actions a:is(:hover,:focus-visible) {
+    color:white;background:#971e30;border-color:#971e30;
+  }
+  #contact .contact-heading .profile-links {gap:5px}
+  #contact .contact-heading .profile-links a {width:34px;height:34px;border-radius:9px;border:1px solid #eadcda}
+  #contact .contact-heading .profile-links a:hover {border-color:#be7c83;background:#fff6f4}
+  #contact .contact-copyright {color:#665b61}
+}
+@media screen and (max-width:760px),screen and (min-width:1000px) and (max-width:1080px) {
+  #contact #email-templates,#contact .office-plaque {grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0}
+  #contact #email-templates .contact-kicker,#contact .office-plaque .contact-kicker {
+    gap:10px;padding-left:0;font-size:15px;min-height:32px;
+  }
+  #contact .contact-details,#contact .office-plaque address {border:0;padding:0;font-size:13px}
+  #contact .contact-email-list a strong {font-size:15px}
+  #contact #email-templates .enquiry-actions a {padding-inline:7px}
+}
+@media screen and (max-width:400px) {
+  #contact .contact-heading .profile-links {gap:2px}
+  #contact .contact-heading .profile-links a {width:30px;height:32px}
+  #contact #email-templates .enquiry-actions {gap:4px}
+  #contact #email-templates .enquiry-actions a {font-size:11px;padding-inline:5px}
+}
+
+@media screen and (max-width:640px) {
+  #publications .pub-authors {grid-area:2 / 1}
+  #publications .pub-badges {
+    display:flex;flex-flow:row wrap;grid-area:3 / 1;align-items:center;
+    gap:5px 10px;margin-top:2px;
+  }
+  #publications .pub-badges .paper-tools {margin:0;max-width:100%}
+  #publications .record-table .pub-card {padding-block:10px}
+  #publications .publication-filters {flex-wrap:wrap}
+  #publications .publication-filters button {min-height:34px;font-size:12px;padding:5px 7px}
+  #projects .section-title h2 {flex-basis:100%}
+  #projects .funding-toggle {font-size:12px;padding:4px 8px;min-height:32px}
+}

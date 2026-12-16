@@ -47,67 +47,6 @@
     yearHeadings.push(heading);
   }
 
-  // The map covers the full collection, independently of the list filter.
-  // Trajectory studies are also included under the existing time-series tag.
-  const mobility = new Set(["paper-movsemcl","paper-latte","paper-ostar","paper-subtrajectory-patent"]);
-  const areas = [
-    ["Time Series", "time-series"],
-    ["Spatial Trajectories", "time-series", card => mobility.has(card.id)],
-    ["Interdisciplinary AI", "interdisciplinary"],
-    ["Generative Models", "generative"]
-  ];
-  const overview = document.createElement("details");
-  overview.className = "series-overview";
-  overview.open = true;
-  overview.innerHTML = `<summary>Research Map <span>${publicationCards.length} works</span></summary>
-    <div class="research-branches">
-      <div class="area-list" role="group" aria-label="Research directions"></div>
-      <div class="series-nodes" role="group"></div>
-    </div>
-    <button class="series-preview" type="button"><span aria-live="polite"></span><strong>Summary ↘</strong></button>`;
-  publicationFilters.before(overview);
-  const areaList = overview.querySelector(".area-list");
-  const nodes = overview.querySelector(".series-nodes");
-  const preview = overview.querySelector(".series-preview");
-  let selected, selectedFilter;
-  function showWork(card, node) {
-    selected = card;
-    for (const button of nodes.children) button.setAttribute("aria-pressed",String(button===node));
-    const summary = card.querySelector(".paper-summary")?.firstChild.textContent || card.querySelector(".pub-title").textContent;
-    preview.firstChild.textContent = summary.split(/(?<=\.)\s/)[0];
-    preview.setAttribute("aria-controls",card.id+"-summary");
-    if (!reducedMotion.matches) preview.firstChild.animate(
-      [{opacity:.35,transform:"translateX(-5px)"},{opacity:1,transform:"none"}],{duration:220});
-  }
-  const leading = ["paper-lightcts","paper-distillation","paper-orangetree","paper-lightwind"];
-  const rank = card => leading.includes(card.id) ? leading.indexOf(card.id) : leading.length;
-  for (const [name,filter,match] of areas) {
-    const cards = publicationCards.filter(match || (card => matchesPublicationFilter(card,filter)));
-    if (!cards.length) continue;
-    if (name==="Time Series") cards.sort((a,b)=>rank(a)-rank(b));
-    const area = document.createElement("button");
-    area.type = "button";
-    area.innerHTML = `<strong>${name}</strong><span>${cards.length}</span>`;
-    area.onclick = () => {
-      selectedFilter = filter;
-      for (const item of areaList.children) item.setAttribute("aria-pressed",String(item===area));
-      nodes.setAttribute("aria-label",name);
-      nodes.replaceChildren();
-      for (const card of cards) {
-        const node = document.createElement("button");
-        node.type = "button";
-        node.textContent = card.dataset.shortName || card.querySelector(".pub-title").textContent.trim();
-        node.setAttribute("aria-controls",card.id+"-summary");
-        node.onclick = () => showWork(card,node);
-        nodes.append(node);
-      }
-      nodes.firstElementChild.click();
-    };
-    areaList.append(area);
-  }
-  areaList.firstElementChild?.click();
-  preview.onclick = () => jumpToRecord(selected, selectedFilter);
-
   function filterPublications(button) {
     const years = new Set();
     const filter = button.dataset.filter;
@@ -144,19 +83,19 @@
     }
   }
 
-  function revealPaper(card, filter = "all") {
-    if (card.hidden) filterPublications(document.getElementById("publications-"+filter));
+  function revealPaper(card) {
+    if (card.hidden) filterPublications(document.getElementById("publications-all"));
     card.querySelector('.summary-toggle[aria-expanded="false"]')?.click();
   }
 
   // Preserve the reader's filter and place when following a cross-category link.
-  function jumpToRecord(target, fallbackFilter) {
+  function jumpToRecord(target) {
     if (location.hash !== "#" + target.id) {
       const filter = publicationFilters.querySelector('[aria-pressed="true"]').id;
       history.replaceState({...history.state, filter}, "");
       history.pushState(null, "", "#" + target.id);
     }
-    if (publicationCards.includes(target)) revealPaper(target, fallbackFilter);
+    if (publicationCards.includes(target)) revealPaper(target);
     if (target.matches('.journey-plot button')) {
       target.click();
       document.getElementById('organizations').scrollIntoView({block:'start', behavior:'instant'});
@@ -558,13 +497,9 @@
     opener.hidden = false;
     if (/Mac|iPhone|iPad/.test(navigator.platform)) opener.querySelector("span").textContent = "⌘K";
     opener.addEventListener("click", () => openQuickNav());
-    const launcher = document.getElementById("run-open");
-    launcher.hidden = !demos.length;
-    launcher.addEventListener("click", () => openQuickNav("> "));
-
-    function openQuickNav(prefix = "") {
+    function openQuickNav() {
       if (quickNav.open) return;
-      quickSearch.value = prefix;
+      quickSearch.value = "";
       renderResults();
       quickNav.showModal();
       quickSearch.focus();
@@ -813,49 +748,6 @@
 // Keep the original service records available for print and without JavaScript.
 (() => {
   const list = document.querySelector('.service-list');
-  const rows = [...list.children];
-  const bar = document.createElement('div');
-  bar.className = 'service-switch';
-  bar.setAttribute('role','group');
-  bar.setAttribute('aria-label','Filter academic service by role');
-  list.before(bar);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const roles = ['All', ...rows.map(row=>row.querySelector('dt span').textContent)];
-  roles.forEach((role,i)=>{
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = role;
-    button.setAttribute('aria-pressed',String(i===0));
-    button.onclick = ()=>{
-      for(const option of bar.children)option.setAttribute('aria-pressed',String(option===button));
-      rows.forEach((row,k)=>{
-        row.classList.toggle('service-muted',!!i && k!==i-1);
-        if(motion.matches || (i && k!==i-1))return;
-        const items = row.querySelectorAll('.venue-chip,li');
-        items.forEach((item,n)=>item.animate([
-          {opacity:0,transform:'translateY(9px) rotateX(65deg)'},
-          {opacity:1,transform:'none'}
-        ],{duration:340,delay:32*n,easing:'ease-out',fill:'backwards'}));
-      });
-    };
-    bar.append(button);
-  });
-  // Mark up the existing acronyms without changing the original wording.
-  for(const row of rows.slice(0,2)){
-    const dd = row.querySelector('dd');
-    for(const node of [...dd.childNodes]){
-      if(node.nodeType!==Node.TEXT_NODE)continue;
-      const pieces = node.textContent.split(/(ICLR|NeurIPS|ICML|CVPR|AAAI|VLDB|SIGKDD|WWW|CIKM|ICDM|DASFAA|CSCWD|TII|TASE|TNNLS|TBD|TITS|TIFS|IoTJ)/);
-      node.replaceWith(...pieces.map((piece,i)=>{
-        if(!(i%2))return piece;
-        const chip = document.createElement('span');
-        chip.className = 'venue-chip';
-        chip.textContent = piece;
-        return chip;
-      }));
-    }
-    dd.querySelectorAll('i').forEach(item=>item.classList.add('venue-chip'));
-  }
   const hostName = document.createElement('span');
   hostName.className = 'host-name';
   hostName.setAttribute('role','status');

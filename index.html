@@ -319,9 +319,9 @@
   <link href="assets/css/editorial.css?v=f3403c100a" rel="stylesheet">
   <link href="assets/css/guide.css?v=65c2f4f5f3" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/homepage.css?v=c16cae2280">
-  <script defer src="assets/js/research.js?v=0d4075fdaf"></script>
-  <script defer src="assets/js/journey.js?v=a102ae4efe"></script>
+  <link rel="stylesheet" href="assets/css/homepage.css?v=52ae3bba1e">
+  <script defer src="assets/js/research.js?v=20df3d1c70"></script>
+  <script defer src="assets/js/journey.js?v=467cc185e0"></script>
 </head>
 
 <body class="index-page">
@@ -378,13 +378,33 @@
       <span class="reading-progress" aria-hidden="true"></span>
       <span class="workbench-caption"><span class="workbench-university">FZU</span><span class="workbench-divider">/</span>DIG@FZU</span>
       <span class="workbench-path" aria-hidden="true">~/dig/home</span>
-      <button id="run-open" type="button" aria-haspopup="dialog" aria-controls="quick-nav" aria-label="Launch a research demo" title="Launch a research demo" hidden>&gt;<span>_</span></button>
       <button id="quick-open" type="button" aria-haspopup="dialog" aria-controls="quick-nav" aria-label="Search this homepage" title="Search this homepage" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5.5 5.5" stroke-linecap="round"/></svg> <span>Ctrl K</span></button>
     </div>
 
 
     <!-- Hero Section -->
     <section id="hero" class="hero section">
+      <svg class="identity-route" viewBox="0 0 640 96" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="route-ink">
+            <stop stop-color="#ff886e" stop-opacity=".1"/>
+            <stop offset=".32" stop-color="#ffb77c"/>
+            <stop offset="1" stop-color="#ff937e" stop-opacity=".25"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#route-ink)" stroke-linejoin="round" stroke-linecap="round">
+          <path opacity=".34" d="M0 46H95L121 20H260L300 60H412L433 39H591L640 88M0 82H76L99 67H215L235 79H446L466 59H570L608 96"/>
+          <path opacity=".55" d="M0 28H80L95 13H286L322 49H406L426 29H626M0 91H107L126 72H215L229 86H455L473 68H561L589 96"/>
+          <path id="lzc-path" pathLength="800" stroke-width="1.7" d="M0 68H94L134 28V59H155L164 28H187L164 59H187Q207 70 222 55C190 75 190 12 222 32H249L290 73H432L456 49H582L629 2"/>
+          <path stroke="#ffdaaa" stroke-width="2.5" d="M134 28V59H155M164 28H187L164 59H187M222 55C190 75 190 12 222 32"/>
+        </g>
+        <use href="#lzc-path" stroke="#ffda99" stroke-width="2.6" stroke-linecap="round" class="route-glint"/>
+        <g fill="#ffcf9c">
+          <circle cx="94" cy="68" r="2.8"/><circle cx="134" cy="28" r="2.8"/>
+          <circle cx="222" cy="32" r="2.8"/><circle cx="432" cy="73" r="2.8"/>
+          <circle cx="582" cy="49" r="2.8"/>
+        </g>
+      </svg>
 
       <div class="container">
         <div class="research-terminal">
@@ -418,7 +438,7 @@
               <div class="experiment" id="sensor">
                 <h2>Which sensors can help?</h2>
                 <svg viewBox="0 0 420 154" role="img" aria-label="Which sensors can help?"></svg>
-                <div class="lab-action"><div class="choice" role="group" aria-label="Target"><span>Target</span><button type="button">A</button><button type="button">B</button><button type="button">C</button><button type="button">D</button></div><div class="choice" role="group" aria-label="Sensor budget"><span>Budget</span><button type="button">1</button><button type="button">2</button><button type="button">3</button></div></div>
+                <div class="lab-action"><div class="choice" role="group" aria-label="Offline sensors (select multiple)"><span>Offline</span><button type="button">A</button><button type="button">B</button><button type="button">C</button><button type="button">D</button></div><div class="choice" role="group" aria-label="Sensor budget"><span>Budget</span><button type="button">1</button><button type="button">2</button><button type="button">3</button></div></div>
                 <p class="insight" aria-live="polite"></p>
                 <small class="guide-links">Concept demo · <a href="#paper-impute">Impute On-Demand ↗</a></small>
               </div>
@@ -462,14 +482,6 @@
         </div>
       </div>
 
-      <div class="data-stage" hidden>
-        <canvas aria-hidden="true"></canvas>
-        <div class="stage-tools">
-          <span class="stage-label"></span>
-          <button type="button" class="stage-play" aria-label="Pause particle animation">Ⅱ</button>
-          <button type="button" class="stage-size" aria-label="Expand visualization" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" aria-hidden="true"><path d="M2 6V2H6 M10 2H14V6 M14 10V14H10 M6 14H2V10"/></svg></button>
-        </div>
-      </div>
     </section><!-- /Hero Section -->
 
     <section id="guide" class="section guide-section" aria-labelledby="guide-title">
@@ -517,7 +529,7 @@
             </p>
             <p id="research">
               My research in data mining and machine learning focuses on <strong>efficient modeling and analysis of time series and spatio-temporal data</strong>.
-              I study how <strong>correlated time series (CTS)</strong> and the relationships among them evolve, using multimodal data for context. To reduce computational costs, I develop lightweight models and explore cloud–edge collaboration. More broadly, I work on <strong>interdisciplinary applications of AI</strong>.
+              I study how <strong>correlated time series (CTS)</strong> and the relationships among them evolve, using multimodal data for context. I develop lightweight models to reduce computational costs and study cloud–edge co-evolution. More broadly, I work on <strong>interdisciplinary applications of AI</strong>.
               My research is supported in part by <a href="#grant-moe"><strong>China’s MOE National Overseas Talent Recruitment Program</strong><img class="inline-org-logo" src="assets/img/moe-logo.png?v=679437547c" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a> and the <a href="#grant-nsfc"><strong>NSFC Young Scientists Fund (Category C)</strong><img class="inline-org-logo" src="assets/img/nsfc-logo.png?v=679d2f6114" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a>.
             </p>
             <p>
@@ -938,7 +950,7 @@
               <a href="https://en.scu.edu.cn/" target="_blank" rel="noopener noreferrer">Sichuan University</a>
               <time datetime="2018">2018–2021</time>
               <p>M.S. in Computer Science</p>
-              <p class="career-people">Advised by Professor <a class="advisor-with-logo" href="https://cs.scu.edu.cn/info/1303/13767.htm" target="_blank" rel="noopener noreferrer">Jiancheng Lv<img class="inline-org-logo" src="assets/img/SCU.webp" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a></p>
+              <p class="career-people">Advised by Professor <a class="advisor-with-logo" href="https://cs.scu.edu.cn/info/1303/13767.htm" target="_blank" rel="noopener noreferrer">Jiancheng Lv<img class="inline-org-logo" src="assets/img/SCU.webp" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a> <span class="advisor-honors">(IEEE Fellow)</span></p>
             </div>
           </li>
         </ul>
@@ -955,7 +967,7 @@
               <a href="https://www.en.aau.dk/" target="_blank" rel="noopener noreferrer">Aalborg University</a>&nbsp;<span class="place-flag" role="img" aria-label="Denmark">🇩🇰</span>
               <time datetime="2021">2021–2025</time>
               <p>Ph.D. in Computer Science</p>
-              <p class="career-people">Advised by Professors <a class="advisor-with-logo" href="https://csj.cs.aau.dk/" target="_blank" rel="noopener noreferrer">Christian S. Jensen<img class="inline-org-logo" src="assets/img/AAU.webp?v=e13a9a4902" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a>, <a class="advisor-with-logo" href="https://dalinzhang.github.io/" target="_blank" rel="noopener noreferrer">Dalin Zhang<img class="inline-org-logo" src="assets/img/hdu-logo.png?v=4a9afc0852" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a>, and <a class="advisor-with-logo" href="https://mypage.zju.edu.cn/en/lihuan" target="_blank" rel="noopener noreferrer">Huan Li<img class="inline-org-logo" src="assets/img/zju-logo.webp" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a></p>
+              <p class="career-people">Advised by Professors <a class="advisor-with-logo" href="https://csj.cs.aau.dk/" target="_blank" rel="noopener noreferrer">Christian S. Jensen<img class="inline-org-logo" src="assets/img/AAU.webp?v=e13a9a4902" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a> <span class="advisor-honors">(Member of Academia Europaea; ACM and IEEE Fellow)</span>, <a class="advisor-with-logo" href="https://dalinzhang.github.io/" target="_blank" rel="noopener noreferrer">Dalin Zhang<img class="inline-org-logo" src="assets/img/hdu-logo.png?v=4a9afc0852" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a>, and <a class="advisor-with-logo" href="https://mypage.zju.edu.cn/en/lihuan" target="_blank" rel="noopener noreferrer">Huan Li<img class="inline-org-logo" src="assets/img/zju-logo.webp" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a></p>
               <p class="career-postdoc">Postdoctoral Research Fellow with Professor <span class="career-people"><a class="advisor-with-logo" href="https://homes.cs.aau.dk/~luhua" target="_blank" rel="noopener noreferrer">Hua Lu<img class="inline-org-logo" src="assets/img/AAU.webp?v=e13a9a4902" alt="" aria-hidden="true" width="18" height="18" loading="lazy" decoding="async"></a></span></p>
             </div>
             <ul class="career-visits" aria-label="Research appointments during my Ph.D. at Aalborg University">
@@ -1005,29 +1017,34 @@
     <!-- /Organizations Section -->
 <section id="service" class="section" aria-labelledby="service-title">
   <div class="container section-title">
-    <h2 id="service-title"><span class="section-index" aria-hidden="true">05 /</span><span class="section-label">Academic Service<span class="file-extension" aria-hidden="true">.md</span></span></h2>
+    <h2 id="service-title"><span class="section-index" aria-hidden="true">05 /</span><span class="section-label">Academic Service<span class="file-extension" aria-hidden="true">.md</span></span><span class="record-count">Selected venues &amp; hosts</span></h2>
   </div>
   <div class="container">
     <dl class="service-list">
       <div>
-        <dt>Conferences <span>Program Committee</span></dt>
-        <dd>Including ICLR, NeurIPS, ICML, CVPR, AAAI, VLDB, SIGKDD, WWW, CIKM, ICDM, DASFAA, CSCWD…</dd>
+        <dt><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M5 5a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M2 18v-1a5 5 0 0 1 3-4m17 5v-1a5 5 0 0 0-3-4"/></svg>Conferences <span>Program Committee</span></dt>
+        <dd><ul class="service-venues" aria-label="Selected conferences"><li>ICLR</li><li>NeurIPS</li><li>ICML</li><li>CVPR</li><li>AAAI</li><li>VLDB</li><li>SIGKDD</li><li>WWW</li><li>CIKM</li><li>ICDM</li><li>DASFAA</li><li>CSCWD</li></ul></dd>
       </div>
       <div>
-        <dt>Journals <span>Reviewer</span></dt>
-        <dd>Including IEEE journals (TII, TASE, TNNLS, TBD, TITS, TIFS, and IoTJ), <i>Ocean Engineering</i>, <i>Big Data Mining and Analytics</i>…</dd>
-      </div>
-      <div>
-        <dt>Talks <span>Speaker</span></dt>
+        <dt><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9l4 1m-4 3 4 1m6-2 1.5 1.5L20 10"/></svg>Journals <span>Reviewer</span></dt>
         <dd>
-          <ul class="talk-hosts">
-            <li>Including <img src="assets/img/bupt-logo.webp" alt="" width="21" height="21" loading="lazy"><abbr title="Beijing University of Posts and Telecommunications">BUPT</abbr></li>
+          <div class="ieee-venues"><strong>IEEE</strong>
+            <ul class="service-venues" aria-label="Selected IEEE journals"><li>TII</li><li>TASE</li><li>TNNLS</li><li>TBD</li><li>TITS</li><li>TIFS</li><li>IoTJ</li></ul>
+          </div>
+          <ul class="service-venues other-journals" aria-label="Other selected journals"><li><i>Ocean Engineering</i></li><li><i>Big Data Mining and Analytics</i></li></ul>
+        </dd>
+      </div>
+      <div>
+        <dt><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>Talks <span>Speaker</span></dt>
+        <dd>
+          <ul class="talk-hosts" aria-label="Selected talk hosts">
+            <li><img src="assets/img/bupt-logo.webp" alt="" width="21" height="21" loading="lazy"><abbr title="Beijing University of Posts and Telecommunications">BUPT</abbr></li>
             <li><img src="assets/img/fzu.webp" alt="" width="21" height="21" loading="lazy"><abbr title="Fuzhou University">FZU</abbr></li>
             <li><img src="assets/img/huawei-logo.svg" alt="" width="21" height="21" loading="lazy">Huawei</li>
             <li><img src="assets/img/tjut-logo.webp" alt="" width="21" height="21" loading="lazy"><abbr title="Tianjin University of Technology">TJUT</abbr></li>
             <li><img src="assets/img/xdu-logo.webp" alt="" width="21" height="21" loading="lazy"><abbr title="Xidian University">XDU</abbr></li>
             <li><img src="assets/img/xmu-logo.webp" alt="" width="21" height="21" loading="lazy"><abbr title="Xiamen University">XMU</abbr></li>
-            <li><img src="assets/img/zju-logo.webp" alt="" width="21" height="21" loading="lazy"><span><abbr title="Zhejiang University">ZJU</abbr>…</span></li>
+            <li><img src="assets/img/zju-logo.webp" alt="" width="21" height="21" loading="lazy"><span><abbr title="Zhejiang University">ZJU</abbr></span></li>
           </ul>
         </dd>
       </div>
@@ -1057,25 +1074,27 @@
       </div>
       <div class="contact-panel">
       <div class="contact-email" id="email-templates">
-        <h3 class="contact-kicker"><i class="bi bi-envelope" aria-hidden="true"></i> <span class="visually-hidden">Email &amp; enquiries</span></h3>
-        <div class="contact-email-list">
-          <p><a href="mailto:lzc@fzu.edu.cn"><strong>lzc [at] fzu.edu.cn</strong></a> <button class="email-copy" type="button" data-copy-email="lzc@fzu.edu.cn" aria-label="Copy lzc [at] fzu.edu.cn" title="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button></p>
+        <h3 class="contact-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email &amp; enquiries</h3>
+        <div class="contact-details">
+          <div class="contact-email-list">
+            <p><a href="mailto:lzc@fzu.edu.cn"><strong>lzc [at] fzu.edu.cn</strong></a> <button class="email-copy" type="button" data-copy-email="lzc@fzu.edu.cn" aria-label="Copy lzc [at] fzu.edu.cn" title="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button></p>
+          </div>
+          <p class="contact-primary-note" id="email-copy-status" role="status" aria-live="polite"></p>
+          <ul class="enquiry-actions" aria-label="Research enquiry email drafts">
+            <li><a id="postgraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Postgraduate%20supervision%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D.%20I%20am%20%5Bcurrent%20academic%20status%5D%20at%20%5Buniversity%5D%2C%20specialising%20in%20%5Bfield%5D.%20I%20am%20writing%20to%20ask%20whether%20you%20expect%20to%20take%20on%20new%20postgraduate%20students%20in%20%5Bterm%20and%20year%5D.%0D%0A%0D%0AWhile%20working%20on%20%5Bproject%20or%20thesis%5D%2C%20I%20became%20interested%20in%20%5Bresearch%20question%5D.%20I%20was%20drawn%20to%20your%20group%27s%20work%20on%20%5Btopic%5D%20because%20%5Bconnection%20to%20your%20interests%5D.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20considering%20my%20enquiry.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Postgraduate study (open email draft)">Postgraduate<span class="visually-hidden"> (open email draft)</span></a></li>
+            <li><a id="undergraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Undergraduate%20research%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D%2C%20and%20I%20am%20a%20%5Bfirst%2Fsecond%5D-year%20undergraduate%20studying%20%5Bmajor%5D%20at%20%5Buniversity%5D.%20I%20am%20writing%20to%20ask%20about%20opportunities%20to%20take%20part%20in%20research%20with%20DIG%40FZU.%0D%0A%0D%0AIn%20%5Bcourse%20or%20project%5D%2C%20I%20worked%20on%20%5Bbrief%20description%5D.%20This%20made%20me%20curious%20about%20%5Bquestion%20or%20topic%5D%2C%20which%20I%20would%20like%20to%20explore%20further%20with%20your%20group.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20your%20time%20and%20consideration.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Undergraduate research (open email draft)">Undergraduate<span class="visually-hidden"> (open email draft)</span></a></li>
+            <li><a id="collaboration-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Research%20collaboration%20proposal%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Zhichen%2C%0D%0A%0D%0AMy%20team%20at%20%5Binstitution%20or%20company%5D%20is%20working%20on%20%5Btopic%5D.%20I%20would%20like%20to%20discuss%20a%20question%20our%20groups%20could%20explore%20together.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20name%5D" title="Research collaboration (open email draft)">Collaboration<span class="visually-hidden"> (open email draft)</span></a></li>
+          </ul>
         </div>
-        <p class="contact-primary-note" id="email-copy-status" role="status" aria-live="polite"></p>
-        <ul class="enquiry-actions" aria-label="Research enquiry email drafts">
-          <li><a id="postgraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Postgraduate%20supervision%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D.%20I%20am%20%5Bcurrent%20academic%20status%5D%20at%20%5Buniversity%5D%2C%20specialising%20in%20%5Bfield%5D.%20I%20am%20writing%20to%20ask%20whether%20you%20expect%20to%20take%20on%20new%20postgraduate%20students%20in%20%5Bterm%20and%20year%5D.%0D%0A%0D%0AWhile%20working%20on%20%5Bproject%20or%20thesis%5D%2C%20I%20became%20interested%20in%20%5Bresearch%20question%5D.%20I%20was%20drawn%20to%20your%20group%27s%20work%20on%20%5Btopic%5D%20because%20%5Bconnection%20to%20your%20interests%5D.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20considering%20my%20enquiry.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Postgraduate study (open email draft)">Postgraduate<span class="visually-hidden"> (open email draft)</span></a></li>
-          <li><a id="undergraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Undergraduate%20research%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D%2C%20and%20I%20am%20a%20%5Bfirst%2Fsecond%5D-year%20undergraduate%20studying%20%5Bmajor%5D%20at%20%5Buniversity%5D.%20I%20am%20writing%20to%20ask%20about%20opportunities%20to%20take%20part%20in%20research%20with%20DIG%40FZU.%0D%0A%0D%0AIn%20%5Bcourse%20or%20project%5D%2C%20I%20worked%20on%20%5Bbrief%20description%5D.%20This%20made%20me%20curious%20about%20%5Bquestion%20or%20topic%5D%2C%20which%20I%20would%20like%20to%20explore%20further%20with%20your%20group.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20your%20time%20and%20consideration.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Undergraduate research (open email draft)">Undergraduate<span class="visually-hidden"> (open email draft)</span></a></li>
-          <li><a id="collaboration-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Research%20collaboration%20proposal%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Zhichen%2C%0D%0A%0D%0AMy%20team%20at%20%5Binstitution%20or%20company%5D%20is%20working%20on%20%5Btopic%5D.%20I%20would%20like%20to%20discuss%20a%20question%20our%20groups%20could%20explore%20together.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20name%5D" title="Research collaboration (open email draft)">Collaboration<span class="visually-hidden"> (open email draft)</span></a></li>
-        </ul>
       </div>
       <div class="contact-summary">
         <div class="contact-summary-item office-plaque">
           <div class="office-heading">
-            <h3 class="contact-kicker"><i class="bi bi-geo-alt" aria-hidden="true"></i> Office &amp; Lab</h3>
+            <h3 class="contact-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Office &amp; Lab</h3>
           </div>
           <address>
-            Room 101-2, Building No. 3,
-            College of Computer and Data Science, Fuzhou University,
+            <strong>Room 101-2, Building No. 3</strong>,
+            College of Computer and Data Science, Fuzhou University,<br>
             No. 2 Wulongjiang North Avenue,
             Fuzhou, Fujian, China
           </address>
@@ -1127,9 +1146,9 @@
   </dialog>
 
   <!-- Main JS File -->
-  <script src="assets/js/guide.js?v=bce1963a0f" defer></script>
-  <script defer src="assets/js/funding.js?v=bb263ddd69"></script>
-  <script defer src="assets/js/main.js?v=6adfa6a86a"></script>
+  <script src="assets/js/guide.js?v=34b2d84a2d" defer></script>
+  <script defer src="assets/js/funding.js?v=6ca7e406c4"></script>
+  <script defer src="assets/js/main.js?v=7a2e7f1fd6"></script>
 
 </body>
 

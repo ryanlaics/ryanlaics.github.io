@@ -227,18 +227,18 @@
       links: [{ target: 'contact', label: 'Office address and contact details' }]
     },
     timeSeriesMethods: {
-      question: "How do multimodal learning and cloud–edge computing fit into your research?",
-      questionZh: "多模态学习和云边协同在时序分析中各有什么作用？",
-      answer: "I explore how other kinds of data can provide context for changes in a time series. I also study how to split computation between local devices and cloud servers so that devices with limited resources can analyze time series efficiently.",
-      answerZh: "多模态学习关注如何借助其他类型的数据理解序列的变化。云边协同关注哪些计算在设备上完成、哪些交给云端，让算力有限的设备也能高效分析时序数据。",
-      aliases: ["cloud edge", "edge computing", "multimodal time series", "multimodal learning", "云边", "边缘计算", "多模态时序", "多模态时间序列", "多模态学习"],
+      question: "How do multimodal learning and cloud–edge co-evolution fit into your research?",
+      questionZh: "多模态学习和云边协同演化在时序分析中各有什么作用？",
+      answer: "I explore how other kinds of data can provide context for changes in a time series. I also study how models in the cloud and on edge devices adapt to changing time series and learn from each other over time.",
+      answerZh: "多模态学习关注如何借助其他类型的数据理解序列的变化。云边协同演化研究云端模型与边缘设备上的模型如何相互学习，共同适应时序数据的变化。",
+      aliases: ["cloud edge", "cloud edge co-evolution", "cloud edge coevolution", "云边协同演化", "multimodal time series", "multimodal learning", "云边", "边缘计算", "多模态时序", "多模态时间序列", "多模态学习"],
       links: [{ target: "research", label: "Research overview", labelZh: "研究概况" }]
     },
     overview: {
       question: "What does DIG@FZU study?",
       questionZh: "DIG@FZU 的主要研究方向是什么？",
-      answer: "We study how related time series evolve and how the dependencies among them change. We build lightweight models for efficient time series and spatio-temporal analysis. We also explore multimodal learning and cloud–edge computing for time series. Our broader interests include GeoAI and AI for Science.",
-      answerZh: "我们研究单条时间序列如何变化，以及不同序列之间的关联如何随时间改变。我们用轻量模型高效分析时序与时空数据，也探索多模态学习和云边协同在时序分析中的应用。其他研究兴趣包括 GeoAI 和 AI for Science。",
+      answer: "We study how related time series evolve and how the dependencies among them change. We build lightweight models for efficient time series and spatio-temporal analysis. We also explore multimodal learning and cloud–edge co-evolution for time series. Our broader interests include GeoAI and AI for Science.",
+      answerZh: "我们研究单条时间序列如何变化，以及不同序列之间的关联如何随时间改变。我们用轻量模型高效分析时序与时空数据，也探索多模态学习和云边协同演化在时序分析中的应用。其他研究兴趣包括 GeoAI 和 AI for Science。",
       aliases: ["CTS", "correlated time series", "相关时间序列", "research interests", "research directions", "research focus", "research areas", "what do you study", "what does the lab do", "what do you work on", "research topics", "研究方向", "研究兴趣", "做什么研究", "研究什么", "主要做什么", "时空挖掘", "research field", "what is your research about", "spatio temporal data mining", "spatial temporal mining", "研究啥方向", "研究领域", "研究啥", "时空数据挖掘", "科研方向"],
       links: [{ target: "research", label: "Research interests" }, { target: "publications-selected", label: "Selected publications" }]
     },
@@ -711,7 +711,6 @@
     const venue = venueYear.replace(year, '').trim();
     addPaperTools(card, title, authors, venue, year, titleLink.href);
     const [short, note, noteZh, aliases = []] = paperNotes[card.id] || [titleLink.querySelector('.paper-token')?.textContent.trim() || title, '', ''];
-    card.dataset.shortName = short;
     card.dataset.searchTerms = [short, ...aliases, ...(note.match(/\b[A-Z][a-zA-Z0-9]*[A-Z][a-zA-Z0-9]*\b/g) || [])].join(" ");
     const readingLink = paperPdfs[card.id] || {
       href: titleLink.href, label: short + ' (publication page)', labelZh: short + '（作品页面）'
