@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     ['UESTC','Chengdu','China',28,16,'B.S.'],
     ['SCU','Chengdu','China',48,16,'M.S.'],
     ['AAU','Aalborg','Denmark',69,16,'Ph.D. & Postdoc'],
-    ['NTNU','Gjøvik','Norway',54,66,'Research Assistant'],
-    ['UNSW','Sydney','Australia',85,66,'Junior Visiting Research Fellow'],
+    ['NTNU','Gjøvik','Norway',54,66,'Research Assistant','In stillness, I found my resolve.'],
+    ['UNSW','Sydney','Australia',85,66,'Junior Visiting Research Fellow','Endless blue skies, lasting affection.'],
     ['FZU','Fuzhou','China',92,16,'Associate Research Professor']
   ];
   const records=[...list.querySelectorAll('.career-entry')];
@@ -46,16 +46,18 @@ document.addEventListener('DOMContentLoaded',()=>{
         <path d="M8 16 H92"/>
         <path d="M69 16 L58 29 V56 L54 66 M69 16 L80 29 V56 L85 66"/>
         <path class="journey-trace" pathLength="1"/>
+        <path class="travel-tail" pathLength="1"/>
       </svg>
       <i class="travel-light"></i>
     </div>
     <div class="travel-info" aria-live="polite" aria-atomic="true"></div>`;
   const plot=map.querySelector('.journey-plot'), info=map.querySelector('.travel-info');
   const trace=plot.querySelector('.journey-trace'), dot=plot.querySelector('.travel-light');
+  const tail=plot.querySelector('.travel-tail');
   const tour=map.querySelector('.tour');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const recordsData=records.map((record,i)=>{
-    const [name,city,country,x,y,role]=steps[i];
+    const [name,city,country,x,y,role,reflection]=steps[i];
     const detail=record.querySelector(':scope > .career-detail');
     const place=record.closest('.career-stage').querySelector('.career-place');
     const stop=document.createElement('button');
@@ -88,7 +90,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     heading.append(city+' ',flag.cloneNode(true));
     const region=document.createElement('span');
     region.textContent=(i>=3&&i<=5?'Overseas · ':'')+country;
-    location.append(region,heading,place.querySelector('p').cloneNode(true));
+    const captionText=place.querySelector('p').cloneNode(true);
+    if(reflection) captionText.querySelector('em').textContent=reflection;
+    location.append(region,heading,captionText);
     // The location column now owns the flag and its nonbreaking separator.
     const oldFlag=detail.querySelector(':scope > .place-flag');
     if(oldFlag){
@@ -154,6 +158,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
     }
     trace.setAttribute('d','M'+path.concat(onward).map(point=>point.join(' ')).join(' L'));
+    tail.setAttribute('d',trace.getAttribute('d'));
     const length=trace.getTotalLength(), width=plot.clientWidth, height=plot.clientHeight;
     const points=[];
     let distance=0;
@@ -171,9 +176,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const path=restart?{}:pathTo(current,to);
     const hold = manual ? 0 : current === 3 ? 2400 : 1350;
     const duration = restart || motion.matches ? 0 : manual ? 500 : Math.min(1260, 595 + path.distance * 1.12);
-    segment={...path,to,manual,hold,duration,elapsed:0,last:0};
+    segment={...path,origin:current,to,manual,hold,duration,elapsed:0,last:0};
     trace.style.strokeDashoffset=restart?0:1;
-    dot.style.opacity=0;
+    dot.style.opacity=tail.style.opacity=0;
     if(manual) show(to);
     if(!manual)setPlaying(true);
     frame=requestAnimationFrame(tick);
@@ -187,6 +192,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     const fraction=total?Math.min(1,s.elapsed/total):1;
     if(!s.manual && s.to!==0)progress.style.transform='scaleX('+((current+fraction)/(steps.length-1))+')';
     if(s.elapsed>=s.hold && s.duration){
+      if(!s.launched){
+        s.launched=true;
+        recordsData[s.origin].stop.querySelector('img').animate([
+          {scale:1},{scale:.83,boxShadow:'0 0 28px 8px #ffb657'},{scale:1}
+        ],{duration:420,easing:'ease-out'});
+      }
       const t=Math.min(1,(s.elapsed-s.hold)/s.duration);
       const eased=t*t*(3-2*t);
       const dist=eased*s.distance;
@@ -196,11 +207,14 @@ document.addEventListener('DOMContentLoaded',()=>{
       const mix=(dist-a.distance)/(b.distance-a.distance||1);
       dot.style.transform='translate3d('+(a.x+(b.x-a.x)*mix)+'px,'+(a.y+(b.y-a.y)*mix)+'px,0)';
       dot.style.opacity=1;
-      trace.style.strokeDashoffset=1-(j-1+mix)/(s.points.length-1);
+      const position=(j-1+mix)/(s.points.length-1);
+      trace.style.strokeDashoffset=1-position;
+      tail.style.strokeDashoffset=.14-position;
+      tail.style.opacity=Math.sin(Math.PI*t);
     }
     if(fraction<1){frame=requestAnimationFrame(tick);return;}
     segment=null;
-    dot.style.opacity=0;
+    dot.style.opacity=tail.style.opacity=0;
     trace.style.strokeDashoffset=0;
     if(!s.manual)show(s.to);
     if(active) begin(wrap(current+1));
@@ -211,7 +225,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     cancelAnimationFrame(frame);
     segment=null;
     setPlaying(false);
-    dot.style.opacity=0;
+    dot.style.opacity=tail.style.opacity=0;
     progress.style.transform='scaleX('+(i/(steps.length-1))+')';
     if(current<0 || current===i){
       show(i);

@@ -47,6 +47,67 @@
     yearHeadings.push(heading);
   }
 
+  // The map covers the full collection, independently of the list filter.
+  // Trajectory studies are also included under the existing time-series tag.
+  const mobility = new Set(["paper-movsemcl","paper-latte","paper-ostar","paper-subtrajectory-patent"]);
+  const areas = [
+    ["Time Series", "time-series"],
+    ["Spatial Trajectories", "time-series", card => mobility.has(card.id)],
+    ["Interdisciplinary AI", "interdisciplinary"],
+    ["Generative Models", "generative"]
+  ];
+  const overview = document.createElement("details");
+  overview.className = "series-overview";
+  overview.open = true;
+  overview.innerHTML = `<summary>Research Map <span>${publicationCards.length} works</span></summary>
+    <div class="research-branches">
+      <div class="area-list" role="group" aria-label="Research directions"></div>
+      <div class="series-nodes" role="group"></div>
+    </div>
+    <button class="series-preview" type="button"><span aria-live="polite"></span><strong>Summary ↘</strong></button>`;
+  publicationFilters.before(overview);
+  const areaList = overview.querySelector(".area-list");
+  const nodes = overview.querySelector(".series-nodes");
+  const preview = overview.querySelector(".series-preview");
+  let selected, selectedFilter;
+  function showWork(card, node) {
+    selected = card;
+    for (const button of nodes.children) button.setAttribute("aria-pressed",String(button===node));
+    const summary = card.querySelector(".paper-summary")?.firstChild.textContent || card.querySelector(".pub-title").textContent;
+    preview.firstChild.textContent = summary.split(/(?<=\.)\s/)[0];
+    preview.setAttribute("aria-controls",card.id+"-summary");
+    if (!reducedMotion.matches) preview.firstChild.animate(
+      [{opacity:.35,transform:"translateX(-5px)"},{opacity:1,transform:"none"}],{duration:220});
+  }
+  const leading = ["paper-lightcts","paper-distillation","paper-orangetree","paper-lightwind"];
+  const rank = card => leading.includes(card.id) ? leading.indexOf(card.id) : leading.length;
+  for (const [name,filter,match] of areas) {
+    const cards = publicationCards.filter(match || (card => matchesPublicationFilter(card,filter)));
+    if (!cards.length) continue;
+    if (name==="Time Series") cards.sort((a,b)=>rank(a)-rank(b));
+    const area = document.createElement("button");
+    area.type = "button";
+    area.innerHTML = `<strong>${name}</strong><span>${cards.length}</span>`;
+    area.onclick = () => {
+      selectedFilter = filter;
+      for (const item of areaList.children) item.setAttribute("aria-pressed",String(item===area));
+      nodes.setAttribute("aria-label",name);
+      nodes.replaceChildren();
+      for (const card of cards) {
+        const node = document.createElement("button");
+        node.type = "button";
+        node.textContent = card.dataset.shortName || card.querySelector(".pub-title").textContent.trim();
+        node.setAttribute("aria-controls",card.id+"-summary");
+        node.onclick = () => showWork(card,node);
+        nodes.append(node);
+      }
+      nodes.firstElementChild.click();
+    };
+    areaList.append(area);
+  }
+  areaList.firstElementChild?.click();
+  preview.onclick = () => jumpToRecord(selected, selectedFilter);
+
   function filterPublications(button) {
     const years = new Set();
     const filter = button.dataset.filter;
@@ -83,19 +144,19 @@
     }
   }
 
-  function revealPaper(card) {
-    if (card.hidden) filterPublications(document.getElementById("publications-all"));
+  function revealPaper(card, filter = "all") {
+    if (card.hidden) filterPublications(document.getElementById("publications-"+filter));
     card.querySelector('.summary-toggle[aria-expanded="false"]')?.click();
   }
 
   // Preserve the reader's filter and place when following a cross-category link.
-  function jumpToRecord(target) {
+  function jumpToRecord(target, fallbackFilter) {
     if (location.hash !== "#" + target.id) {
       const filter = publicationFilters.querySelector('[aria-pressed="true"]').id;
       history.replaceState({...history.state, filter}, "");
       history.pushState(null, "", "#" + target.id);
     }
-    if (publicationCards.includes(target)) revealPaper(target);
+    if (publicationCards.includes(target)) revealPaper(target, fallbackFilter);
     if (target.matches('.journey-plot button')) {
       target.click();
       document.getElementById('organizations').scrollIntoView({block:'start', behavior:'instant'});
@@ -431,13 +492,22 @@
       return node;
     }
 
+    const demos = [...document.querySelectorAll(".lab [data-view]")].map(tab => {
+      const target = document.getElementById(tab.dataset.view);
+      const title = "> run " + tab.textContent.trim();
+      const meta = target.querySelector("h2").textContent;
+      return {type: "Research demos", title, meta, target, tab, search: normalize(title + " " + meta)};
+    });
+
     function renderResults() {
       const raw = quickSearch.value.trim(), query = normalize(raw);
       const words = query.split(" ");
-      const matches = records.filter(r => raw ? query && words.every(word => r.search.includes(word)) : r.type === "Sections");
+      const launch = raw.startsWith(">");
+      const matches = launch ? demos.filter(r => words.every(word => r.search.includes(word))) :
+        records.filter(r => raw ? query && words.every(word => r.search.includes(word)) : r.type === "Sections");
       const score = r => r.name === query || (r.type === "Publications" && r.acronym === query) ? 4 : r.name.startsWith(query) ? 3 :
         r.name.includes(query) ? 2 : normalize(r.meta).includes(query) ? 1 : 0;
-      if (raw) matches.sort((a, b) => score(b) - score(a));
+      if (raw && !launch) matches.sort((a, b) => score(b) - score(a));
       quickResults.replaceChildren();
       for (const type of new Set(matches.map(r => r.type))) {
         const group = matches.filter(r => r.type === type);
@@ -452,7 +522,10 @@
           button.dataset.target = "#" + r.target.id;
           const label = span("quick-result-label", r.title);
           if (type === "Sections") button.append(span("quick-result-index", r.meta));
-          else {
+          else if (r.tab) {
+            label.classList.add("run-command");
+            label.append(span("quick-result-meta", r.meta));
+          } else {
             const author = r.authors.split(",").find(a => words.some(w => w.length > 1 &&
               normalize(a).split(" ").some(part => part.startsWith(w))));
             label.append(span("quick-result-meta", r.meta + (author ? " · " + author.trim() : "")));
@@ -465,24 +538,33 @@
           button.addEventListener("click", () => {
             quickNav.close();
             if (header.classList.contains("header-show")) setHeaderOpen(false);
-            jumpToRecord(r.target);
+            if (r.tab) {
+              r.tab.click();
+              r.tab.focus({preventScroll: true});
+              r.tab.closest(".lab").scrollIntoView({block: "center"});
+            } else jumpToRecord(r.target);
           });
         }
       }
       quickResults.scrollTop = 0;
-      quickNav.querySelector(".quick-count").textContent = !raw ? "Try LightCTS, SIGMOD or NSFC" :
+      quickNav.querySelector(".quick-count").textContent = !raw ? "Try SIGMOD, NSFC or > for research demos" :
         matches.length ? matches.length + (matches.length === 1 ? " match" : " matches") : "";
-      quickNav.querySelector(".quick-nav-empty").hidden = matches.length > 0;
+      const empty = quickNav.querySelector(".quick-nav-empty");
+      empty.hidden = matches.length > 0;
+      empty.textContent = launch ? "No demo found. Type > to list all demos." : "No matches. Try a shorter name, a venue or a year.";
     }
 
     const opener = document.getElementById("quick-open");
     opener.hidden = false;
     if (/Mac|iPhone|iPad/.test(navigator.platform)) opener.querySelector("span").textContent = "⌘K";
-    opener.addEventListener("click", openQuickNav);
+    opener.addEventListener("click", () => openQuickNav());
+    const launcher = document.getElementById("run-open");
+    launcher.hidden = !demos.length;
+    launcher.addEventListener("click", () => openQuickNav("> "));
 
-    function openQuickNav() {
+    function openQuickNav(prefix = "") {
       if (quickNav.open) return;
-      quickSearch.value = "";
+      quickSearch.value = prefix;
       renderResults();
       quickNav.showModal();
       quickSearch.focus();
@@ -528,6 +610,13 @@
       }
     });
     document.addEventListener("keydown", (event) => {
+      if (event.isComposing || event.defaultPrevented) return;
+      if (event.key === "/" && !event.altKey && !event.ctrlKey && !event.metaKey &&
+          !document.querySelector("dialog[open]") && !event.target.isContentEditable &&
+          !event.target.closest("input, textarea, select, [role=textbox]")) {
+        event.preventDefault();
+        openQuickNav();
+      }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !event.altKey) {
         event.preventDefault();
         if (quickNav.open) quickNav.close();
@@ -719,4 +808,71 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
   window.addEventListener("scroll", hide, {passive: true});
   window.addEventListener("resize", hide);
+})();
+
+// Keep the original service records available for print and without JavaScript.
+(() => {
+  const list = document.querySelector('.service-list');
+  const rows = [...list.children];
+  const bar = document.createElement('div');
+  bar.className = 'service-switch';
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','Filter academic service by role');
+  list.before(bar);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const roles = ['All', ...rows.map(row=>row.querySelector('dt span').textContent)];
+  roles.forEach((role,i)=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = role;
+    button.setAttribute('aria-pressed',String(i===0));
+    button.onclick = ()=>{
+      for(const option of bar.children)option.setAttribute('aria-pressed',String(option===button));
+      rows.forEach((row,k)=>{
+        row.classList.toggle('service-muted',!!i && k!==i-1);
+        if(motion.matches || (i && k!==i-1))return;
+        const items = row.querySelectorAll('.venue-chip,li');
+        items.forEach((item,n)=>item.animate([
+          {opacity:0,transform:'translateY(9px) rotateX(65deg)'},
+          {opacity:1,transform:'none'}
+        ],{duration:340,delay:32*n,easing:'ease-out',fill:'backwards'}));
+      });
+    };
+    bar.append(button);
+  });
+  // Mark up the existing acronyms without changing the original wording.
+  for(const row of rows.slice(0,2)){
+    const dd = row.querySelector('dd');
+    for(const node of [...dd.childNodes]){
+      if(node.nodeType!==Node.TEXT_NODE)continue;
+      const pieces = node.textContent.split(/(ICLR|NeurIPS|ICML|CVPR|AAAI|VLDB|SIGKDD|WWW|CIKM|ICDM|DASFAA|CSCWD|TII|TASE|TNNLS|TBD|TITS|TIFS|IoTJ)/);
+      node.replaceWith(...pieces.map((piece,i)=>{
+        if(!(i%2))return piece;
+        const chip = document.createElement('span');
+        chip.className = 'venue-chip';
+        chip.textContent = piece;
+        return chip;
+      }));
+    }
+    dd.querySelectorAll('i').forEach(item=>item.classList.add('venue-chip'));
+  }
+  const hostName = document.createElement('span');
+  hostName.className = 'host-name';
+  hostName.setAttribute('role','status');
+  list.querySelector('.talk-hosts').after(hostName);
+  for(const host of list.querySelectorAll('.talk-hosts li')){
+    const abbr=host.querySelector('abbr');
+    if(!abbr)continue;
+    const button=document.createElement('button');
+    button.type='button';
+    button.setAttribute('aria-label',abbr.title);
+    button.setAttribute('aria-pressed','false');
+    abbr.replaceWith(button);
+    button.append(abbr);
+    button.onclick=()=>{
+      const open=button.getAttribute('aria-pressed')!=='true';
+      list.querySelectorAll('.talk-hosts button').forEach(b=>b.setAttribute('aria-pressed',String(b===button&&open)));
+      hostName.textContent=open?abbr.title:'';
+    };
+  }
 })();
