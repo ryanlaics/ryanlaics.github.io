@@ -77,10 +77,11 @@
   #hero .hero-university {font-size:15px; margin:0 0 20px; color:#f0d2cc}
   #hero .hero-university .university-en {font-size:15px;font-weight:500;letter-spacing:.02em;color:#f0d2cc}
   #hero .hero-university img {width:30px;height:30px}
+  #hero .terminal-identity {container-type:inline-size}
   #hero .terminal-identity .hero-name {
-    font:600 clamp(46px,4.55vw,69px)/1.12 var(--default-font); letter-spacing:-.055em; color:#fff8f4;
+    font:600 min(12cqi,clamp(46px,4.55vw,69px))/1.12 var(--default-font); letter-spacing:-.055em; color:#fff8f4;
   }
-  #hero .hero-name .zh-name {font:400 .46em var(--default-font); letter-spacing:.07em; color:#f0d2cc; margin-left:5px}
+  #hero .hero-name .zh-name {font:inherit; letter-spacing:0; color:#f0d2cc; margin-left:5px}
   #hero .hero-role {margin:13px 0 0; font-size:clamp(16px,1.4vw,20px); font-weight:450;color:#f0d2cc}
   #hero .hero-topics {margin-top:7px; font-weight:500; font-size:16px; color:var(--highlight)}
   .hero-actions {display:flex; gap:12px; margin-top:28px}
@@ -121,13 +122,13 @@
 }
 @media screen and (max-width:1150px) {
   #hero .hero-layout {min-height:330px}
-  #hero .terminal-identity .hero-name {font-size:44px}
+  #hero .terminal-identity .hero-name {font-size:min(12cqi,44px)}
 }
 @media screen and (max-width:740px) {
   .workbench-path {visibility:hidden}
   #hero .hero-layout {min-height:310px}
   #hero .hero-copy {padding-block:28px}
-  #hero .terminal-identity .hero-name {font-size:38px}
+  #hero .terminal-identity .hero-name {font-size:min(12cqi,38px)}
   #hero .hero-role {font-size:15px}
   #hero .hero-topics {font-size:14px}
   #hero .hero-university {margin-bottom:13px}
@@ -136,7 +137,7 @@
 @media screen and (max-width:600px) {
   #hero .hero-layout {min-height:0; display:block}
   #hero .hero-copy {padding:28px 0 30px}
-  #hero .hero-name .zh-name {display:block; margin:5px 0 0; font-size:21px}
+  #hero .hero-name .zh-name {display:block; margin:0}
   #hero .hero-role {max-width:183px}
   #hero .hero-topics span {display:block}
   #hero .hero-university {font-size:13px}
@@ -215,12 +216,12 @@
   @keyframes enter {from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:none}}
 }
 @media screen {
-  #hero .hero-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,48%);gap:18px;align-items:center}
+  #hero .hero-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,43%,420px);gap:18px;align-items:center}
   .lab {
     position:relative;min-width:0;margin:14px 0;padding:10px 16px;
-    border:1px solid #ffd5b550;border-radius:16px;color:#fff3ec;
-    background:linear-gradient(145deg,#401020,#240d18 65%,#321220);
-    box-shadow:inset 0 1px #fff3e213,0 12px 32px #21071344;
+    border:1px solid #ffd5b522;border-radius:12px;color:#fff3ec;
+    background:linear-gradient(145deg,#33091866,#24081599);
+    box-shadow:none;
   }
   .lab .viz-controls:not([hidden]) {position:static; transform:none; width:fit-content; margin:0 auto 16px; padding:2px}
   .lab .viz-controls button {padding-inline:10px; min-height:34px}
@@ -362,7 +363,7 @@
 
 /* One shared diagram frame keeps navigation and paper links still while switching. */
 .lab .experiment:not([hidden]) {display:flex;flex-direction:column;align-items:stretch;gap:9px}
-.lab .experiment svg {width:100%;height:clamp(126px,12vw,159px);overflow:visible}
+.lab .experiment svg {width:100%;height:clamp(110px,10vw,140px);overflow:visible}
 .lab-action,.lab-action .choice {display:flex;align-items:center;gap:5px;justify-content:space-between}
 .lab-action {gap:10px;min-height:36px}
 .lab-action .choice:only-child {width:100%}
@@ -428,26 +429,17 @@
 #projects .funding-list .pub-card {
   display:grid;grid-template-columns:26px minmax(0,1fr) auto;
   align-items:center;padding:10px 6px;gap:0 12px;
-  cursor:pointer;transition:background-color .18s;
+  cursor:default;
 }
 #projects .funding-list .pub-body {display:contents}
 #projects .funding-list .funding-logo {grid-area:1/1;align-self:center}
 #projects .funding-list .pub-title {grid-area:1/2;padding:0}
 #projects .funding-list .pub-year-col {grid-area:1/3;text-align:right;padding:0}
 #projects .funding-list .pub-year-num,#projects .funding-list time {font:400 12px/1.5 var(--default-font);color:#656a73}
-.funding-name {display:flex;align-items:baseline;gap:8px;color:inherit;font:inherit;text-align:left;padding:0;background:none;border:0;cursor:pointer}
-.funding-name::after {content:"+";color:#9d2432;font:500 16px var(--mono-font)}
-.funding-open .funding-name::after {content:"−"}
 .funding-zh {grid-area:2/2;padding:4px 0 0;color:#922331;font-size:14px}
-.funding-name:focus-visible {outline:2px solid #a92332;outline-offset:3px}
-#projects .funding-list .pub-card:is(:hover,:focus-within,.funding-open) {background:#fff8f4}
 @media(max-width:640px) {
   #projects .funding-list .pub-card {grid-template-columns:24px minmax(0,1fr);padding:9px 0;column-gap:10px}
   #projects .funding-list .pub-year-col {grid-area:3/2;text-align:left;line-height:1.2;margin-top:4px}
-  .funding-name {width:100%;justify-content:space-between}
-}
-@media print {
-  .funding-name::after {display:none}
 }
 
 /* Short role captions share the school nodes with the logos. */
@@ -531,7 +523,7 @@
   }
   .city-sketch .horizon {stroke:#ffbca6;opacity:.38}
   .city-sketch .water {opacity:.58;stroke-width:1}
-  .city-sketch [data-city] {opacity:0}
+  .city-sketch [data-campus] {opacity:0}
   .city-sketch .visible-city {opacity:.91}
   .journey-plot button {--seal:42px}
   .journey-plot :is(#experience-ntnu,#experience-unsw) {--seal:34px}
@@ -565,7 +557,7 @@
   .journey-plot .city-sketch .horizon {opacity:.25}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  .city-sketch [data-city] {transition:opacity .24s ease}
+  .city-sketch [data-campus] {transition:opacity .24s ease}
   .city-sketch .visible-city {animation:city-draw .64s ease-out}
   .journey-plot button[aria-pressed=true]::before {animation:seal-lock .5s ease-out}
   @keyframes city-draw {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
@@ -593,13 +585,13 @@
   #hero .hero-actions a:first-child {box-shadow:0 4px 16px #20071433}
   #hero .hero-actions a:last-child {background:#35081966}
   .lab .viz-controls:not([hidden]) {
-    background:#20081399;backdrop-filter:none;border-color:#f7b49f30;
-    padding:3px;gap:2px;margin:0 0 9px;border-radius:10px;
+    background:transparent;backdrop-filter:none;border:0;box-shadow:none;
+    padding:0;gap:2px;margin:0 0 7px;border-radius:6px;
   }
-  .lab .viz-controls button {color:#f3cbc8;font-weight:550;border-radius:7px}
+  .lab .viz-controls button {color:#f3cbc8;font-weight:550;border-radius:5px;min-height:29px}
   .lab .viz-controls button[aria-pressed=true] {
-    color:#4d0919;background:linear-gradient(115deg,#ffe4bb,#ffbf8f);
-    box-shadow:0 2px 10px #ffb07622;
+    color:#ffe0af;background:#ffcf9821;
+    box-shadow:inset 0 -2px #ffc78a99;
   }
   #hero .experiment h2 {display:flex;align-items:center;gap:8px;font-weight:600}
   #hero .experiment h2::before {
@@ -613,12 +605,12 @@
     box-shadow:inset 0 0 0 1px #ffc89e19;
   }
   .lab .experiment:not([hidden]) {gap:6px}
-  .lab .insight {color:#f8e6df;min-height:4.44em}
+  .lab .insight {color:#f8e6df;min-height:3em}
   .lab-action button {background:#552433;border-color:#ffcead55}
   .lab-action button:hover {background:#803044}
-  .lab-action button[aria-pressed=true] {background:#ffd6a1;color:#531120}
+  .lab-action button[aria-pressed=true] {background:#ffd6a125;color:#ffe2af;border-color:#ffd6a199}
   .lab-action .choice span {color:#f5d2ca}
-  .lab .guide-links {padding-top:8px;border-top:1px solid #f8bba72b;color:#dfb9b9;line-height:1.5}
+  .lab .guide-links {padding-top:2px;color:#dfb9b9;line-height:1.5}
   .lab .guide-links a {color:#ffd299;text-decoration:none}
   .lab .guide-links a:hover {text-decoration:underline}
 }
@@ -629,7 +621,6 @@
 @media screen and (max-width:1150px) {
   .lab {padding:10px 11px 12px}
   .lab .viz-controls button {font-size:11px}
-  .lab-action button {padding-inline:5px;min-width:25px}
   #hero .hero-topics {font-size:15px}
 }
 @media screen and (max-width:740px) {
@@ -642,7 +633,11 @@
   .lab {max-width:540px;margin-inline:auto}
   #hero .hero-topics {font-size:14px}
 }
-@media screen and (max-width:420px),(min-width:741px) and (max-width:880px),(min-width:1000px) and (max-width:1140px) {
+@media screen and (max-width:1240px) {
+  .lab-action button {padding-inline:5px;min-width:25px}
+}
+@media screen and (max-width:420px),(min-width:741px) and (max-width:880px),(min-width:1000px) and (max-width:1240px) {
+  .lab .insight {min-height:4.44em}
   .lab .lab-action {min-height:54px}
   #sensor .choice {display:grid;grid-auto-flow:column;grid-template-rows:auto auto;gap:3px}
   #sensor .choice span {display:block;grid-column:1/-1;grid-row:1;font:11px var(--mono-font)}
@@ -751,7 +746,9 @@
     color:#50464b;font:400 14px/1.5 var(--default-font);
   }
   #contact .office-plaque address strong {font-weight:600;color:#31151d}
-  #contact .contact-panel .contact-email-list p {gap:10px}
+  #contact .contact-email-list {flex-flow:row wrap;gap:4px 16px}
+  #contact .contact-panel .contact-email-list p {gap:6px}
+  #contact .email-primary {color:#921e30;background:#fbecee;border-radius:5px;padding:2px 5px;font:600 11px/1.4 var(--default-font)}
   #contact .contact-details {display:flex;align-items:center;flex-wrap:wrap;gap:5px 18px}
   #contact .contact-details #email-copy-status {order:1;flex-basis:100%;margin:0}
   #contact .contact-email-list a strong {color:#921e30;font:600 16px var(--mono-font)}
@@ -802,3 +799,13 @@
   #projects .section-title h2 {flex-basis:100%}
   #projects .funding-toggle {font-size:12px;padding:4px 8px;min-height:32px}
 }
+
+/* Each segment represents one online sensor. */
+#sensor .budget button {position:relative;padding-bottom:4px}
+#sensor .budget button::after {
+  content:"";position:absolute;bottom:4px;left:18%;right:18%;height:3px;
+  border-radius:2px;background:#ffffff38;
+}
+#sensor .budget .allocated::after {background:#ffd18b}
+#sensor .budget button:disabled {background:transparent;border-style:dashed;opacity:.42}
+#sensor .budget button:disabled::after {display:none}

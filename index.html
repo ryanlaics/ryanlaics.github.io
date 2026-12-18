@@ -319,9 +319,9 @@
   <link href="assets/css/editorial.css?v=f3403c100a" rel="stylesheet">
   <link href="assets/css/guide.css?v=65c2f4f5f3" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/homepage.css?v=52ae3bba1e">
-  <script defer src="assets/js/research.js?v=20df3d1c70"></script>
-  <script defer src="assets/js/journey.js?v=467cc185e0"></script>
+  <link rel="stylesheet" href="assets/css/homepage.css?v=231a2d0ffa">
+  <script defer src="assets/js/research.js?v=4cc31068d3"></script>
+  <script defer src="assets/js/journey.js?v=e56ce28de6"></script>
 </head>
 
 <body class="index-page">
@@ -438,7 +438,7 @@
               <div class="experiment" id="sensor">
                 <h2>Which sensors can help?</h2>
                 <svg viewBox="0 0 420 154" role="img" aria-label="Which sensors can help?"></svg>
-                <div class="lab-action"><div class="choice" role="group" aria-label="Offline sensors (select multiple)"><span>Offline</span><button type="button">A</button><button type="button">B</button><button type="button">C</button><button type="button">D</button></div><div class="choice" role="group" aria-label="Sensor budget"><span>Budget</span><button type="button">1</button><button type="button">2</button><button type="button">3</button></div></div>
+                <div class="lab-action"><div class="choice" role="group" aria-label="Offline sensors (select multiple)"><span>Offline</span><button type="button">A</button><button type="button">B</button><button type="button">C</button><button type="button">D</button></div><div class="choice budget" role="group" aria-label="Input budget"><span>Budget</span><button type="button">1</button><button type="button">2</button><button type="button">3</button></div></div>
                 <p class="insight" aria-live="polite"></p>
                 <small class="guide-links">Concept demo · <a href="#paper-impute">Impute On-Demand ↗</a></small>
               </div>
@@ -473,7 +473,7 @@
               <div class="experiment" id="fusion" hidden>
                 <h2>Which cues describe maturation?</h2>
                 <svg viewBox="0 0 420 154" role="img" aria-label="Five inputs converge at fusion. A gold line marks the midpalatal suture in a schematic upper dental arch."></svg>
-                <div class="lab-action"><div class="choice" role="group" aria-label="Inspect"><span>Inspect</span><button type="button">CBCT</button><button type="button">Age</button><button type="button">Gender</button><button type="button">CVM</button><button type="button">Molar</button></div></div>
+                <div class="lab-action"><div class="choice" role="group" aria-label="Highlight one or more inputs"><span>Select</span><button type="button">CBCT</button><button type="button">Age</button><button type="button">Gender</button><button type="button">CVM</button><button type="button">Molar</button></div></div>
                 <p class="insight" aria-live="polite"></p>
                 <small class="guide-links">Schematic · <a href="#paper-deepmsm">DeepMSM ↗</a> · <a href="#paper-midpalatal-suture">Evaluation ↗</a></small>
               </div>
@@ -505,7 +505,7 @@
           </div>
           <div id="guide-questions" role="group" aria-label="Questions for your role" hidden></div>
           <div id="guide-answer" aria-live="polite" aria-atomic="true"></div>
-          <noscript><p>Browse <a href="#publications">publications</a>, <a href="#email-templates">student enquiries</a>, or <a href="#contact">contact details</a>.</p></noscript>
+          <noscript><p>Browse <a href="#publications">publications</a>, <a href="#email-templates">email addresses</a>, or <a href="#contact">contact details</a>.</p></noscript>
         </details>
       </div>
     </section>
@@ -1074,18 +1074,14 @@
       </div>
       <div class="contact-panel">
       <div class="contact-email" id="email-templates">
-        <h3 class="contact-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email &amp; enquiries</h3>
+        <h3 class="contact-kicker"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</h3>
         <div class="contact-details">
           <div class="contact-email-list">
-            <p><a href="mailto:lzc@fzu.edu.cn"><strong>lzc [at] fzu.edu.cn</strong></a> <button class="email-copy" type="button" data-copy-email="lzc@fzu.edu.cn" aria-label="Copy lzc [at] fzu.edu.cn" title="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button></p>
+            <p><a href="mailto:lzc@fzu.edu.cn"><strong>lzc [at] fzu.edu.cn</strong></a> <button class="email-copy" type="button" data-copy-email="lzc@fzu.edu.cn" aria-label="Copy lzc [at] fzu.edu.cn" title="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button> <span class="email-primary">Primary</span></p>
+            <p><a href="mailto:zhla@cs.aau.dk"><strong>zhla [at] cs.aau.dk</strong></a> <button class="email-copy" type="button" data-copy-email="zhla@cs.aau.dk" aria-label="Copy zhla [at] cs.aau.dk" title="Copy email address"><i class="bi bi-copy" aria-hidden="true"></i></button></p>
           </div>
           <p class="contact-primary-note" id="email-copy-status" role="status" aria-live="polite"></p>
-          <ul class="enquiry-actions" aria-label="Research enquiry email drafts">
-            <li><a id="postgraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Postgraduate%20supervision%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D.%20I%20am%20%5Bcurrent%20academic%20status%5D%20at%20%5Buniversity%5D%2C%20specialising%20in%20%5Bfield%5D.%20I%20am%20writing%20to%20ask%20whether%20you%20expect%20to%20take%20on%20new%20postgraduate%20students%20in%20%5Bterm%20and%20year%5D.%0D%0A%0D%0AWhile%20working%20on%20%5Bproject%20or%20thesis%5D%2C%20I%20became%20interested%20in%20%5Bresearch%20question%5D.%20I%20was%20drawn%20to%20your%20group%27s%20work%20on%20%5Btopic%5D%20because%20%5Bconnection%20to%20your%20interests%5D.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20considering%20my%20enquiry.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Postgraduate study (open email draft)">Postgraduate<span class="visually-hidden"> (open email draft)</span></a></li>
-            <li><a id="undergraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Undergraduate%20research%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D%2C%20and%20I%20am%20a%20%5Bfirst%2Fsecond%5D-year%20undergraduate%20studying%20%5Bmajor%5D%20at%20%5Buniversity%5D.%20I%20am%20writing%20to%20ask%20about%20opportunities%20to%20take%20part%20in%20research%20with%20DIG%40FZU.%0D%0A%0D%0AIn%20%5Bcourse%20or%20project%5D%2C%20I%20worked%20on%20%5Bbrief%20description%5D.%20This%20made%20me%20curious%20about%20%5Bquestion%20or%20topic%5D%2C%20which%20I%20would%20like%20to%20explore%20further%20with%20your%20group.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20your%20time%20and%20consideration.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Undergraduate research (open email draft)">Undergraduate<span class="visually-hidden"> (open email draft)</span></a></li>
-            <li><a id="collaboration-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Research%20collaboration%20proposal%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Zhichen%2C%0D%0A%0D%0AMy%20team%20at%20%5Binstitution%20or%20company%5D%20is%20working%20on%20%5Btopic%5D.%20I%20would%20like%20to%20discuss%20a%20question%20our%20groups%20could%20explore%20together.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20name%5D" title="Research collaboration (open email draft)">Collaboration<span class="visually-hidden"> (open email draft)</span></a></li>
-          </ul>
-        </div>
+       </div>
       </div>
       <div class="contact-summary">
         <div class="contact-summary-item office-plaque">
@@ -1125,6 +1121,15 @@
     <p class="quick-nav-hint"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
   </dialog>
 
+  <!-- Draft sources for the visitor guide only. -->
+  <div hidden>
+          <ul class="enquiry-actions" aria-label="Research enquiry email drafts">
+            <li><a id="postgraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Postgraduate%20supervision%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D.%20I%20am%20%5Bcurrent%20academic%20status%5D%20at%20%5Buniversity%5D%2C%20specialising%20in%20%5Bfield%5D.%20I%20am%20writing%20to%20ask%20whether%20you%20expect%20to%20take%20on%20new%20postgraduate%20students%20in%20%5Bterm%20and%20year%5D.%0D%0A%0D%0AWhile%20working%20on%20%5Bproject%20or%20thesis%5D%2C%20I%20became%20interested%20in%20%5Bresearch%20question%5D.%20I%20was%20drawn%20to%20your%20group%27s%20work%20on%20%5Btopic%5D%20because%20%5Bconnection%20to%20your%20interests%5D.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20considering%20my%20enquiry.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Postgraduate study (open email draft)">Postgraduate<span class="visually-hidden"> (open email draft)</span></a></li>
+            <li><a id="undergraduate-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Undergraduate%20research%20enquiry%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Prof.%20Lai%2C%0D%0A%0D%0AMy%20name%20is%20%5Bfull%20name%5D%2C%20and%20I%20am%20a%20%5Bfirst%2Fsecond%5D-year%20undergraduate%20studying%20%5Bmajor%5D%20at%20%5Buniversity%5D.%20I%20am%20writing%20to%20ask%20about%20opportunities%20to%20take%20part%20in%20research%20with%20DIG%40FZU.%0D%0A%0D%0AIn%20%5Bcourse%20or%20project%5D%2C%20I%20worked%20on%20%5Bbrief%20description%5D.%20This%20made%20me%20curious%20about%20%5Bquestion%20or%20topic%5D%2C%20which%20I%20would%20like%20to%20explore%20further%20with%20your%20group.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0AI%20have%20attached%20my%20CV.%20Thank%20you%20for%20your%20time%20and%20consideration.%0D%0A%0D%0AKind%20regards%2C%0D%0A%5BFull%20name%5D" title="Undergraduate research (open email draft)">Undergraduate<span class="visually-hidden"> (open email draft)</span></a></li>
+            <li><a id="collaboration-enquiry" href="mailto:lzc@fzu.edu.cn?subject=Research%20collaboration%20proposal%20%E2%80%94%20%5BYour%20full%20name%5D&amp;body=Dear%20Zhichen%2C%0D%0A%0D%0AMy%20team%20at%20%5Binstitution%20or%20company%5D%20is%20working%20on%20%5Btopic%5D.%20I%20would%20like%20to%20discuss%20a%20question%20our%20groups%20could%20explore%20together.%0D%0A%0D%0A%5BThis%20template%20is%20just%20a%20starting%20point.%20Feel%20free%20to%20write%20in%20your%20own%20words.%5D%0D%0A%0D%0A%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BYour%20name%5D" title="Research collaboration (open email draft)">Collaboration<span class="visually-hidden"> (open email draft)</span></a></li>
+          </ul>
+
+  </div>
   <dialog id="draft-editor" aria-labelledby="draft-title">
     <header>
       <h2 id="draft-title" tabindex="-1" autofocus>Email draft</h2>
@@ -1146,8 +1151,8 @@
   </dialog>
 
   <!-- Main JS File -->
-  <script src="assets/js/guide.js?v=34b2d84a2d" defer></script>
-  <script defer src="assets/js/funding.js?v=6ca7e406c4"></script>
+  <script src="assets/js/guide.js?v=0cb4dde45d" defer></script>
+  <script defer src="assets/js/funding.js?v=e56de1f0a1"></script>
   <script defer src="assets/js/main.js?v=7a2e7f1fd6"></script>
 
 </body>

@@ -46,37 +46,65 @@ document.addEventListener('DOMContentLoaded',()=>{
   const tail=plot.querySelector('.travel-tail');
   const tour=map.querySelector('.tour');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  // Small, illustrative skyline sketches. Each city shares the same waterline.
+  // Campus motifs, indexed by institution so stops in the same city stay distinct.
   const repeat=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
-  const roof=(x,y,w)=>`<path d="M${x-w} ${y-2} q${w*.6} 3 ${w} -7 q${w*.4} 10 ${w} 7 l-5 4 H${x-w+5} Z"/>`;
-  const hills='<path class="horizon" d="M0 69 33 46 46 51 75 33 117 58 151 40 177 51 209 34 260 65 M0 75 29 64 52 67 89 51 148 70 201 51 260 73"/>';
-  const cities={
-    Fuzhou: hills+ '<path d="M12 81 Q27 72 54 69 H86 L111 81 M69 9V22 M58 68V28 H80V68 M65 68V59H73V68"/>'+
-      repeat(5,i=>roof(69,27+i*8,14+i*1.7))+
-      '<path d="M103 81V74H241V81 M130 74V35H134V74 M207 74V35H211V74 M103 71L130 41 M134 41Q169 93 207 41 L241 71 M134 41L161 74 M207 41L180 74"/>'+
-      '<path class="horizon" d="M145 81V47H155V81 M157 81V31H169V81 M163 31V24 M172 81V52H182V81 M186 81V42H195V81"/>',
-    Chengdu: hills+roof(127,30,26)+roof(127,43,37)+roof(63,53,30)+roof(191,53,30)+
-      '<path d="M112 33V39 M142 33V39 M99 45V64 M155 45V64 M39 55V64H215V55 M26 81V64H228V81 M29 81 Q59 56 89 81 M91 81 Q127 47 163 81 M165 81 Q195 56 225 81"/>'+
-      repeat(17,i=>`<path d="M${47+10*i} 63V${i>=6&&i<=10?46:55}"/>`),
-    Aalborg:'<path class="horizon" d="M8 81V59H26V49H39V58H48V81 M161 81V57H197V81 M177 57V27H181V57 M208 81V41H224V81"/>'+
-      '<path d="M34 81V67H219V81 M49 67V55 Q75 53 89 30 Q90 50 83 67 M89 67V48 Q118 49 138 18 Q139 51 122 67 M132 67V53 Q161 54 173 33 Q174 54 166 67 M187 67V59L205 55V67 M231 81V49L244 66H232 M229 71H248L243 76H230Z"/>'+
-      repeat(14,i=>`<path d="M${42+13*i} 70v10"/>`),
-    'Gjøvik': '<path class="horizon" d="M2 38L29 27L79 55L104 42L141 56L194 22L219 39L241 30L260 44 M0 49L43 41L92 62L145 64L186 45L224 52L259 35"/>'+
-      '<path d="M5 79L45 62L101 79 M155 68L220 53L255 59 M127 79V35L146 70H127 M123 48L108 70H123Z M104 74H151L145 80H111Z M183 61V50L194 42L205 50V57 M192 59V52H197V58"/>'+
-      repeat(8,i=>`<g transform="translate(${12+i*10} ${76-Math.sin(i*.47)*11}) scale(${.6+(i*7%5)/5})"><path d="M0 0V-6 M-7 -6L-3 -13H-6L0 -28L6 -13H3L7 -6Z"/></g>`),
-    Sydney: '<path d="M5 65H146 M16 81V42H26V81 M125 81V42H135V81 M26 54 Q74 -16 125 54 M26 60 Q74 0 125 60"/>'+
-      repeat(9,i=>`<path d="M${35+i*10} 65V${Math.round(28+Math.pow(i-4,2)*1.15)}"/>`)+
-      '<path d="M140 81L151 73H237L244 81 M158 73Q152 57 138 51Q169 49 183 73 M182 73Q169 44 157 30Q198 38 204 73 M204 73Q202 41 232 36Q217 50 215 73 M216 73Q221 55 249 54L232 73"/>'
+  const pen=d=>'<path d="'+d+'"/>';
+  const panes=(x,y,n,w,h)=>repeat(n,i=>pen('M'+(x+i*w)+' '+y+'v'+h));
+  const mirror=art=>art+'<g transform="translate(260 0) scale(-1 1)">'+art+'</g>';
+  const tree='<path d="M0 0V-31m0 12-8-9m8 14 9-11M0-11C-26-13-22-35-15-39Q0-70 15-39C22-30 24-13 0-11Z"/>';
+  const grove=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+tree+'</g>';
+  const detail=art=>'<g stroke-width="1.15" opacity=".72">'+art+'</g>';
+  const pine=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0V-8M-13-8H13L5-21H10L3-32H7L0-48L-7-32H-3L-10-21H-5Z"/></g>`;
+  const campuses={
+    // Fuzhou No. 1, University Town: library, observatory and lakeside hills.
+    FZYZ: detail(pen('M4 49Q26 31 45 35L72 16L105 35M164 40L194 24L209 32L222 28L256 51M12 88H52M208 88H248M38 94H73M183 94H222'))+
+      mirror(grove(17,81,.57)+pen('M32 81V45H96M29 45V40H96M32 57H96M32 69H96M96 81V35H130M96 54H130M102 54V77H130M112 77V61H130')+
+        detail(panes(40,48,7,8,6)+panes(40,60,7,8,6)+panes(40,72,7,8,6)+panes(118,61,2,6,16)))+
+      pen('M108 35V29H152V35M111 29A19 19 0 0 1 149 29M126 29Q126 16 131 10M134 29Q134 16 131 10M106 29H154M130 61V77M163 13V21M159 17H167')+
+      detail(panes(106,36,7,8,17)),
+    // UESTC: Qingshuihe main building, broad facade and central portico.
+    UESTC: mirror(pen('M8 81V45H85M5 45V41H85M12 49H82V81M12 63H82M12 74H82M34 41V36H54V41M34 45V81M54 45V81M85 81V32M95 50V75M79 32V27H130M79 32H130M95 50H130M95 55H130M95 75H130M90 78H130')+
+      detail(panes(16,52,2,9,8)+panes(16,66,2,9,5)+panes(39,49,2,9,25)+
+        panes(61,52,3,8,8)+panes(61,66,3,8,5)+panes(101,55,3,11,20)))+
+      pen('M74 27H186V22H74ZM130 55V75M130 22V4L147 9L130 14')+
+      detail(panes(94,33,9,9,16)),
+    // SCU: Wangjiang north gate, four pillars and three upturned roofs.
+    SCU: mirror(grove(17,81,.62)+pen('M29 36Q42 41 52 28H84L91 38H99L92 44H38ZM38 44V50H94M43 50V73H51V50M91 30V73H101V30M39 81V76Q47 67 55 76V81M86 81V76Q96 66 106 76V81M53 50L62 57H81L90 50'))+
+      pen('M73 17Q89 24 103 7H157Q171 24 187 17L176 25H84ZM84 25L91 30H169L176 25M101 30V47H159V30M101 47L111 55H149L159 47')+
+      detail(pen('M108 34H152V43H108ZM126 38.5H134')),
+    // AAU Computer Science: Cassiopeia, echoed in the five-star W above the entrance.
+    AAU: detail(pen('M97 8L113 22L131 12L146 24L162 6'))+
+      [[97,8],[113,22],[131,12],[146,24],[162,6]].map(([x,y])=>
+        `<circle cx="${x}" cy="${y}" r="2.3" fill="#ffe0a7" stroke="none"/>`).join('')+
+      pen('M19 81V45L94 34H166L241 45V81M94 34V81M166 34V81M19 50L94 40H166L241 50M19 65L94 59H166L241 65M88 59H172V63H88ZM104 81V63M156 81V63M118 81V67H142V81M130 67V81')+
+      mirror(grove(9,81,.4)+detail(repeat(6,i=>pen(`M${26+i*11} ${50-i*1.45}V81`))+
+        pen('M19 69L88 64M109 81V63')))+
+      detail(panes(103,41,7,9,17)),
+    // Gjøvik: forested ridge and glazed entrance of Building G.
+    NTNU: detail(pen('M1 46L50 20L72 30L115 8L152 27L190 16L259 47M63 39L114 20L133 29M172 34L195 24L241 48'))+
+      mirror(pine(18,81,1.06)+pine(34,81,.64))+
+      pen('M46 81V41H137V81M46 47H137M46 61H137M46 66H137M137 81V28H193V81M132 28V23H198V28ZM143 81V34H187V81M143 53H187M143 61H187M152 81V65H178V81M165 65V81M193 46H216V81M193 61H216')+
+      detail(panes(52,50,9,10,8)+panes(52,69,9,10,9)+panes(149,53,5,8,8)+panes(199,49,2,10,30))+
+      detail(panes(150,35,5,8,17)+panes(199,62,3,6,18)),
+    // UNSW: Scientia and the University Mall steps.
+    UNSW: mirror(grove(26,81,1.04)+pen('M42 81L101 55M51 69L98 49M52 69V35H98M48 35L62 26H98M98 55V17L130 6M105 55V21L130 13M105 40H130M115 55V44H130')+
+      detail(panes(60,39,5,8,12)+pen('M52 54H86M66 54V62M75 59V66M86 54V61M111 22H130')))+
+      repeat(6,i=>pen(`M${101-i*9} ${55+i*5}h${58+i*18}`))+pen('M130 44V55')+detail(panes(114,23,5,8,16)),
+    // FZU: Qishan library with a recessed, glazed central entrance.
+    FZU: mirror(grove(14,81,.56)+pen('M29 81V29H93V81M24 29V24H93M37 81V36H86V81M93 81V20H101V73M101 39H130M101 59H130M111 73V64H130M83 20L95 13H130M82 20H130')+
+      repeat(4,i=>pen(`M37 ${44+i*9}H86`))+
+      detail(panes(44,36,5,9,44)+panes(108,40,3,9,19)+pen('M101 49H130M33 33V76M101 74H130M97 78H130')))+
+      pen('M130 64V74M130 8V13')+detail(panes(109,21,5,10,17))
   };
   const skyline=document.createElementNS('http://www.w3.org/2000/svg','svg');
   skyline.setAttribute('class','city-sketch');
   skyline.setAttribute('viewBox','0 0 260 102');
   skyline.setAttribute('aria-hidden','true');
-  skyline.innerHTML='<circle class="horizon" cx="109" cy="28" r="16"/>'+
-    Object.entries(cities).map(([name,art])=>`<g data-city="${name}">${art}</g>`).join('')+
-    '<path class="water" d="M3 81H257 M14 86H88 M110 86H178 M201 86H244 M31 91H52 M77 91H117 M133 91H151 M162 91H221 M65 96H90 M118 96H137 M178 96H207"/>';
+  skyline.innerHTML=Object.entries(campuses).map(([name,art])=>
+    `<g data-campus="${name}">${art}</g>`).join('')+
+    '<path class="water" d="M3 81H257 M61 86H199 M94 91H166"/>';
   plot.append(skyline);
-  const sketches=skyline.querySelectorAll('[data-city]');
+  const sketches=skyline.querySelectorAll('[data-campus]');
   const recordsData=records.map((record,i)=>{
     const [name,city,country,x,y,role,reflection]=steps[i];
     const detail=record.querySelector(':scope > .career-detail');
@@ -147,7 +175,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   function show(i){
     current=i;
-    for(const sketch of sketches)sketch.classList.toggle('visible-city',sketch.dataset.city===steps[i][1]);
+    for(const sketch of sketches)sketch.classList.toggle('visible-city',sketch.dataset.campus===steps[i][0]);
     map.style.setProperty('--station-x',steps[i][3]+'%');
     recordsData.forEach(({stop,panel},k)=>{
       panel.hidden=k!==i;
@@ -175,6 +203,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       }
     }
     trace.setAttribute('d','M'+path.concat(onward).map(point=>point.join(' ')).join(' L'));
+    return samplePath();
+  }
+  function samplePath(){
     tail.setAttribute('d',trace.getAttribute('d'));
     const length=trace.getTotalLength(), width=plot.clientWidth, height=plot.clientHeight;
     const points=[];
@@ -188,12 +219,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     return {points,distance};
   }
   function begin(to,manual=false){
-    // Keep the final appointment readable before restarting without a reverse trip.
+    // Return above the schools so the loop does not retrace the academic route.
     const restart=!manual && to===0;
-    const path=restart?{}:pathTo(current,to);
+    if(restart) trace.setAttribute('d','M92 16 C92 -3 8 -3 8 16');
+    const path=restart?samplePath():pathTo(current,to);
+    trace.style.opacity=1;
     const hold = manual ? 0 : current === 3 ? 2400 : 1350;
-    const duration = restart || motion.matches ? 0 : manual ? 500 : Math.min(1260, 595 + path.distance * 1.12);
-    segment={...path,to,manual,hold,duration,elapsed:0,last:0};
+    const duration = motion.matches ? 0 : restart ? 1450 : manual ? 500 : Math.min(1260, 595 + path.distance * 1.12);
+    segment={...path,to,manual,restart,hold,duration,elapsed:0,last:0};
     trace.style.strokeDashoffset=1;
     dot.style.opacity=tail.style.opacity=0;
     if(manual) show(to);
@@ -211,6 +244,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(s.elapsed>=s.hold && s.duration){
       const t=Math.min(1,(s.elapsed-s.hold)/s.duration);
       const eased=t*t*(3-2*t);
+      if(s.restart){
+        progress.style.transform='scaleX('+(1-eased)+')';
+        trace.style.opacity=1-eased;
+      }
       const dist=eased*s.distance;
       let j=1;
       while(j<s.points.length-1 && s.points[j].distance<dist) j++;
@@ -227,6 +264,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     segment=null;
     dot.style.opacity=tail.style.opacity=0;
     trace.style.strokeDashoffset=0;
+    if(s.restart)progress.style.transform="scaleX(0)";
     if(!s.manual)show(s.to);
     if(active) begin(wrap(current+1));
     else setPlaying(false);
@@ -238,6 +276,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     setPlaying(false);
     dot.style.opacity=tail.style.opacity=0;
     progress.style.transform='scaleX('+(i/(steps.length-1))+')';
+    trace.style.opacity=1;
     if(current<0 || current===i){
       show(i);
       trace.setAttribute('d',plot.querySelector('.route-lines path').getAttribute('d'));
@@ -253,8 +292,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       return;
     }
     cancelAnimationFrame(frame);
-    if(current===steps.length-1)show(0);
-    begin(current+1);
+    begin(wrap(current+1));
   }
   tour.onclick=()=>{
     if(active)return stopTour();

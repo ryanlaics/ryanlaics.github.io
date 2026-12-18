@@ -42,10 +42,17 @@
   function drawSensors(){
     const targets=sensors.filter(i=>offline.has(i));
     const online=sensors.filter(i=>!offline.has(i));
+    const limit=targets.length?online.length:0;
+    if(limit) budget=Math.min(budget,limit);
     const score=i=>targets.reduce((sum,t)=>sum+priorities[t].indexOf(i),0);
     const sources=targets.length?online.sort((a,b)=>score(a)-score(b)).slice(0,budget):[];
     outages.forEach((b,i)=>b.setAttribute('aria-pressed',String(offline.has(i))));
-    budgets.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===budget)));
+    budgets.forEach((b,i)=>{
+      b.disabled=i>=limit;
+      b.setAttribute('aria-pressed',String(!b.disabled&&i+1===budget));
+      b.classList.toggle('allocated',i<sources.length);
+      b.setAttribute('aria-label','Use up to '+(i+1)+(i?' sensors':' sensor'));
+    });
     const y=i=>21+37*i;
     let svg='';
     for(const i of sensors){
@@ -73,7 +80,9 @@
         'All sensors are offline. Bring at least one back online to provide context.';
     }else{
       svg+='<circle cx="260" cy="77" r="19" fill="none" stroke="#ffd18b99" stroke-dasharray="24 6"/>';
-      svg+=dot(260,77,15,'#ffce7a26')+dot(260,77,6)+text(260,114,'Context',soft);
+      svg+=dot(260,77,15,'#ffce7a26')+dot(260,77,6)+text(260,113,'Context',soft)+
+        text(260,22,sources.length+' of '+online.length+' used',ink,15)+
+        repeat(online.length,k=>box(260-online.length*13+k*26+2,31,22,6,k<sources.length?gold:dim,3));
       svg+=text(370,19,'Impute',ink);
       targets.forEach((t,k)=>{
         const row=85+(k-(targets.length-1)/2)*40;
@@ -82,9 +91,10 @@
       });
       const inputs=sources.map(i=>names[i]).join(' + ');
       const outputs=targets.map(i=>names[i]).join(', ');
-      caption=`Use ${inputs} to estimate ${outputs}. `+(budget>online.length?
-        `Only ${online.length} ${online.length===1?'sensor is':'sensors are'} online.`:
-        'Budget limits the number of online inputs.');
+      const unused=online.filter(i=>!sources.includes(i)).map(i=>names[i]);
+      caption=`Use ${inputs} to estimate ${outputs}. `+(unused.length?
+        `${unused.join(' and ')} ${unused.length===1?'is':'are'} online but outside the budget.`:
+        online.length===1?'Only one sensor is online.':`All ${online.length} online sensors are in use.`);
     }
     paint('sensor',svg,caption);
     $('#sensor svg').setAttribute('aria-label',caption);
@@ -270,16 +280,19 @@
   }
   const arch=palate();
   // Inspecting an input changes its emphasis, never its inclusion or a clinical score.
-  choices('fusion',[0],focus=>{
+  const cues=[...$('#fusion .choice').querySelectorAll('button')];
+  const highlighted=new Set(cues.map((_,i)=>i));
+  function drawFusion(){
+    cues.forEach((button,i)=>button.setAttribute('aria-pressed',String(highlighted.has(i))));
     const names=['CBCT','Age','Gender','Vertebrae','Third molar'];
     let svg='';
     names.forEach((name,i)=>{
-      const y=17+i*30,active=focus===i;
+      const y=17+i*30,active=highlighted.has(i);
       const d=`M115 ${y} C162 ${y} 169 74 210 74`;
       svg+='<g class="msm-input" data-cue="'+i+'">'+box(0,y-13,124,26,active?'#ffd18b23':'transparent',6)+
         text(8,y+5,name,active?gold:ink,16,'start')+dot(114,y,active?5:3,active?gold:soft)+'</g>';
       svg+=line(d,active?gold:'#ffd6cf66',active?2:1.25);
-      svg+=line(d,active?ink:gold,active?4:2.2,`pathLength="1" class="msm-packet" style="animation-delay:${i*.08}s"`);
+      if(active) svg+=line(d,ink,4,`pathLength="1" class="msm-packet" style="animation-delay:${i*.08}s"`);
     });
     svg+=dot(217,74,21,'#ffd18b22')+dot(217,74,7)+
       '<circle class="msm-hub" cx="217" cy="74" r="17" fill="none" stroke="#ffd18b" stroke-width="2" stroke-dasharray="16 5"/>'+
@@ -289,18 +302,30 @@
       line('M-66 -41V-55H-52 M52 -55H66V-41 M66 36V50H52 M-52 50H-66V36',soft,1.6)+
       '<g class="msm-scan">'+box(-62,-4,124,8,'#ffce8233')+line('M-62 0H62',gold,1.6)+'</g></g>';
     svg+=text(345,143,'Suture staging');
-    paint('fusion',svg,[
+    const descriptions=[
       'Cone-beam CT shows the midpalatal suture. The gold midline marks the structure being assessed.',
       'Age provides chronological context alongside imaging and other maturity indicators.',
       'Gender is a demographic input. The model combines all five inputs to estimate the maturation stage.',
       'Cervical vertebral maturation (CVM) provides a skeletal maturity indicator.',
       'Calcification of the lower third molar provides a dental maturity indicator.'
-    ][focus]);
-  });
+    ];
+    const selected=names.filter((_,i)=>highlighted.has(i));
+    let caption='DeepMSM combines all five inputs. Toggle any of them to trace their paths to fusion.';
+    if(!selected.length) caption='Select one or more inputs to highlight their paths to fusion.';
+    else if(selected.length===1) caption=descriptions[highlighted.values().next().value];
+    else if(selected.length<names.length) caption='Highlighted together: '+selected.join(' + ')+'. DeepMSM uses all five inputs.';
+    paint('fusion',svg,caption);
+  }
+  cues.forEach((button,i)=>button.addEventListener('click',()=>{
+    if(highlighted.has(i)) highlighted.delete(i);
+    else highlighted.add(i);
+    drawFusion();
+  }));
+  drawFusion();
 
   $('#fusion svg').addEventListener('click',e=>{
     const cue=e.target.closest('[data-cue]');
-    if(cue)$('#fusion .choice').querySelectorAll('button')[Number(cue.dataset.cue)].click();
+    if(cue)cues[Number(cue.dataset.cue)].click();
   });
 
   const views=[...lab.querySelectorAll('[data-view]')];

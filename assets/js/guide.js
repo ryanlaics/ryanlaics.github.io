@@ -96,7 +96,7 @@
       aliases: ["supervision style", "mentoring", "mentorship", "working style", "guidance", "mentoring style", "指导风格", "指导方式", "如何指导学生", "带学生", "what is it like working with you", "how do you mentor students", "指导学生", "带组风格"],
       question: 'What kind of supervision do you offer?',
       answer: 'I offer close guidance and welcome students who like to explore a question independently. If you have already tried something, tell me what you expected, what happened and what still puzzles you. That is a good place for us to begin a discussion.',
-      links: [{ target: 'email-templates', label: 'Student enquiry drafts', labelZh: '查看学生咨询邮件模板' }]
+      links: [{ target: 'email-templates', label: 'Email addresses', labelZh: '查看邮箱' }]
     },
     entryPaper: {
       questionZh: "第一次读课题组的论文，推荐从哪篇开始？",
@@ -253,8 +253,8 @@
     email: {
       question: "What is your preferred email address?",
       questionZh: "请问怎么联系你？",
-      answer: "Email me at lzc [at] fzu.edu.cn. In Contact, you can copy the address or open a draft for your enquiry.",
-      answerZh: "我的邮箱是 lzc [at] fzu.edu.cn。你可以在 Contact 栏复制地址，也可以按咨询类型打开邮件草稿。",
+      answer: "Email me at lzc [at] fzu.edu.cn. My backup address is zhla [at] cs.aau.dk.",
+      answerZh: "我的邮箱是 lzc [at] fzu.edu.cn。备用邮箱是 zhla [at] cs.aau.dk。",
       aliases: ["email", "e mail", "contact", "reach you", "write to you", "get in touch", "mail address", "邮箱", "联系方式", "怎么联系", "邮件地址", "电邮", "联系您", "office email", "preferred email", "send you an email", "contact information", "联系老师", "联系方式是什么", "邮箱地址", "如何联系您", "怎么联系老师", "联系邮箱", "怎样联系您", "首选邮箱"],
       links: [{ target: "contact", label: "Email and contact details" }]
     },
@@ -304,10 +304,10 @@
     subject: {
       question: "What should I put in the email subject?",
       questionZh: "邮件主题怎么写？",
-      answer: "Choose Postgraduate study, Undergraduate research or Research collaboration in Contact. Each draft fills in the subject for you. Replace [Your full name] with your name before sending.",
-      answerZh: "在 Contact 中选择读研、本科科研或研究合作的邮件按钮即可预填相应主题。发送前，请把主题中的 [Your full name] 换成自己的全名。",
+      answer: "Choose Postgraduate study, Undergraduate research or Research collaboration below. Each draft fills in the subject for you. Replace [Your full name] with your name before sending.",
+      answerZh: "在下方选择读研、本科科研或研究合作的邮件按钮即可预填相应主题。发送前，请把主题中的 [Your full name] 换成自己的全名。",
       aliases: ["email subject", "subject line", "email template", "email draft", "mail template", "邮件主题", "邮件模板", "邮件标题", "邮件格式"],
-      links: [{ target: "email-templates", label: "Choose an email draft" }]
+      links: [{ source: "postgraduate-enquiry", label: "Postgraduate study" }, { source: "undergraduate-enquiry", label: "Undergraduate research" }, { source: "collaboration-enquiry", label: "Research collaboration" }]
     },
     education: {
       question: "Where did you study computer science?",
@@ -461,7 +461,7 @@
     answer: 'Working arrangements are not specified on the homepage. In your enquiry, say where you are based, when you could take part and the kind of work you would like to do.',
     answerZh: '主页没有公布远程或兼职参与的统一安排。可以在来信中说明所在地、能参与的时间以及想做的研究，再具体讨论。',
     aliases: ['remote', 'part time', 'work from home', 'online internship', '远程', '兼职', '线上实习', '异地参与'],
-    links: [{ target: 'email-templates', label: 'Choose an enquiry draft' }]
+    links: [{ target: 'email-templates', label: 'Email addresses' }]
   };
   entries.eligibility = {
     question: 'Who can apply to join DIG@FZU?',
@@ -512,7 +512,7 @@
     'grant-nsfc': ['国家自然科学基金青年科学基金项目（C 类）', ['NSFC', 'Young Scientists Fund', '国自然', '国家自然科学基金', '青年科学基金', '国自然青年基金', '青基C', '青年基金']],
     'grant-zju': ['浙江大学区块链与数据安全全国重点实验室开放课题', ['ZJU open grant', 'Zhejiang University grant', 'blockchain and data security', 'open research grant', '浙大开放课题', '区块链开放课题', '浙大区块链', '浙大项目']],
     'grant-fujian': ['福建省高层次人才（C 类）', ['Fujian talent program', 'Fujian high-level talent', 'provincial talent', '福建省人才项目', '福建省高层次人才', '福建高层次人才', '福建省人才计划']],
-    'grant-qishan': ['福州大学旗山学者计划（海外引进）', ['Qishan Scholar', 'Qishan', '旗山学者', '旗山学者计划']]
+    'grant-qishan': ['福州大学旗山学者计划', ['Qishan Scholar', 'Qishan', '旗山学者', '旗山学者计划']]
   };
   for (const card of document.querySelectorAll('#projects .pub-card[id]')) {
     const title = card.querySelector('.pub-title').textContent.trim();
@@ -742,7 +742,7 @@
     'publications-time-series': '时间序列论文', 'publications-interdisciplinary': '交叉研究论文', 'publications-generative': '生成模型论文', 'paper-freqice': 'FreqICE',
     contact: '联系信息', projects: '科研资助', service: '学术服务',
     'postgraduate-enquiry': '打开研究生咨询草稿', 'undergraduate-enquiry': '打开本科科研咨询草稿',
-    'collaboration-enquiry': '打开科研合作草稿', 'email-templates': '选择邮件模板',
+    'collaboration-enquiry': '打开科研合作草稿', 'email-templates': '查看邮箱',
     'personal-profiles': '个人学术主页', 'guide-github': '打开 GitHub', 'guide-scholar': '打开 Google Scholar',
     'paper-rectsi': 'ReCTSi', 'paper-impute': 'Impute On-Demand', 'paper-lightcts': 'LightCTS',
     'paper-distillation': '模型蒸馏预测论文', 'paper-movsemcl': 'MovSemCL', 'paper-e2usd': 'E2USD'
