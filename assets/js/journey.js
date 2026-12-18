@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const steps=[
     ['FZYZ','Fuzhou','China',8,16,'High School'],
     ['UESTC','Chengdu','China',28,16,'B.S.'],
-    ['SCU','Chengdu','China',48,16,'M.S.'],
+    ['SCU','Chengdu','China',48,16,'M.S.','Chengdu stayed with me long after I left.'],
     ['AAU','Aalborg','Denmark',69,16,'Ph.D. & Postdoc'],
     ['NTNU','Gjøvik','Norway',54,66,'Research Assistant','In stillness, I found my resolve.'],
     ['UNSW','Sydney','Australia',85,66,'Junior Visiting Research Fellow','Endless blue skies, lasting affection.'],
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     stop.dataset.searchTerms=[name,role,city,country,city.replace('ø','o')].join(' ');
     stop.style.left=x+'%';
     stop.style.top=y+'%';
-    stop.setAttribute('aria-label',name+' · '+role+' · '+city+' · '+detail.querySelector('a').textContent+' · '+detail.querySelector('time').textContent);
+    stop.setAttribute('aria-label',name+' · '+role+' · '+city+' · '+detail.querySelector('a').textContent+' · '+detail.querySelector('.career-period').textContent);
     const logo=record.querySelector(':scope > img');
     const caption=document.createElement('span');
     caption.textContent=role;
@@ -136,9 +136,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     location.className='travel-place';
     const flag=detail.querySelector(':scope > .place-flag')||place.querySelector('.place-flag');
     const heading=document.createElement('h3');
-    heading.append(city+' ',flag.cloneNode(true));
+    heading.textContent=city;
     const region=document.createElement('span');
-    region.textContent=(i>=3&&i<=5?'Overseas · ':'')+country;
+    region.append(country+' ',flag.cloneNode(true));
     const captionText=place.querySelector('p').cloneNode(true);
     if(reflection) captionText.querySelector('em').textContent=reflection;
     location.append(region,heading,captionText);
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       if(separator?.nodeType===Node.TEXT_NODE && !separator.textContent.trim()) separator.remove();
       oldFlag.remove();
     }
-    const date=detail.querySelector('time');
+    const date=detail.querySelector('.career-period');
     detail.prepend(date);
     panel.append(location,detail);
     info.append(panel);

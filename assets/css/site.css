@@ -937,7 +937,7 @@ body { font-size: 16px; }
   scroll-behavior: smooth;
   --accent-color: #a92332;
   --campus-tint: #f9f3f3;
-  --default-font: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --default-font: Inter, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --soft-rule: #dfe4e8;
   --muted-ink: #68717a;
   --heading-font: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -985,10 +985,10 @@ body { font-size: 16px; }
   gap: clamp(18px, 2vw, 28px);
 }
 #hero .hero-copy { position: relative; z-index: 1; min-width: 0; }
-#about :is(.about-school-link, .about-place-link), .advisor-with-logo, :is(#about, #recruitment) .inline-group-name { white-space: nowrap; }
+#about :is(.about-school-link, .about-place-link), .advisor-with-logo, :is(#about, #recruitment, #organizations) .inline-group-name { white-space: nowrap; }
 :is(#about, #recruitment, #organizations) .inline-org-logo { display: inline-block; width: 18px; height: 18px; object-fit: contain; margin-left: 4px; vertical-align: -3px; border-radius: 3px; background: transparent; }
 #about .about-place-link img { width: auto; border-radius: 0; }
-:is(#about, #recruitment) .inline-dig-logo { width: 36px; }
+:is(#about, #recruitment, #organizations) .inline-dig-logo { width: 36px; }
 
 #hero .terminal-identity .hero-name {
   margin: 0;

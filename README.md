@@ -19,10 +19,11 @@ Run `python3 -m http.server 8765 --bind 127.0.0.1` in this folder, then open htt
 - `assets/vendor/bootstrap-icons/` contains the local icon font subset.
 - `CNAME` sets the custom domain.
 
-No build step is required. There is no Bootstrap bundle any more: the handful of grid/utility
-classes the page uses live at the top of `site.css`. After editing CSS or JavaScript, update its
-`?v=` hash in `index.html` (a short SHA-256 of the file is enough) so returning visitors do not
-get a stale copy.
+The checked-in site is ready to preview and deploy. After editing CSS or JavaScript,
+run `python3 build_styles.py` with Node.js and npm installed. This rebuilds
+`assets/css/bundle.min.css` from the icon stylesheet and four site stylesheets,
+then refreshes the CSS and JS version hashes in `index.html`. Edit the source
+stylesheets directly. The script overwrites the generated bundle.
 
 Deploy the contents of this folder with `index.html` at the site root.
 

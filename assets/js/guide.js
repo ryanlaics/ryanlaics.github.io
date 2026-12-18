@@ -389,14 +389,6 @@
       aliases: ['papers by topic', 'publications by topic', 'paper categories', 'publication filters', 'topic filters', 'reading list by topic', '论文分类', '按研究方向找论文', '按主题找论文', '按方向读论文'],
       links: [{ target: 'publications-time-series', label: 'Time Series' }, { target: 'publications-interdisciplinary', label: 'Interdisciplinary Information' }, { target: 'publications-generative', label: 'Generative Model' }]
     },
-    talks: {
-      question: 'Where have you given research talks?',
-      questionZh: '你在哪些地方做过学术报告？',
-      answer: 'Selected hosts include BUPT, Fuzhou University, Huawei, Tianjin University of Technology, Xidian University, Xiamen University and Zhejiang University.',
-      answerZh: '我在北京邮电大学、福州大学、华为、天津理工大学、西安电子科技大学、厦门大学、浙江大学等高校与机构做过报告。',
-      aliases: ['talks', 'seminars', 'invited talk', 'research talk', 'talk hosts', '学术报告', '受邀报告', '讲座', '报告单位'],
-      links: [{ target: 'service', label: 'View talks and academic service', labelZh: '查看学术报告与服务' }]
-    },
     evaluation: {
       question: "How should we evaluate a forecasting model?",
       questionZh: "怎样评估一个预测模型？",
@@ -503,7 +495,7 @@
     industry: ['industryFit', 'energy', 'health', 'projectBrief', 'pilot', 'collaboration'],
     postgraduate: ['eligibility', 'timing', 'admissions', 'chooseTopic', 'mentor', 'apply'],
     student: ['undergrad', 'firstExperience', 'firstProject', 'mentor', 'studentEmail', 'office'],
-    curious: ['name', 'everyday', 'applications', 'career', 'talks', 'office']
+    curious: ['name', 'everyday', 'applications', 'career', 'office']
   };
 
   // Use the displayed titles and periods so the Guide stays in sync with Honors & Funding.
@@ -516,7 +508,7 @@
   };
   for (const card of document.querySelectorAll('#projects .pub-card[id]')) {
     const title = card.querySelector('.pub-title').textContent.trim();
-    const period = card.querySelector('time').textContent.trim();
+    const period = card.querySelector('.pub-year-num').textContent.trim();
     const [titleZh, aliases] = grantNames[card.id] || [title, []];
     card.dataset.titleZh = titleZh;
     card.dataset.searchTerms = [titleZh, ...aliases].join(" ");
@@ -576,6 +568,7 @@
       link.href = href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      link.setAttribute("aria-describedby","new-tab-note");
       link.textContent = label;
       link.setAttribute("aria-label", label + " for " + title);
       tools.append(link);
@@ -871,10 +864,12 @@
         link.href = original.href;
         link.target = original.target;
         link.rel = original.rel;
+        if (link.target === "_blank") link.setAttribute("aria-describedby","new-tab-note");
       } else if (resource.href) {
         link.href = resource.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-describedby','new-tab-note');
       } else {
         link.href = '#' + resource.target;
       }

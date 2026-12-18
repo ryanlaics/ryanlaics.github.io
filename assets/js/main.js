@@ -28,33 +28,30 @@
   profiles.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
   document.querySelector("#header .profile-meta").append(profiles);
 
-  function revealGuide() {
-    if (location.hash === "#guide") document.querySelector("#guide details").open = true;
+  const appearance = document.querySelector('#appearance');
+  function themeLabel() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    appearance.textContent = dark ? '☀' : '☾';
+    appearance.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    appearance.setAttribute('aria-label',appearance.title);
   }
-  revealGuide();
-  window.addEventListener("hashchange", revealGuide);
+  themeLabel();
+  appearance.hidden = false;
+  appearance.onclick = () => {
+    const dark = document.documentElement.classList.toggle('night');
+    const mode = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = mode;
+    try {localStorage.setItem('appearance',mode)} catch {}
+    themeLabel();
+  };
 
-  const yearHeadings = [];
-  let previousYear;
-  for (const card of publicationCards) {
-    const year = card.querySelector("time").dateTime;
-    if (year === previousYear) continue;
-    const heading = document.createElement("div");
-    heading.className = "publication-year";
-    heading.setAttribute("aria-hidden", "true");
-    heading.textContent = previousYear = year;
-    card.before(heading);
-    yearHeadings.push(heading);
-  }
-
+  const guide=document.querySelector('#guide details');
+  document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>{guide.open=true}));
   function filterPublications(button) {
-    const years = new Set();
     const filter = button.dataset.filter;
     for (const card of publicationCards) {
       card.hidden = !matchesPublicationFilter(card, filter);
-      if (!card.hidden) years.add(card.querySelector("time").dateTime);
     }
-    for (const heading of yearHeadings) heading.hidden = years.size < 2 || !years.has(heading.textContent);
     for (const choice of filterButtons) {
       choice.setAttribute("aria-pressed", String(choice === button));
     }
@@ -279,13 +276,6 @@
   });
 
   const navmenulinks = document.querySelectorAll(".navmenu a");
-  const pathBySection = new Map();
-  for (const link of navmenulinks) {
-    const id = link.hash.slice(1);
-    const label = document.getElementById(id)?.querySelector(".section-label");
-    pathBySection.set(id, label?.textContent.trim() || link.querySelector(".nav-label").textContent.toLowerCase());
-  }
-
   function navmenuScrollspy() {
     // The portrait and the guide share the first navigation entry.
     let activeLink = navmenulinks[0];
@@ -304,14 +294,6 @@
         const anchorOffset = parseFloat(getComputedStyle(requestedSection).scrollMarginTop);
         if (top >= anchorOffset - 2 && top < window.innerHeight) activeLink = requestedLink;
       }
-    }
-    if (activeLink) {
-      const sectionId = activeLink.hash.slice(1);
-      const path = `~/dig/${pathBySection.get(sectionId).toLowerCase().replace(/ & | /g, "-")}`;
-      document.querySelectorAll(".workbench-path").forEach((element) => {
-        if (element.textContent !== path) element.textContent = path;
-        element.title = path;
-      });
     }
     navmenulinks.forEach((link) => {
       const isActive = link === activeLink;
@@ -408,7 +390,7 @@
     }
     for (const card of document.querySelectorAll("#projects .pub-card[id]")) {
       indexRecord(card, "Honors & Funding", card.querySelector(".pub-title").textContent.trim(),
-        card.querySelector("time").textContent.trim());
+        card.querySelector(".pub-year-num").textContent.trim());
     }
 
     // The journey builds its linked records after the advisor tooltips are ready.
@@ -418,7 +400,7 @@
         const panel = panels[i];
         const school = panel.querySelector(".career-detail > a").textContent;
         const city = panel.querySelector(".travel-place h3").textContent;
-        const date = panel.querySelector("time").textContent;
+        const date = panel.querySelector(".career-period").textContent;
         const people = [...panel.querySelectorAll(".career-detail p a")].map(a => a.textContent).join(", ");
         indexRecord(stop, "Experience", school, city + " · " + date, people);
       });
@@ -438,6 +420,17 @@
       return {type: "Research demos", title, meta, target, tab, search: normalize(title + " " + meta)};
     });
 
+    const ask=document.querySelector('#ask-query');
+    ask.onclick=()=>{
+      const query=quickSearch.value.trim();
+      quickNav.close();
+      guide.open=true;
+      const field=document.querySelector('#guide-input');
+      field.value=query;
+      if(query) field.form.requestSubmit();
+      guide.scrollIntoView({block:'start'});
+      field.focus({preventScroll:true});
+    };
     function renderResults() {
       const raw = quickSearch.value.trim(), query = normalize(raw);
       const words = query.split(" ");
@@ -541,7 +534,7 @@
         buttons[next].focus();
       } else if (event.key === "Enter" && event.target === quickSearch) {
         event.preventDefault();
-        buttons[0]?.click();
+        (buttons[0] || ask).click();
       }
     });
     document.addEventListener("keydown", (event) => {
@@ -677,94 +670,3 @@
   });
 })();
 
-// Keep profile links independent of the institution labels, including on touchscreens.
-(() => {
-  const institutions = {
-    SCU: "Sichuan University", AAU: "Aalborg University", fzu: "Fuzhou University",
-    "hdu-logo": "Hangzhou Dianzi University", "zju-logo": "Zhejiang University",
-    "tjut-logo": "Tianjin University of Technology", "dtu-logo": "Technical University of Denmark",
-    UNSW: "University of New South Wales"
-  };
-  const tip = document.createElement("span");
-  tip.className = "institution-tip";
-  tip.setAttribute("aria-hidden", "true");
-  tip.hidden = true;
-  document.body.append(tip);
-  let active, pinned, timer;
-  function hide() {
-    clearTimeout(timer);
-    tip.hidden = true;
-    active?.setAttribute("aria-expanded", "false");
-    active = pinned = null;
-  }
-  function leave() {
-    if (!pinned) timer = setTimeout(hide, 180);
-  }
-  tip.onpointerenter = () => clearTimeout(timer);
-  tip.onpointerleave = leave;
-  for (const link of document.querySelectorAll("#organizations .advisor-with-logo")) {
-    const img = link.querySelector("img");
-    const label = img && institutions[new URL(img.src).pathname.split("/").pop().split(".")[0]];
-    if (!label) continue;
-    const pair = document.createElement("span");
-    pair.className = "advisor-with-logo";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "institution-button";
-    button.setAttribute("aria-label", link.textContent.trim() + ", " + label);
-    button.setAttribute("aria-expanded", "false");
-    link.before(pair);
-    button.append(img);
-    pair.append(link, button);
-    function show() {
-      if (active !== button) hide();
-      clearTimeout(timer);
-      active = button;
-      button.setAttribute("aria-expanded", "true");
-      tip.textContent = label;
-      tip.hidden = false;
-      const rect = button.getBoundingClientRect(), w = tip.offsetWidth;
-      tip.style.left = Math.max(8, Math.min(rect.left + (rect.width-w)/2, document.documentElement.clientWidth-w-8)) + "px";
-      const above = rect.top - tip.offsetHeight - 4;
-      tip.style.top = (above >= 60 ? above : rect.bottom + 4) + "px";
-    }
-    button.onpointerenter = e => { if (e.pointerType === "mouse") show(); };
-    button.onpointerleave = e => { if (e.pointerType === "mouse" && active === button) leave(); };
-    button.onfocus = show;
-    button.onblur = () => { if (active === button) hide(); };
-    button.onclick = () => {
-      if (pinned === button) hide();
-      else { show(); pinned = button; }
-    };
-  }
-  document.addEventListener("pointerdown", e => {
-    if (active && !active.contains(e.target) && e.target !== tip) hide();
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
-  window.addEventListener("scroll", hide, {passive: true});
-  window.addEventListener("resize", hide);
-})();
-
-// Keep the original service records available for print and without JavaScript.
-(() => {
-  const list = document.querySelector('.service-list');
-  const hostName = document.createElement('span');
-  hostName.className = 'host-name';
-  hostName.setAttribute('role','status');
-  list.querySelector('.talk-hosts').after(hostName);
-  for(const host of list.querySelectorAll('.talk-hosts li')){
-    const abbr=host.querySelector('abbr');
-    if(!abbr)continue;
-    const button=document.createElement('button');
-    button.type='button';
-    button.setAttribute('aria-label',abbr.title);
-    button.setAttribute('aria-pressed','false');
-    abbr.replaceWith(button);
-    button.append(abbr);
-    button.onclick=()=>{
-      const open=button.getAttribute('aria-pressed')!=='true';
-      list.querySelectorAll('.talk-hosts button').forEach(b=>b.setAttribute('aria-pressed',String(b===button&&open)));
-      hostName.textContent=open?abbr.title:'';
-    };
-  }
-})();
