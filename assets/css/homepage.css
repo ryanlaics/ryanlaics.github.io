@@ -944,3 +944,7 @@
   #projects .record-table.funding-list .pub-card {column-gap:8px}
   #projects .funding-list .funding-zh {grid-column:2/-1}
 }
+#main-content #contact .contact-email-list .retired-email {
+  flex-basis:100%;flex-wrap:wrap;gap:2px 10px;color:var(--faint)!important;font:400 12px/1.5 var(--default-font);
+}
+#contact .retired-email del {font-family:var(--mono-font)}
