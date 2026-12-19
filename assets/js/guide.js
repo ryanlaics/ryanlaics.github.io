@@ -253,8 +253,8 @@
     email: {
       question: "What is your preferred email address?",
       questionZh: "请问怎么联系你？",
-      answer: "Email me at lzc [at] fzu.edu.cn. My backup address is ryanlai.cs [at] gmail.com.",
-      answerZh: "我的邮箱是 lzc [at] fzu.edu.cn。备用邮箱是 ryanlai.cs [at] gmail.com。",
+      answer: "Email me at lzc [at] fzu.edu.cn.",
+      answerZh: "我的邮箱是 lzc [at] fzu.edu.cn。",
       aliases: ["email", "e mail", "contact", "reach you", "write to you", "get in touch", "mail address", "邮箱", "联系方式", "怎么联系", "邮件地址", "电邮", "联系您", "office email", "preferred email", "send you an email", "contact information", "联系老师", "联系方式是什么", "邮箱地址", "如何联系您", "怎么联系老师", "联系邮箱", "怎样联系您", "首选邮箱"],
       links: [{ target: "contact", label: "Email and contact details" }]
     },
