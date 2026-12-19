@@ -727,7 +727,7 @@
   #contact .email-primary {color:#921e30;background:#fbecee;border-radius:5px;padding:2px 5px;font:600 11px/1.4 var(--default-font)}
   #contact .contact-details {display:flex;align-items:center;flex-wrap:wrap;gap:5px 18px}
   #contact .contact-details #email-copy-status {order:1;flex-basis:100%;margin:0}
-  #contact .contact-email-list a strong {color:#921e30;font:600 16px var(--mono-font)}
+  #contact .contact-email-list a strong {color:#921e30;font:500 14px var(--mono-font)}
   #contact .contact-panel .email-copy {
     width:32px;height:32px;border:1px solid #edd8d5;border-radius:7px;background:#fffafa;color:#922331;
   }
@@ -752,7 +752,7 @@
     gap:10px;padding-left:0;font-size:15px;min-height:32px;
   }
   #contact .contact-details,#contact .office-plaque address {border:0;padding:0;font-size:13px}
-  #contact .contact-email-list a strong {font-size:15px}
+  #contact .contact-email-list a strong {font-size:13px}
   #contact #email-templates .enquiry-actions a {padding-inline:7px}
 }
 @media screen and (max-width:400px) {
